@@ -630,7 +630,7 @@ body.zoomed .orn { opacity: 0; }
     const v = reach(cid);
     const best = bilinenKatsayilar();
     const rows = [...ulkeDilleri(c)].map(([n, q]) => {
-      const f = best.get(n) || 0;
+      const f = katsayi(best, n);
       return [LGN[n], q * f, f];
     }).filter(([lg, q]) => lg && q > 0).sort((x, y) => y[1] - x[1]);
     const top = rows.length
@@ -683,18 +683,22 @@ body.zoomed .orn { opacity: 0; }
      Katsayı yönlü: Portekizce bilen İspanyolcayı, İspanyolca bilenin
      Portekizceyi anladığından daha iyi anlar. */
   function bilinenKatsayilar() {
+    // ad -> { f: katsayı, via: hangi bildiğin dilden geldiği }
     const best = new Map();
     known.forEach((slug) => {
       const l = LG[slug];
       if (!l) return;
-      best.set(l.n, 1);
+      best.set(l.n, { f: 1, via: slug });
       (KIN[slug] || []).forEach(([k, f]) => {
         const kl = LG[k];
-        if (kl && (best.get(kl.n) || 0) < f) best.set(kl.n, f);
+        if (!kl) return;
+        const v = best.get(kl.n);
+        if (!v || v.f < f) best.set(kl.n, { f, via: slug });
       });
     });
     return best;
   }
+  const katsayi = (best, n) => (best.get(n) || { f: 0 }).f;
   /* Ülkedeki diller: ev ve ikinci dil aynı dili iki kez saymasın. */
   function ulkeDilleri(c) {
     const m = new Map();
@@ -707,7 +711,7 @@ body.zoomed .orn { opacity: 0; }
     if (!c || !known.size) return 0;
     const best = bilinenKatsayilar();
     let t2 = 0;
-    ulkeDilleri(c).forEach((q, n) => { const f = best.get(n); if (f) t2 += q * f; });
+    ulkeDilleri(c).forEach((q, n) => { const f = katsayi(best, n); if (f) t2 += q * f; });
     return Math.min(100, t2);
   }
   function keyOf(o, cid) {

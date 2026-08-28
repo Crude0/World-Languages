@@ -10,6 +10,23 @@ Numaralandırma [semantik sürümleme](https://semver.org/lang/tr/) mantığın�
 - **1.0.0** — veri katmanı oturduğunda, kaynakların tamamı belgelenip il
   rakamlarının anket temelli olanları ayrıştırıldığında.
 
+## v0.24.1 — 21 Ağustos 2026
+
+**Aynı kutuda hem "%69'u ile konuşabilirsin" hem "hiçbir diliniz burada
+geçmiyor" yazıyordu.** Karşılıklı anlaşılırlık modelini yazarken haritanın
+üstündeki ipucunu besleyen `knowLine()` atlanmış, o hâlâ dilin adını birebir
+arıyordu. Yeni bir kullanıcı için bu, bozuk bir program görüntüsü. Düzeldi ve
+bir adım öteye gitti: sebebi de orada yazıyor — "Türkçe bilen biri
+Azerbaycanca konuşulanın yaklaşık %75'ini anlar". Açıklamanın sol sütunda uzun
+bir paragraf olarak durması işe yaramıyordu; kimse okumuyor.
+
+**Haritada artık ülke adları var.** Harita bugüne kadar adsızdı: neye baktığını
+anlamak için imleci üstüne götürmek gerekiyordu. Ad, ülke ekranda yeterince
+büyüdüğünde çıkıyor — dünya görünümünde 11 tane (Rusya, Kanada, ABD, Çin,
+Brezilya, Avustralya gibi), yakınlaştıkça 131, sonra 177. Punto ekran
+pikselinde sabit; metnin kendi ince konturu var, çünkü ülke renkleri hem çok
+açık hem çok koyu olabiliyor.
+
 ## v0.24.0 — 21 Ağustos 2026
 
 **"Kimlerle anlaşabilirsin" sorusunun modeli yanlıştı.** Harita bu soruyu dilin

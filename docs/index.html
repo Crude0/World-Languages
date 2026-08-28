@@ -992,6 +992,17 @@ body.fs-on { overflow: hidden; }
    iki ülke arasında ise net bir ayrım çizgisi olur. */
 .cty { stroke: var(--border); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .dot { stroke: var(--ocean); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* Ülke adı: haritanın üstünde, tıklamayı engellemeden. Koyu zemin üstünde
+   açık, açık zemin üstünde koyu olması yetmiyor — ülke renkleri hem çok açık
+   hem çok koyu olabildiği için metnin kendi ince konturu var. */
+.cname {
+  fill: var(--ink); paint-order: stroke fill;
+  stroke: var(--ocean); stroke-width: 3px; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  text-anchor: middle; dominant-baseline: middle;
+  font-family: inherit; font-weight: 600; letter-spacing: .01em;
+  pointer-events: none; user-select: none;
+}
 .g-rom { fill: var(--g-rom); } .g-ger { fill: var(--g-ger); } .g-ine { fill: var(--g-ine); }
 .g-afa { fill: var(--g-afa); } .g-nkg { fill: var(--g-nkg); } .g-aus { fill: var(--g-aus); }
 .g-trk { fill: var(--g-trk); } .g-asi { fill: var(--g-asi); }
@@ -1100,6 +1111,13 @@ body.fs-on { overflow: hidden; }
 .tip .tf-min { color: var(--ink); margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--rule); }
 /* "Bildiğim diller" ipucunun alt satırı: paya katkı veren diller */
 .tip .tm { display: block; font-size: .6875rem; color: var(--ink-2); margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--rule); }
+/* Akrabalık satırı: "%69" ile "hiçbir diliniz burada geçmiyor" yan yana
+   durunca yeni kullanıcı programı bozuk sanıyor. Sebebi burada, haritanın
+   üstünde yazıyor — sol sütundaki uzun paragrafı kimse okumuyor. */
+.tip .tkin { display: block; margin-top: 5px; padding-top: 5px;
+  border-top: 1px solid var(--rule); font-size: .6875rem;
+  color: var(--ink-3); line-height: 1.35; max-width: 32ch; }
+.tip .kin { font-style: normal; opacity: .62; }
 
 .detail { display: none; position: relative; padding: 14px 16px 16px; }
 .d-main { min-width: 0; }
@@ -1672,18 +1690,22 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
      Katsayı yönlü: Portekizce bilen İspanyolcayı, İspanyolca bilenin
      Portekizceyi anladığından daha iyi anlar. */
   function bilinenKatsayilar() {
+    // ad -> { f: katsayı, via: hangi bildiğin dilden geldiği }
     const best = new Map();
     known.forEach((slug) => {
       const l = LG[slug];
       if (!l) return;
-      best.set(l.n, 1);
+      best.set(l.n, { f: 1, via: slug });
       (KIN[slug] || []).forEach(([k, f]) => {
         const kl = LG[k];
-        if (kl && (best.get(kl.n) || 0) < f) best.set(kl.n, f);
+        if (!kl) return;
+        const v = best.get(kl.n);
+        if (!v || v.f < f) best.set(kl.n, { f, via: slug });
       });
     });
     return best;
   }
+  const katsayi = (best, n) => (best.get(n) || { f: 0 }).f;
   /* Ülkedeki diller: ev ve ikinci dil aynı dili iki kez saymasın. */
   function ulkeDilleri(c) {
     const m = new Map();
@@ -1696,7 +1718,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     if (!c || !known.size) return 0;
     const best = bilinenKatsayilar();
     let t = 0;
-    ulkeDilleri(c).forEach((q, n) => { const f = best.get(n); if (f) t += q * f; });
+    ulkeDilleri(c).forEach((q, n) => { const f = katsayi(best, n); if (f) t += q * f; });
     return Math.min(100, t);
   }
   const offOf = (id) => C[id] && C[id].o && C[id].o.length ? C[id].o[0] : null;
@@ -1833,6 +1855,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       tipOffDe: "fiilî devlet dili", tipOffMism: "evin dili resmî değil",
       kWith: "Buradaki payı oluşturan diller", kNoneHere: "Bildiğiniz diller burada kayda değer değil.",
       kinTip: (l, o) => `${l}, bildiğiniz bir dile yakın: yaklaşık %${o} oranında anlaşabilirsiniz.`,
+      tipKin: (bildigin, orada, o) => `${bildigin} bilen biri ${orada} konuşulanın yaklaşık %${o}\u2019ini anlar`,
       kHomeLang: "Ülkenin ana dili",
       speaksNote: (h) => `Ana dil ve ikinci dil birlikte; evde bu dili konuşanların payı ${h}.`,
       spkNoHit: "eşleşen dil yok",
@@ -1991,6 +2014,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       tipOffDe: "de facto state language", tipOffMism: "the home language is not official",
       kWith: "Your languages here", kNoneHere: "None of your languages registers here.",
       kinTip: (l, o) => `${l} is close to one of your languages: roughly ${o}% mutual intelligibility.`,
+      tipKin: (bildigin, orada, o) => `someone who speaks ${bildigin} understands roughly ${o}% of ${orada}`,
       kHomeLang: "The country's home language",
       speaksNote: (h) => `First and second language together; at home the share is ${h}.`,
       spkNoHit: "no matching language",
@@ -2217,6 +2241,16 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     }).join("") + `</g>` +
     `<g class="inner-g">` + Object.values(D.inner || {}).flat().map((d) =>
       `<path class="inner" d="${d}"></path>`).join("") + `</g>` +
+    /* Ülke adları. Harita bugüne kadar adsızdı: neye baktığını anlamak için
+       imleci üstüne götürmek gerekiyordu. Ad, ülke ekranda yeterince
+       büyüdüğünde çıkıyor — dünya görünümünde hepsi birden çıksa okunmaz bir
+       karmaşa olur. Punto ekran pikselinde sabit, yani yakınlaştıkça
+       büyümüyor. */
+    `<g class="names" aria-hidden="true">` + sorted.map((id) => {
+      const c = C[id];
+      if (!c.c) return "";
+      return `<text class="cname" data-id="${id}" x="${c.c[0]}" y="${c.c[1]}"></text>`;
+    }).join("") + `</g>` +
     `<g class="marks"></g>`;
   const subG = svg.querySelector(".subs");
   const innerG = svg.querySelector(".inner-g");
@@ -2636,10 +2670,30 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     marks.querySelectorAll(".pin").forEach((p) => p.setAttribute("r", (8 * u).toFixed(2)));
     const lbl = marks.querySelector(".map-label");
     if (lbl) lbl.setAttribute("font-size", (13 * u).toFixed(2));
+    applyNames(u);
     applyLod();
     applyGeoLod();
     cull();
     queueHash();
+  }
+  /* Adlar: ülkenin ekrandaki kabaca genişliği eşiği geçince yazılıyor.
+     Ölçüt alanın kökü — a ülkenin harita birimindeki alanı, u ise bir harita
+     biriminin kaç ekran pikseline denk geldiği. Metin bir kez yazılıyor,
+     sonraki çağrılarda yalnız görünürlük ve punto değişiyor. */
+  let nameNodes = null;
+  function applyNames(u) {
+    if (!nameNodes) nameNodes = svg.querySelectorAll(".cname");
+    const fs = (11 * u).toFixed(2);
+    const px = 1 / u;                     // 1 harita birimi = kaç piksel
+    nameNodes.forEach((n) => {
+      const c = C[n.dataset.id];
+      if (!c) return;
+      const gen = Math.sqrt(c.a || 0) * px;
+      const gor = gen > 46;
+      if (gor && !n.textContent) n.textContent = cn(c);
+      n.style.display = gor ? "" : "none";
+      if (gor) n.setAttribute("font-size", fs);
+    });
   }
   function applyVB() {
     if (buf) endBuffer();
@@ -2841,7 +2895,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
      balon yalnız ilk beş saniyeyi kurtarıyor. */
   const ASK_SEEN = "wl-seen-ask";
   // Derleme sırasında yerleştiriliyor; balon her yeni sürümde bir kez çıksın.
-  const VER = "0.24.0";
+  const VER = "0.24.1";
   function hideAskTip() {
     const n = $("#askTip");
     if (!n || n.hidden) return;
@@ -3475,7 +3529,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       // yoksa Azerbaycan'da neden %69 çıktığı anlaşılmıyor.
       const best = bilinenKatsayilar();
       const rows = [...ulkeDilleri(c)].map(([n, q]) => {
-        const f = best.get(n) || 0;
+        const f = katsayi(best, n);
         return [LGN[n], q * f, f];
       }).filter(([lg, q]) => lg && q > 0).sort((x, y) => y[1] - x[1]);
       return `<div class="meter" style="--c:${knowCol(v)}">
@@ -3526,16 +3580,31 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     if (!row || Math.abs(c.p - row[1]) < 1.5) return "";
     return `<p class="d-hint">${esc(t().speaksNote(pc(row[1])))}</p>`;
   }
+  /* Haritanın üstündeki ipucunda payı hangi dillerin oluşturduğu.
+     Bu fonksiyon modeli yeniden yazarken atlanmıştı ve hâlâ dilin adını
+     birebir arıyordu: Azerbaycan'ın üstünde aynı kutuda hem "%69'u ile
+     konuşabilirsin" hem "hiçbir diliniz burada geçmiyor" yazıyordu.
+     Yeni kullanıcı için bu, hatalı bir program görüntüsü.
+     Artık akrabalığı biliyor ve SEBEBİNİ de yazıyor — açıklamanın sol
+     sütunda uzun bir paragraf olarak durması işe yaramıyor, kimse okumuyor. */
   function knowLine(c) {
     if (!known.size) return "";
-    const m = new Map((c.mix || []).map(([n, q]) => [n, q]));
-    const s2 = new Map((c.l2 || []).map(([n, q]) => [n, q]));
-    const rows = [...known].filter((k) => LG[k])
-      .map((k) => [LG[k], Math.max(m.get(LG[k].n) || 0, s2.get(LG[k].n) || 0)])
-      .filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]);
+    const best = bilinenKatsayilar();
+    const rows = [...ulkeDilleri(c)].map(([n, q]) => {
+      const v = best.get(n);
+      return v ? [LGN[n], q, v.f, v.via] : null;
+    }).filter((r) => r && r[0] && r[1] > 0)
+      .sort((x, y) => y[1] * y[2] - x[1] * x[2]);
     if (!rows.length) return `<span class="tm">${t().tipKnowNone}</span>`;
-    return `<span class="tm">` + rows.slice(0, 3)
-      .map(([l, v]) => `${esc(ln(l))} ${pc(v)}`).join(" · ") + `</span>`;
+    const satir = `<span class="tm">` + rows.slice(0, 3).map(([l, q, f]) =>
+      `${esc(ln(l))} ${pc(q)}${f < 1 ? ` <i class="kin">≈${Math.round(f * 100)}%</i>` : ""}`)
+      .join(" · ") + `</span>`;
+    // En büyük katkı akraba bir dilden geliyorsa sebebi ayrı satırda söyle.
+    const [tl, , tf, tvia] = rows[0];
+    if (tf < 1 && LG[tvia]) {
+      return satir + `<span class="tkin">${esc(t().tipKin(ln(LG[tvia]), ln(tl), Math.round(tf * 100)))}</span>`;
+    }
+    return satir;
   }
   // Pencere yeniden boyutlanınca ipucu eski yerinde kalıyordu: imleç
   // hareket etmediği için gizlenmiyor, mutlak konumu da artık yanlış —
@@ -4522,6 +4591,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     // aşağıda doğru karşılığıyla yazıyor.
     set("#askWorld", t().askWorld); set("#askMe", t().askMe);
     set("#askTipText", t().askTip); set("#askTipCta", t().askTipCta);
+    // ülke adları da dile bağlı: metni sıfırla, applyNames yeniden yazsın
+    if (typeof nameNodes !== "undefined" && nameNodes) nameNodes.forEach((n) => { n.textContent = ""; });
     set("#tourSkip", t().tourSkip);
     if (tourAt >= 0) tourGo(tourAt);
     set("#keyTitle", t().families);
