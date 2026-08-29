@@ -10,6 +10,16 @@ Numaralandırma [semantik sürümleme](https://semver.org/lang/tr/) mantığın�
 - **1.0.0** — veri katmanı oturduğunda, kaynakların tamamı belgelenip il
   rakamlarının anket temelli olanları ayrıştırıldığında.
 
+## v0.24.2 — 21 Ağustos 2026
+
+**Geniş ekranda sayfanın kenarları boş duruyordu.** Genişlik sınırı 1560
+pikselde sabitti: 2560'lık bir ekranda içerik 1492 piksel kalıyor, iki yanda
+534'er piksel — ekranın %42'si — kullanılmıyordu. Sınır artık ekranla birlikte
+açılıyor (en çok 2140). Yan sütunlar sabit genişlikte olduğu için büyüyen tek
+yer harita: 2560'ta 1170'ten 1750 piksele çıktı, kenar boşluğu 534'ten 244'e
+indi. 1560'ın altında kural hiç bağlamıyor, yani dar ekranlarda hiçbir şey
+değişmiyor.
+
 ## v0.24.1 — 21 Ağustos 2026
 
 **Aynı kutuda hem "%69'u ile konuşabilirsin" hem "hiçbir diliniz burada
