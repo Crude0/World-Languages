@@ -225,6 +225,10 @@ REGIONAL = {
     "nub":  ("Nuba dilleri", "Nuba", "Nil-Sahra dilleri", O),
     "dje":  ("Zarma", "Zarmaciine", "Nil-Sahra dilleri", O),
     "nah":  ("Nahuatl", "Nāhuatl", "Uto-Aztek dilleri", O),
+    # İtalya'nın bölge verisi ülke listesine katılınca 2 milyonu aşan iki dil
+    # dizinde görünmüyordu (2 milyon üstü her dil tabloda olmalı, bkz. DATA.md).
+    "nap":   ("Napolice", "Napulitano", "Hint-Avrupa · Roman", R),
+    "scn":   ("Sicilyaca", "Sicilianu", "Hint-Avrupa · Roman", R),
 }
 
 # Aynı dilin iki yazımı. Dağılım tabloları yıllar içinde farklı adlarla
@@ -247,6 +251,10 @@ ALIAS = {
     "Yakutça": "Sahaca",
     "İnuitçe": "İnuktitut",
     "Hmong": "Miao dilleri",
+    # tools/check-cldr.py buldu: Çin'in listesinde "Yi" yazıyordu, dil tablosunda
+    # "Yice"; 8,5 milyon kişi haritada ve dizinde görünmüyordu.
+    "Yi": "Yice",
+    "Belucice": "Beluçça",
 }
 
 L = {
@@ -695,6 +703,37 @@ for table in (MIX, L2):
             merged[k] = max(merged.get(k, 0), pct)
         table[_cid] = sorted(merged.items(), key=lambda r: -r[1])
 
+# Bölge verisi -> ülke listesi. Bölgelere ayrılmış ülkelerde il/eyalet tabloları
+# ülke listesinden zengindi: Nijerya'nın eyaletlerinde Fulaca %4,5, Kanuri
+# %2,5, Tiv %1,8 vardı, ülke listesinde yalnız dört dil; Rusya'nın
+# cumhuriyetlerindeki Kafkas ve Volga dilleri de ülke kartında görünmüyordu
+# (tools/check-cldr.py buldu). Ülke listesinde olmayan dil, bölgelerin
+# nüfusuyla ağırlıklandırılmış payıyla eklenir (%0,1 ve üzeri). Ülke
+# listesinde zaten olan dile dokunulmaz: o rakam kendi kaynağından geliyor.
+# İtalya ve Fransa'nın bölgesel dilleri de dâhil (Napolice, Oksitanca…):
+# bölge katmanı onları zaten ev dili sayıyor, ülke düzeyi bununla tutarlı.
+from subdiv import SUB, SUBPOP, US_FALLBACK
+from_subs = []
+for _cid in sorted({s.split("-", 1)[0] for s in SUB}):
+    _sids = [s for s in SUBPOP if s.startswith(_cid + "-")]
+    _total = sum(SUBPOP[s] for s in _sids)
+    if not _total:
+        continue
+    _agg = {}
+    for s in _sids:
+        for name, pct in SUB.get(s) or (US_FALLBACK if _cid == "840" else MIX.get(_cid, [])):
+            k = ALIAS.get(name, name)
+            _agg[k] = _agg.get(k, 0) + SUBPOP[s] * pct / 100
+    _cur = list(MIX.get(_cid, []))
+    _have = {n for n, _ in _cur}
+    for name, ppl in sorted(_agg.items(), key=lambda r: -r[1]):
+        share = ppl / _total * 100
+        if name in _have or share < 0.1:
+            continue
+        _cur.append((name, round(share, 1) if share >= 1 else round(share, 2)))
+        from_subs.append((_cid, name, _cur[-1][1]))
+    MIX[_cid] = sorted(_cur, key=lambda r: -r[1])
+
 # Tutarlılık: bir dili konuşanların payı, o dili evde konuşanların payından
 # küçük olamaz. İsveç'teki 95/85 çifti iki ayrı ölçü (konuşan / evde konuşan)
 # ama Hırvatistan'da sıra tersine dönmüştü ve bu tanım gereği imkânsız.
@@ -997,6 +1036,8 @@ print("  çoğunluk dili olmayan:", sum(1 for c in C.values() if not c[3]))
 print(f"  dil dağılımı olan: {len(MIX)}/{len(C)}  ·  ikinci dil verisi olan: {len(L2)}/{len(C)}")
 print(f"  diaspora katmanı: {len(DIASPORA)} ülkeye {added} satır eklendi  ·  "
       f"toplam MIX satırı: {sum(len(v) for v in MIX.values())}")
+print(f"  bölge verisinden ülke listelerine: {len(from_subs)} satır, "
+      f"{len({c for c, _, _ in from_subs})} ülke")
 tr_in = langs["tr"]["in"]
 print("  Türkçe:", ", ".join(f"{countries[i]['n']} %{p}" for i, p in tr_in))
 eksik = sorted(set(C) - set(MIX))

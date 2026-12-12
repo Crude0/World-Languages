@@ -189,7 +189,15 @@ MIX = {
     "748": [("Sisvati", 90), ("Zuluca", 5)],
     "768": [("Eve", 40), ("Kabiye", 23), ("Fransızca", 40)],
     "788": [("Arapça", 98), ("Berberi (Tamazight)", 1)],
-    "800": [("Ganda", 40), ("Runyankole", 10), ("Ateso", 8), ("Lango", 6)],
+    # Uganda'nın altı dili dil tablosunda vardı ama hiçbir ülkeye bağlı değildi
+    # (Uganda'nın bölge katmanı yok); nüfusun %36'sı hiçbir dile atanmamıştı.
+    # Kaynak: UBOS 2014 Ulusal Nüfus ve Konut Sayımı Ana Raporu, Tablo 4.3 ve
+    # Ek Tablo A8 (etnik grup; dil sayımı yok, Nijerya'daki gibi vekil olarak
+    # kullanıldı). Basoga %8,8, Bakiga %7,1, Bagisu %4,9, Acholi %4,4,
+    # Lugbara %3,3, Banyoro %2,9 — alt uçtan yuvarlandı.
+    "800": [("Ganda", 40), ("Runyankole", 10), ("Ateso", 8), ("Lango", 6),
+            ("Soga", 8.5), ("Kiga", 7), ("Masaba", 4.5), ("Açoli", 4),
+            ("Lugbara", 3), ("Nyoro", 2.5)],
     "818": [("Arapça", 99)],
     "834": [("Svahili", 95), ("Sukuma", 8), ("Chagga", 3)],
     "854": [("Moore", 52), ("Fulfulde", 10), ("Diyula", 9), ("Gurma", 7)],

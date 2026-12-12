@@ -134,6 +134,7 @@ LANG_EN = {
     "gu": "Gujarati", "ka": "Georgian", "ht": "Haitian Creole", "ha": "Hausa",
     "hi": "Hindi", "hr": "Croatian", "jam": "Jamaican Patois", "ja": "Japanese",
     "kn": "Kannada", "yue": "Cantonese", "cnr": "Montenegrin", "kha": "Khasi",
+    "nap": "Neapolitan", "scn": "Sicilian",
     "ca": "Catalan", "kk": "Kazakh", "qu": "Quechua", "ks": "Kashmiri",
     "km": "Khmer", "rw": "Kinyarwanda", "rn": "Kirundi", "zdj": "Comorian",
     "kok": "Konkani", "ko": "Korean", "kri": "Krio", "ku": "Kurdish",

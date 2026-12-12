@@ -53,6 +53,26 @@ soruyu ilk kez 2022'de sordu), Nijerya için Ethnologue ve etnik dağılım
 tahminleri (dil sorusu soran sayım yok), Fransa için INED/INSEE anketleri
 (sayım dil sormaz). Nijerya ve Fransa rakamları bu yüzden tahmindir.
 
+**Bölge verisi ülke listesini tamamlıyor.** Bölgelere ayrılmış ülkelerde il ve
+eyalet tabloları ülke listesinden zengindi: Nijerya'nın eyaletlerinde Fulaca,
+Kanuri ve Tiv vardı, ülke listesinde yalnız dört dil. Derleme artık ülke
+listesinde olmayan her dili bölgelerin nüfusuyla ağırlıklandırılmış payıyla
+ekliyor (%0,1 ve üzeri; 12 ülkede 54 satır). Ülke listesinde zaten olan bir
+dilin payına dokunulmuyor, o rakam kendi kaynağından geliyor. İtalya ve
+Fransa'nın bölgesel dilleri (Napolice, Sicilyaca, Oksitanca, Bretonca…) de
+dâhil: bölge katmanı onları zaten ev dili sayıyor.
+
+**Uganda** için dil sorusu soran sayım yok. Ülke listesindeki altı dil (Soga,
+Kiga, Masaba, Açoli, Lugbara, Nyoro) UBOS 2014 Ulusal Nüfus ve Konut Sayımı Ana
+Raporu'nun etnik dağılım tablosundan (Tablo 4.3 ve Ek Tablo A8) vekil olarak
+alındı, Nijerya'daki gibi; rakamlar alt uçtan yuvarlandı.
+
+**Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
+ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
+bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç
+saymadığı diller. CLDR'ın yüzdesi ikinci dili de katabildiği için çıktı bir
+düzeltme değil; her satır bir sayımla doğrulanmadan veriye girmiyor.
+
 **Kapsam dışında bırakılanlar.** Brezilya'nın 27 eyaleti alınmadı: hepsinde
 Portekizce ~%98, yani 2389 noktalık geometrinin karşılığı tek renkli bir yüzey
 olurdu. Kırım, Sivastopol ve Paracel Adaları da alınmadı — Natural Earth

@@ -55,6 +55,28 @@ Zensus 2022 (the language predominantly spoken in the household — first asked 
 census asking about language; and INED/INSEE surveys for France, whose census
 does not ask either. The Nigerian and French figures are therefore estimates.
 
+**Regional data completes the country lists.** In the countries mapped at region
+level, the state and province tables were richer than the country list: Nigeria's
+states had Fula, Kanuri and Tiv while the country list held four languages. The
+build now adds every language missing from a country list with its share
+weighted by regional population (0.1% and above; 54 rows in 12 countries). A
+language already in the country list keeps its own figure, which comes from its
+own source. Italy's and France's regional languages (Neapolitan, Sicilian,
+Occitan, Breton…) are included: the region layer already counts them as home
+languages.
+
+**Uganda** has no census question on language. The six languages added to its
+list (Soga, Kiga, Masaba, Acholi, Lugbara, Nyoro) use the ethnic breakdown of the
+UBOS 2014 National Population and Housing Census Main Report (Table 4.3 and
+Appendix Table A8) as a proxy, as for Nigeria, rounded down.
+
+**An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
+CLDR's territory–language table and prints a worklist: languages attached to no
+country, names that match no language record, and languages CLDR counts that the
+atlas does not count at all. CLDR's percentages can include second-language
+speakers, so the output is not a correction; no row enters the data until a
+census confirms it.
+
 **What is left out.** Brazil's 27 states are not included: Portuguese is around
 98% in every one of them, so 2389 points of geometry would buy a single flat
 colour. Crimea, Sevastopol and the Paracel Islands are not included either —
