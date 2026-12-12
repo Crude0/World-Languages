@@ -180,7 +180,23 @@ MIX = {
     "174": [("Komorca", 97), ("Fransızca", 5)],
     "178": [("Fransızca", 78), ("Kituba", 30), ("Lingala", 30)],
     "180": [("Fransızca", 51), ("Lingala", 40), ("Svahili", 35), ("Kikongo", 15), ("Tshiluba", 15)],
-    "204": [("Fon", 25), ("Yoruba", 12), ("Bariba", 9), ("Fransızca", 35)],
+    # 2002 sayımı (RGPH3, 6,77 milyon kişi). Benin sayımı dil sormuyor; INSAE'nin
+    # etnik alt grupları dil adıyla kodlanıyor, Kenya'daki gibi vekil olarak
+    # kullanıldı. Kaynak: Assani, ODSEF 2009, ek tablolar A2–A9. Nagot Yoruba'nın
+    # Benin'deki adı, Boo Boko'nun; Gando Fulfulde konuşuyor; Otamari/Somba
+    # Ditammari konuşuyor. %0,1 altı gruplar ve 1,4'lük "diğer" (Hausa, yabancılar)
+    # yok. 2013 sayımı yalnız dokuz ana grubu yayımladı. Fransızca ortak dil
+    # olarak ikinci dil listesinde (L2).
+    "204": [("Fon", 17.64), ("Aja", 8.73), ("Yoruba", 8.63), ("Bariba", 8.34),
+            ("Fulfulde", 6.95), ("Gun", 6.25), ("Ayizo", 4.28), ("Mahi", 3.17),
+            ("Saxwe", 2.58), ("Weme", 2.5), ("Toli", 2.39), ("Dendi", 2.36),
+            ("Ditammari", 1.86), ("Yom", 1.85), ("İdaasha", 1.5), ("Biali", 1.43),
+            ("Kotafon", 1.43), ("Xwla", 1.41), ("Holi", 1.36), ("Tofin", 1.26),
+            ("Lokpa", 1.23), ("Mina", 1.15), ("Waama", 1.01), ("Nateni", 0.9),
+            ("Boko", 0.82), ("Xwela", 0.75), ("Waci", 0.54), ("Gurma", 0.54),
+            ("İfe", 0.4), ("Anii", 0.35), ("Mokole", 0.32), ("Seto", 0.3), ("Tem", 0.2),
+            ("Yende", 0.19), ("Foodo", 0.18), ("Kabiye", 0.14), ("Ngangam", 0.13),
+            ("Zarma", 0.13)],
     "226": [("İspanyolca", 88), ("Fang", 32), ("Bubi", 7)],
     # 2007 sayımı (CSA), ulusal rapor Tablo 3.2: 73,8 milyon kişi, ana dil.
     # CSA'nın sitesi yanıt vermediği için raporun İnternet Arşivi kopyası.

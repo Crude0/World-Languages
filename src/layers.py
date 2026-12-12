@@ -403,7 +403,7 @@ OFF_NOTE = {
     "152": "Anayasada resmî dil yok; İspanyolca fiilî devlet dili.",
     "158": "1949'dan beri fiilî devlet dili Mandarin; 2018 yasası bütün "
            "yerli dilleri \"ulusal dil\" saydı.",
-    "204": "Fransızca tek resmî dil; evde en yaygın diller Fon ve Yoruba.",
+    "204": "Fransızca tek resmî dil; evde en yaygın diller Fon, Aja, Yoruba ve Bariba.",
     "208": "Anayasada resmî dil yok; Danca fiilî devlet dili. Komşusu İsveç "
            "2009'da İsveççeyi yasayla resmî yapmıştı.",
     "262": "Arapça ve Fransızca resmî; halkın çoğunluğu Somalice konuşuyor.",
