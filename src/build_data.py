@@ -229,6 +229,12 @@ REGIONAL = {
     # dizinde görünmüyordu (2 milyon üstü her dil tabloda olmalı, bkz. DATA.md).
     "nap":   ("Napolice", "Napulitano", "Hint-Avrupa · Roman", R),
     "scn":   ("Sicilyaca", "Sicilianu", "Hint-Avrupa · Roman", R),
+    # Pakistan 2023 ve Kenya 2019 sayımlarıyla gelen, 2 milyonu aşan diller.
+    "hno":   ("Hindko", "ہندکو", "Hint-Avrupa · Hint-Aryan", I),
+    "brh":   ("Brohice", "براہوئی", "Dravit dilleri", S),
+    "kam":   ("Kamba", "Kikamba", "Nijer-Kongo · Bantu", N),
+    "guz":   ("Gusii", "Ekegusii", "Nijer-Kongo · Bantu", N),
+    "mij":   ("Mijikenda", "Mijikenda", "Nijer-Kongo · Bantu", N),
 }
 
 # Aynı dilin iki yazımı. Dağılım tabloları yıllar içinde farklı adlarla
@@ -541,7 +547,8 @@ C = {
  "288": ("Gana", "ak", 58, 1, "İngilizce resmî dil; 80'den fazla dil konuşuluyor.", AF, 0),
  "324": ("Gine", "ff", 32, 0, "Çoğunluk dili yok; Maninka ve Susu de büyük diller.", AF, 0),
  "384": ("Fildişi Sahili", "fr", 70, 1, "Diyula ticaret dili olarak yaygın.", AF, 0),
- "404": ("Kenya", "sw", 90, 1, "İngilizce de resmî; Kikuyu en büyük ana dil.", AF, 0),
+ # Svahili ortak dil sayılıyor (ikinci dil, %75); ev dillerinin hiçbiri çoğunluk değil.
+ "404": ("Kenya", "ki", 17, 0, "Çoğunluk dili yok; en büyük ev dili Kikuyu. Svahili ortak dil, İngilizceyle birlikte resmî; ikisi de ikinci dil olarak sayılıyor.", AF, 0),
  "426": ("Lesotho", "st", 98, 1, "", AF, 0),
  "430": ("Liberya", "en", 85, 1, "Günlük dil büyük ölçüde Liberya İngilizcesi ve Kpelle gibi yerel diller.", AF, 0),
  "434": ("Libya", "ar", 95, 1, "", AF, 0),
@@ -573,7 +580,9 @@ C = {
  "788": ("Tunus", "ar", 98, 1, "Fransızca ikinci dil olarak yaygın.", AF, 0),
  "800": ("Uganda", "lg", 40, 0, "Çoğunluk dili yok; İngilizce ve Svahili resmî diller.", AF, 0),
  "818": ("Mısır", "ar", 99, 1, "", AF, 0),
- "834": ("Tanzanya", "sw", 95, 1, "Ana dil olarak azınlık; ulusal ortak dil olarak neredeyse herkes konuşuyor.", AF, 0),
+ # Svahili ortak dil sayılıyor (ikinci dil). Sayım dil ve etnik köken sormuyor;
+ # ev dillerinin çoğunun payı bilinmiyor, nüfusun büyük kısmı atanmamış kalıyor.
+ "834": ("Tanzanya", "suk", 8, 0, "Çoğunluk dili yok; sayım dil ve etnik köken sormadığı için ev dillerinin çoğunun payı bilinmiyor. Svahili ortak dil, İngilizceyle birlikte resmî; ikisi de ikinci dil olarak sayılıyor.", AF, 0),
  "854": ("Burkina Faso", "mos", 52, 1, "Fransızca resmî; 60'tan fazla dil var.", AF, 0),
  "894": ("Zambiya", "bem", 35, 0, "Çoğunluk dili yok; Nyanja ve İngilizce de yaygın.", AF, 0),
  "902": ("Somaliland", "so", 95, 1, "", AF, 0),
@@ -859,7 +868,9 @@ def script_of(slug, endonym):
 langs = {}
 for slug, (tr, endo, fam, grp) in L.items():
     ids = [cid for cid, c in C.items() if c[1] == slug]
-    if not ids and slug not in REGIONAL and slug not in OFFICIAL_ONLY:
+    # Hiçbir ülkede çoğunluk olmayan ama ülke listelerinde geçen dil de kalır
+    # (Svahili, Kenya ve Tanzanya'da ortak dil sayılınca böyle oldu).
+    if not ids and slug not in REGIONAL and slug not in OFFICIAL_ONLY and not where[slug]:
         print("KULLANILMAYAN DİL:", slug, tr)
         continue
     rows = sorted(where[slug], key=lambda r: -POP[r[0]] * r[1])

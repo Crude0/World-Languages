@@ -41,6 +41,10 @@ jobs:
       - name: veri ve sayfaları derle
         run: make
 
+      # Veri kapsamı geri gitmesin: atanmamış nüfus eşiği ve bağlanmamış dil
+      - name: veri kapsamı
+        run: python3 tools/guard-data.py
+
       - name: yayımlanan kopya güncel mi
         run: |
           if ! git diff --exit-code; then

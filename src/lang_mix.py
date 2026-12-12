@@ -118,8 +118,19 @@ MIX = {
     "462": [("Divehi", 98)],
     "496": [("Moğolca", 95), ("Kazakça", 5)],
     "512": [("Arapça", 76), ("Belucice", 5), ("Urduca", 5), ("Svahili", 2)],
-    "524": [("Nepalce", 45), ("Maithili", 12), ("Bhojpuri", 6), ("Tharu", 6)],
-    "586": [("Pencapça", 38), ("Peştuca", 18), ("Sindhi", 15), ("Urduca", 8), ("Saraiki", 12)],
+    # Nepal: 2021 Ulusal Nüfus ve Konut Sayımı, ana dil (29,16 milyon; ulusal
+    # kast/etnisite, dil ve din raporu). Önceki dört satır nüfusun %69'unu
+    # kapsıyordu; %0,5 ve üzerindeki 16 dil alt uçtan yuvarlandı.
+    "524": [("Nepalce", 44.8), ("Maithili", 11), ("Bhojpuri", 6.2), ("Tharu", 5.8),
+            ("Tamang", 4.8), ("Bajjika", 3.8), ("Avadhi", 2.9), ("Nevari", 2.9),
+            ("Magar", 2.7), ("Doteli", 1.7), ("Urduca", 1.4), ("Limbu", 1.2),
+            ("Gurung", 1.1), ("Magahi", 0.7), ("Baitadeli", 0.5), ("Rai", 0.5)],
+    # Pakistan: 2023 sayımı, ana dil (PBS "Population by Mother Tongue, Sex and
+    # Rural/Urban, Census-2023", 19 Temmuz 2024; Gilgit-Baltistan ve Azad
+    # Keşmir hariç). Beluçça, Hintko ve Brohice listede hiç yoktu.
+    "586": [("Pencapça", 37), ("Peştuca", 18), ("Sindhi", 14.3), ("Saraiki", 12),
+            ("Urduca", 9.2), ("Beluçça", 3.3), ("Hindko", 2.3), ("Brohice", 1.1),
+            ("Mewati", 0.4), ("Kohistani", 0.4)],
     "608": [("Filipince (Tagalog)", 39.9), ("Cebuano", 22.5), ("Hiligaynon", 7.3),
               ("Ilocano", 7.1), ("Bikol", 3.9), ("Waray", 2.6), ("Kapampangan", 2.4),
               ("Maguindanao", 1.4), ("Pangasinan", 1.3), ("Maranao", 1.1), ("Tausug", 1.1)],
@@ -160,7 +171,13 @@ MIX = {
     "288": [("Akanca", 44), ("Eve", 13), ("Ga", 8), ("Dagbani", 4)],
     "324": [("Fulaca", 32), ("Maninka", 30), ("Susu", 11), ("Kissi", 6)],
     "384": [("Fransızca", 70), ("Diyula", 15), ("Baule", 12), ("Senufo", 10)],
-    "404": [("Svahili", 90), ("Kikuyu", 17), ("Luhya", 14), ("Luo", 10), ("Kalenjin", 13)],
+    # Kenya: 2019 sayımı, etnik grup (KNBS Cilt IV; 47,56 milyon). Dil sorusu
+    # yok, Nijerya ve Uganda'daki gibi vekil olarak kullanıldı. Kamba, Somali,
+    # Gusii, Mijikenda, Meru, Masai ve Turkana listede yoktu.
+    # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %75).
+    "404": [("Kikuyu", 17), ("Luhya", 14), ("Luo", 10.6), ("Kalenjin", 13),
+            ("Kamba", 9.8), ("Somalice", 5.8), ("Gusii", 5.6), ("Mijikenda", 5.2),
+            ("Meru", 4.1), ("Masai", 2.5), ("Turkana", 2.1)],
     "426": [("Sesotho", 98), ("Zuluca", 2)],
     "430": [("İngilizce", 85), ("Kpelle", 10), ("Bassa", 8), ("Grebo", 5)],
     "434": [("Arapça", 95), ("Berberi (Tamazight)", 5)],
@@ -199,7 +216,8 @@ MIX = {
             ("Soga", 8.5), ("Kiga", 7), ("Masaba", 4.5), ("Açoli", 4),
             ("Lugbara", 3), ("Nyoro", 2.5)],
     "818": [("Arapça", 99)],
-    "834": [("Svahili", 95), ("Sukuma", 8), ("Chagga", 3)],
+    # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %80).
+    "834": [("Sukuma", 8), ("Chagga", 3)],
     "854": [("Moore", 52), ("Fulfulde", 10), ("Diyula", 9), ("Gurma", 7)],
     "894": [("Bemba", 35), ("Nyanja", 20), ("Tonga", 11), ("Lozi", 6)],
     "902": [("Somalice", 95), ("Arapça", 5)],

@@ -135,6 +135,7 @@ LANG_EN = {
     "hi": "Hindi", "hr": "Croatian", "jam": "Jamaican Patois", "ja": "Japanese",
     "kn": "Kannada", "yue": "Cantonese", "cnr": "Montenegrin", "kha": "Khasi",
     "nap": "Neapolitan", "scn": "Sicilian",
+    "hno": "Hindko", "brh": "Brahui", "kam": "Kamba", "guz": "Gusii", "mij": "Mijikenda",
     "ca": "Catalan", "kk": "Kazakh", "qu": "Quechua", "ks": "Kashmiri",
     "km": "Khmer", "rw": "Kinyarwanda", "rn": "Kirundi", "zdj": "Comorian",
     "kok": "Konkani", "ko": "Korean", "kri": "Krio", "ku": "Kurdish",
@@ -161,6 +162,8 @@ LANG_EN = {
 
 # --------------------- dağılım tablolarında geçen diğer dil adları (210)
 OTHER_EN = {
+    # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
+    "Mewati": "Mewati", "Kohistani": "Kohistani", "Tamang": "Tamang", "Bajjika": "Bajjika", "Avadhi": "Awadhi", "Nevari": "Newar", "Magar": "Magar", "Doteli": "Doteli", "Gurung": "Gurung", "Magahi": "Magahi", "Baitadeli": "Baitadeli", "Rai": "Rai", "Meru": "Meru", "Masai": "Maasai", "Turkana": "Turkana",
     "Abhazca": "Abkhaz", "Adi": "Adi", "Afarca": "Afar", "Afrikaanca": "Afrikaans",
         "Afarca": "Afar",
     "Açece": "Acehnese",
@@ -330,7 +333,7 @@ NOTE_EN = {
     "384": "Dyula is widespread as a language of trade.",
     "388": "English is official; Patois is the everyday spoken language.",
     "398": "Russian is still a very widespread lingua franca.",
-    "404": "English is also official; Kikuyu is the largest first language.",
+    "404": "No majority language; Kikuyu is the largest home language. Swahili is the common language and, with English, official; both are counted as second languages.",
     "414": "Much of the population consists of foreign workers.",
     "417": "Russian has official status as a lingua franca.",
     "422": "French and English are very common in education.",
@@ -401,7 +404,7 @@ NOTE_EN = {
     "804": "Russian is still the everyday language for a large share of people.",
     "807": "Albanian is the second official language (~25%).",
     "826": "Welsh, Scots and Gaelic are regional languages.",
-    "834": "A minority as a first language; almost everyone speaks it as the national lingua franca.",
+    "834": "No majority language; the census asks neither language nor ethnicity, so most home-language shares are unknown. Swahili is the common language and, with English, official; both are counted as second languages.",
     "840": "Spanish is a first language for ~13%.",
     "854": "French is official; more than 60 languages.",
     "876": "Wallisian and Futunan dominate daily life.",

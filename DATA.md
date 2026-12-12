@@ -67,6 +67,18 @@ Kiga, Masaba, Açoli, Lugbara, Nyoro) UBOS 2014 Ulusal Nüfus ve Konut Sayımı 
 Raporu'nun etnik dağılım tablosundan (Tablo 4.3 ve Ek Tablo A8) vekil olarak
 alındı, Nijerya'daki gibi; rakamlar alt uçtan yuvarlandı.
 
+**Pakistan, Nepal ve Kenya** yeni sayımlarla güncellendi. Pakistan 2023 sayımının
+ana dil tablosu (PBS, Gilgit-Baltistan ve Azad Keşmir hariç) Beluçça, Hintko ve
+Brohice'yi getirdi; Nepal 2021 sayımının ana dil tablosundan %0,5 ve üzerindeki
+16 dil alındı. Kenya sayımı dil sormuyor: 2019 sayımının etnik grup tablosu
+(KNBS Cilt IV) vekil olarak kullanıldı. Svahili Kenya'da ortak dil olarak
+sayılıyor: ev dili listesinde değil, ikinci dil listesinde (%75). Bu yüzden
+Kenya'nın çoğunluk dili yok; haritada en büyük ev dili Kikuyu (%17) görünüyor.
+Önceki %90'lık Svahili ev dili payı hiçbir sayımdan gelmiyordu. Tanzanya'da da
+aynı kural uygulandı (önce %95); orada sayım ne dil ne etnik köken sorduğu için
+ev dillerinin yalnız Sukuma ve Chagga payı biliniyor, nüfusun büyük kısmı
+bilinçli olarak hiçbir dile atanmamış kalıyor.
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç

@@ -70,6 +70,19 @@ list (Soga, Kiga, Masaba, Acholi, Lugbara, Nyoro) use the ethnic breakdown of th
 UBOS 2014 National Population and Housing Census Main Report (Table 4.3 and
 Appendix Table A8) as a proxy, as for Nigeria, rounded down.
 
+**Pakistan, Nepal and Kenya** were updated from newer censuses. Pakistan's 2023
+mother-tongue table (PBS, excluding Gilgit-Baltistan and Azad Kashmir) added
+Balochi, Hindko and Brahui; from Nepal's 2021 mother-tongue table every language
+at 0.5% and above was taken (16 languages). Kenya's census asks no language
+question, so the ethnic table of the 2019 census (KNBS Volume IV) is used as a
+proxy. Swahili is counted as Kenya's common language: it is on the second-language
+list (75%), not the home-language list. Kenya therefore has no majority language,
+and the map shows its largest home language, Kikuyu (17%). The earlier 90%
+home-language share for Swahili came from no census. The same rule applies to
+Tanzania (previously 95%); its census asks neither language nor ethnicity, so only
+the Sukuma and Chagga shares are known and most of the population is deliberately
+left unassigned.
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the
