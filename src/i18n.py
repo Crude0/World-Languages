@@ -135,6 +135,7 @@ LANG_EN = {
     "hi": "Hindi", "hr": "Croatian", "jam": "Jamaican Patois", "ja": "Japanese",
     "kn": "Kannada", "yue": "Cantonese", "cnr": "Montenegrin", "kha": "Khasi",
     "nap": "Neapolitan", "scn": "Sicilian",
+    "hno": "Hindko", "brh": "Brahui", "kam": "Kamba", "guz": "Gusii", "mij": "Mijikenda",
     "ca": "Catalan", "kk": "Kazakh", "qu": "Quechua", "ks": "Kashmiri",
     "km": "Khmer", "rw": "Kinyarwanda", "rn": "Kirundi", "zdj": "Comorian",
     "kok": "Konkani", "ko": "Korean", "kri": "Krio", "ku": "Kurdish",
@@ -161,6 +162,8 @@ LANG_EN = {
 
 # --------------------- dağılım tablolarında geçen diğer dil adları (210)
 OTHER_EN = {
+    # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
+    "Mewati": "Mewati", "Kohistani": "Kohistani", "Tamang": "Tamang", "Bajjika": "Bajjika", "Avadhi": "Awadhi", "Nevari": "Newar", "Magar": "Magar", "Doteli": "Doteli", "Gurung": "Gurung", "Magahi": "Magahi", "Baitadeli": "Baitadeli", "Rai": "Rai", "Meru": "Meru", "Masai": "Maasai", "Turkana": "Turkana",
     "Abhazca": "Abkhaz", "Adi": "Adi", "Afarca": "Afar", "Afrikaanca": "Afrikaans",
         "Afarca": "Afar",
     "Açece": "Acehnese",

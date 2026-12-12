@@ -229,6 +229,12 @@ REGIONAL = {
     # dizinde görünmüyordu (2 milyon üstü her dil tabloda olmalı, bkz. DATA.md).
     "nap":   ("Napolice", "Napulitano", "Hint-Avrupa · Roman", R),
     "scn":   ("Sicilyaca", "Sicilianu", "Hint-Avrupa · Roman", R),
+    # Pakistan 2023 ve Kenya 2019 sayımlarıyla gelen, 2 milyonu aşan diller.
+    "hno":   ("Hindko", "ہندکو", "Hint-Avrupa · Hint-Aryan", I),
+    "brh":   ("Brohice", "براہوئی", "Dravit dilleri", S),
+    "kam":   ("Kamba", "Kikamba", "Nijer-Kongo · Bantu", N),
+    "guz":   ("Gusii", "Ekegusii", "Nijer-Kongo · Bantu", N),
+    "mij":   ("Mijikenda", "Mijikenda", "Nijer-Kongo · Bantu", N),
 }
 
 # Aynı dilin iki yazımı. Dağılım tabloları yıllar içinde farklı adlarla
