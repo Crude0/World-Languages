@@ -193,7 +193,19 @@ MIX = {
     "478": [("Arapça", 80), ("Pulaar", 10), ("Soninke", 5), ("Volofça", 5)],
     "480": [("Mauritius Kreolcesi", 86), ("Bhojpuri", 5), ("Fransızca", 4)],
     "504": [("Arapça", 92), ("Berberi (Tamazight)", 26)],
-    "508": [("Portekizce", 50), ("Makhuwa", 26), ("Changana", 11), ("Sena", 7)],
+    # IV. Sayım 2017 (INE), Quadro 23: evde en sık konuşulan dil, 5 yaş üstü
+    # 22,2 milyon. Ülke tablosu dokuz dil veriyor; "diğer Mozambik dilleri"
+    # (%11,9) 11 eyalet tablosundan ayrıldı. Ülke tablosundaki Cinyanja,
+    # Tete ve Manica'daki Cinyungwe'yi de kapsıyor; Nyungwe ayrı yazıldı.
+    # Zambezia'nın ev dili tablosu arşivde yok, Lolo onun ana dil tablosundan
+    # (Quadro 22). Cabo Delgado'da %16 "bilinmiyor"; Makonde'nin düşük çıkması
+    # muhtemelen bundan. Eski %50 Portekizce hiçbir sayımdan gelmiyordu.
+    "508": [("Makhuwa", 26.3), ("Portekizce", 16.8), ("Changana", 8.9), ("Lomwe", 7.1),
+            ("Sena", 6.9), ("Çeva", 5.9), ("Chuwabo", 4.4), ("Ndau", 3.7), ("Tswa", 3.5),
+            ("Nyungwe", 2.3), ("Yao", 1.9), ("Chopi", 1.1), ("Tewe", 0.95),
+            ("Bitonga", 0.72), ("Lolo", 0.7), ("Manyika", 0.65), ("Barwe", 0.63),
+            ("Mwani", 0.44), ("Koti", 0.28), ("Makonde", 0.28), ("Şonaca", 0.21),
+            ("Ronga", 0.21), ("Svahili", 0.13)],
     "516": [("Oşivambo", 49), ("Nama-Damara", 11), ("Afrikaanca", 10), ("Herero", 9)],
     "562": [("Hausa", 60), ("Zarma", 21), ("Tamaşek", 5), ("Fulfulde", 9)],
     "566": [("Hausa", 30), ("Yoruba", 20), ("İgboca", 18), ("Nijerya Pidgini", 60)],
@@ -449,7 +461,8 @@ L2 = {
     "478": [("Fransızca", 20)],
     "480": [("Fransızca", 70), ("İngilizce", 55)],
     "504": [("Fransızca", 35), ("İngilizce", 15), ("İspanyolca", 5)],
-    "508": [("Portekizce", 33)],
+    # 2017 sayımı, Quadro 24: Portekizce bilen %47,4; evde konuşan %16,8 çıkarıldı.
+    "508": [("Portekizce", 30.6)],
     "516": [("Afrikaanca", 45), ("İngilizce", 30)],
     "562": [("Fransızca", 13), ("Hausa", 30)],
     "566": [("İngilizce", 55), ("Nijerya Pidgini", 45)],

@@ -101,6 +101,19 @@ added. Germany's 16 states were updated from the Mikrozensus 2023 state table
 only people with a migration background by language, so everyone else is counted
 as German-speaking.
 
+**Mozambique** was rewritten from its 2017 census (INE, IV RGPH). INE's site
+could not be reached, so the tables come from Internet Archive copies made in
+2019–2020. The national table (Quadro 23, language spoken most often at home)
+gives nine languages; its "other Mozambican languages" row (11.9%) was split
+using the 11 provincial tables into Yao, Chopi, Bitonga, Ronga, Mwani, Makonde,
+Koti and the Shona varieties of Manica. The most common home language is Makhuwa
+(26.3%); Portuguese is second at 16.8%, but 47.4% of the population speak it
+(Quadro 24). The Kenya rule applies: Portuguese is counted as the common
+language on the second-language list (30.6%), and the map shows the largest home
+language, Makhuwa. The earlier 50% home-language share for Portuguese came from
+no census. In Cabo Delgado 16% of answers are "unknown", which probably explains
+the low Makonde figure (0.28%).
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the
