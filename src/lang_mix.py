@@ -216,7 +216,8 @@ MIX = {
             ("Soga", 8.5), ("Kiga", 7), ("Masaba", 4.5), ("Açoli", 4),
             ("Lugbara", 3), ("Nyoro", 2.5)],
     "818": [("Arapça", 99)],
-    "834": [("Svahili", 95), ("Sukuma", 8), ("Chagga", 3)],
+    # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %80).
+    "834": [("Sukuma", 8), ("Chagga", 3)],
     "854": [("Moore", 52), ("Fulfulde", 10), ("Diyula", 9), ("Gurma", 7)],
     "894": [("Bemba", 35), ("Nyanja", 20), ("Tonga", 11), ("Lozi", 6)],
     "902": [("Somalice", 95), ("Arapça", 5)],

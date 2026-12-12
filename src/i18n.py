@@ -404,7 +404,7 @@ NOTE_EN = {
     "804": "Russian is still the everyday language for a large share of people.",
     "807": "Albanian is the second official language (~25%).",
     "826": "Welsh, Scots and Gaelic are regional languages.",
-    "834": "A minority as a first language; almost everyone speaks it as the national lingua franca.",
+    "834": "No majority language; the census asks neither language nor ethnicity, so most home-language shares are unknown. Swahili is the common language and, with English, official; both are counted as second languages.",
     "840": "Spanish is a first language for ~13%.",
     "854": "French is official; more than 60 languages.",
     "876": "Wallisian and Futunan dominate daily life.",

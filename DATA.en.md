@@ -78,7 +78,10 @@ question, so the ethnic table of the 2019 census (KNBS Volume IV) is used as a
 proxy. Swahili is counted as Kenya's common language: it is on the second-language
 list (75%), not the home-language list. Kenya therefore has no majority language,
 and the map shows its largest home language, Kikuyu (17%). The earlier 90%
-home-language share for Swahili came from no census.
+home-language share for Swahili came from no census. The same rule applies to
+Tanzania (previously 95%); its census asks neither language nor ethnicity, so only
+the Sukuma and Chagga shares are known and most of the population is deliberately
+left unassigned.
 
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no

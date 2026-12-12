@@ -21,17 +21,22 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 MAX_UNASSIGNED_MN = 177          # milyon kişi
 ORPHAN_OK = {"la"}               # bağlanmamış olabilecek diller
+# Kaynağı hiç olmadığı için bilerek atanmamış bırakılan ülkeler: eşiğe sayılmaz,
+# ayrıca yazdırılır. Kaynak bulunursa buradan çıkarılmalı.
+KNOWN_GAPS = {"834": "Tanzanya: sayım dil ve etnik köken sormuyor"}
 
 D = json.load(open(HERE / "data.json", encoding="utf-8"))
 C, L = D["countries"], D["langs"]
 
-unassigned = sum(c["pop"] * max(0.0, 100 - sum(p for _, p in c.get("mix", []))) / 100
-                 for c in C.values()) / 1000          # pop bin kişi -> milyon
+gap = lambda c: c["pop"] * max(0.0, 100 - sum(p for _, p in c.get("mix", []))) / 100 / 1000
+unassigned = sum(gap(c) for cid, c in C.items() if cid not in KNOWN_GAPS)   # milyon
 orphans = sorted(k for k, l in L.items()
                  if not l.get("in") and not l.get("sub") and k not in ORPHAN_OK)
 
 fail = []
 print(f"atanmamış nüfus: {unassigned:.1f} mn (eşik {MAX_UNASSIGNED_MN} mn)")
+for cid, why in KNOWN_GAPS.items():
+    print(f"  bilinen boşluk, sayılmadı: {gap(C[cid]):.1f} mn · {why}")
 if unassigned > MAX_UNASSIGNED_MN:
     fail.append(f"atanmamış nüfus eşiği aştı: {unassigned:.1f} > {MAX_UNASSIGNED_MN} mn")
 print(f"bağlanmamış dil: {len(orphans)}")

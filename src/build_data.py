@@ -580,7 +580,9 @@ C = {
  "788": ("Tunus", "ar", 98, 1, "Fransızca ikinci dil olarak yaygın.", AF, 0),
  "800": ("Uganda", "lg", 40, 0, "Çoğunluk dili yok; İngilizce ve Svahili resmî diller.", AF, 0),
  "818": ("Mısır", "ar", 99, 1, "", AF, 0),
- "834": ("Tanzanya", "sw", 95, 1, "Ana dil olarak azınlık; ulusal ortak dil olarak neredeyse herkes konuşuyor.", AF, 0),
+ # Svahili ortak dil sayılıyor (ikinci dil). Sayım dil ve etnik köken sormuyor;
+ # ev dillerinin çoğunun payı bilinmiyor, nüfusun büyük kısmı atanmamış kalıyor.
+ "834": ("Tanzanya", "suk", 8, 0, "Çoğunluk dili yok; sayım dil ve etnik köken sormadığı için ev dillerinin çoğunun payı bilinmiyor. Svahili ortak dil, İngilizceyle birlikte resmî; ikisi de ikinci dil olarak sayılıyor.", AF, 0),
  "854": ("Burkina Faso", "mos", 52, 1, "Fransızca resmî; 60'tan fazla dil var.", AF, 0),
  "894": ("Zambiya", "bem", 35, 0, "Çoğunluk dili yok; Nyanja ve İngilizce de yaygın.", AF, 0),
  "902": ("Somaliland", "so", 95, 1, "", AF, 0),
@@ -866,7 +868,9 @@ def script_of(slug, endonym):
 langs = {}
 for slug, (tr, endo, fam, grp) in L.items():
     ids = [cid for cid, c in C.items() if c[1] == slug]
-    if not ids and slug not in REGIONAL and slug not in OFFICIAL_ONLY:
+    # Hiçbir ülkede çoğunluk olmayan ama ülke listelerinde geçen dil de kalır
+    # (Svahili, Kenya ve Tanzanya'da ortak dil sayılınca böyle oldu).
+    if not ids and slug not in REGIONAL and slug not in OFFICIAL_ONLY and not where[slug]:
         print("KULLANILMAYAN DİL:", slug, tr)
         continue
     rows = sorted(where[slug], key=lambda r: -POP[r[0]] * r[1])
