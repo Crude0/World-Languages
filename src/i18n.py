@@ -164,6 +164,8 @@ LANG_EN = {
 OTHER_EN = {
     # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
     # 2017 Mozambik sayımıyla gelenler
+    # 2007 Etiyopya sayımıyla gelenler
+    "Gedeo": "Gedeo", "Silte": "Silte", "Kafa": "Kafa", "Kambaata": "Kambaata", "Dawro": "Dawro", "Awngi": "Awngi", "Gofa": "Gofa", "Bench": "Bench", "Aari": "Aari", "Konso": "Konso", "Alaba": "Alaba", "Xamtanga": "Xamtanga", "Berta": "Berta", "Gumuz": "Gumuz", "Koorete": "Koorete", "Me'en": "Me'en", "Tembaro": "Tembaro", "Male": "Male", "Basketo": "Basketo", "Yem": "Yem", "Anuak": "Anuak", "Konta": "Konta", "Shekkacho": "Shekkacho",
     # 2010 Endonezya sayımının dil grupları (BPS)
     "Cirebon dili": "Cirebonese", "Doğu Nusa Tenggara dilleri": "Languages of East Nusa Tenggara", "Ticaret Malaycası": "Trade Malay", "Musi dili": "Musi (Palembang)", "Güney ve Batı Sulawesi dilleri": "Languages of South and West Sulawesi", "Papua dilleri": "Languages of Papua", "Maluku dilleri": "Languages of Maluku", "Dayak dilleri": "Dayak languages", "Orta Malayca": "Central Malay", "Sumatra'nın diğer dilleri": "Other languages of Sumatra", "Doğu ve Güneydoğu Sulawesi dilleri": "Languages of East and Southeast Sulawesi", "Batı Nusa Tenggara'nın diğer dilleri": "Other languages of West Nusa Tenggara", "Lampung dilleri": "Lampung languages", "Kuzey Sulawesi dilleri": "Languages of North Sulawesi", "Sulawesi'nin diğer dilleri": "Other languages of Sulawesi", "Kalimantan'ın diğer dilleri": "Other languages of Kalimantan", "Nias dili": "Nias", "Açe'nin diğer dilleri": "Other languages of Aceh",
     "Chuwabo": "Chuwabo", "Ndau": "Ndau", "Tswa": "Tswa", "Nyungwe": "Nyungwe", "Chopi": "Chopi", "Tewe": "Tewe", "Bitonga": "Bitonga", "Lolo": "Lolo", "Manyika": "Manyika", "Barwe": "Barwe", "Mwani": "Mwani", "Koti": "Koti", "Makonde": "Makonde", "Ronga": "Ronga",
@@ -311,7 +313,7 @@ NOTE_EN = {
     "212": "French-based Kwéyòl is also spoken.",
     "218": "Quechua has official status.",
     "226": "French and Portuguese are also official.",
-    "231": "Oromo is more common as a first language (~34%); Amharic is the lingua franca.",
+    "231": "No majority language; Oromo is the largest first language. Amharic is the federal working language and the common language: ~62% speak it, 29% as a first language; it is counted as a second language.",
     "232": "Nine national languages; Arabic and English are working languages.",
     "233": "Russian speakers are about a quarter of the population.",
     "242": "Fiji Hindi and English are also official.",

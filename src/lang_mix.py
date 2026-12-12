@@ -182,9 +182,18 @@ MIX = {
     "180": [("Fransızca", 51), ("Lingala", 40), ("Svahili", 35), ("Kikongo", 15), ("Tshiluba", 15)],
     "204": [("Fon", 25), ("Yoruba", 12), ("Bariba", 9), ("Fransızca", 35)],
     "226": [("İspanyolca", 88), ("Fang", 32), ("Bubi", 7)],
-    "231": [("Oromoca", 33.8), ("Amharca", 29.3), ("Somalice", 6.3), ("Tigrinya", 5.9),
-              ("Sidamo", 4.8), ("Wolaytta", 2.2), ("Gurage", 2.0), ("Afarca", 1.7),
-              ("Hadiyya", 1.7), ("Gamo", 1.5)],
+    # 2007 sayımı (CSA), ulusal rapor Tablo 3.2: 73,8 milyon kişi, ana dil.
+    # CSA'nın sitesi yanıt vermediği için raporun İnternet Arşivi kopyası.
+    # Tablonun 92 dilinden %0,1 ve üzerindekiler; o tarihten beri sayım yok.
+    "231": [("Oromoca", 33.8), ("Amharca", 29.3), ("Somalice", 6.2), ("Tigrinya", 5.9),
+              ("Sidamo", 4.0), ("Wolaytta", 2.2), ("Gurage", 2.0), ("Afarca", 1.7),
+              ("Hadiyya", 1.7), ("Gamo", 1.5), ("Gedeo", 1.3), ("Silte", 1.2), ("Kafa", 1.1),
+              ("Kambaata", 0.83), ("Dawro", 0.7), ("Awngi", 0.66), ("Gofa", 0.49),
+              ("Bench", 0.47), ("Aari", 0.39), ("Konso", 0.33), ("Alaba", 0.31),
+              ("Xamtanga", 0.29), ("Berta", 0.28), ("Gumuz", 0.24), ("Koorete", 0.21),
+              ("Nuer", 0.21), ("Me'en", 0.2), ("Tembaro", 0.13), ("Male", 0.13),
+              ("Basketo", 0.13), ("Yem", 0.12), ("Anuak", 0.12), ("Konta", 0.11),
+              ("Shekkacho", 0.11)],
     "232": [("Tigrinya", 57), ("Tigre", 30), ("Arapça", 10)],
     "262": [("Somalice", 60), ("Afarca", 35), ("Arapça", 10)],
     "266": [("Fransızca", 80), ("Fang", 32), ("Mbere", 10)],

@@ -129,6 +129,14 @@ language for 9.2%. As in Kenya, Tanzania and Mozambique, the national language
 stays on the second-language list as the common language, and the map shows the
 largest home language: Javanese in Indonesia (31.8%) and Punjabi in Pakistan (37%).
 
+**Ethiopia** now uses the mother-tongue table of its 2007 census national report
+(CSA, Table 3.2); CSA's site did not respond, so the report's Internet Archive
+copy was used. Of the table's 92 languages, the 34 at 0.1% and above were taken
+(there were 10 before; Sidamo is 4.0%, not 4.8%). Ethiopia has not held a census
+since, so the shares are from 2007. The Kenya rule applies here too: the map
+shows the largest first language, Oromo (33.8%), and Amharic, the federal working
+language and common language, is on the second-language list (33%).
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the

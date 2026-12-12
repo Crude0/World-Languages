@@ -539,7 +539,7 @@ C = {
  "180": ("Demokratik Kongo Cumhuriyeti", "fr", 51, 0, "Çoğunluk dili yok; Lingala, Svahili, Kikongo ve Tshiluba ulusal diller.", AF, 0),
  "204": ("Benin", "fon", 25, 0, "Çoğunluk dili yok; Fransızca resmî ve ortak dil.", AF, 0),
  "226": ("Ekvator Ginesi", "es", 88, 1, "Fransızca ve Portekizce de resmî.", AF, 0),
- "231": ("Etiyopya", "am", 62, 0, "Ana dil olarak Oromoca daha yaygın (~%34); Amharca ortak dil.", AF, 0),
+ "231": ("Etiyopya", "om", 33.8, 0, "Çoğunluk dili yok; en büyük ana dil Oromoca. Amharca federal çalışma dili ve ortak dil: nüfusun ~%62'si konuşuyor, %29'u ana dili olarak; ikinci dil olarak sayılıyor.", AF, 0),
  "232": ("Eritre", "ti", 57, 1, "Dokuz ulusal dil var; Arapça ve İngilizce çalışma dilleri.", AF, 0),
  "262": ("Cibuti", "so", 60, 1, "Afarca ikinci büyük dil; Arapça ve Fransızca resmî.", AF, 0),
  "266": ("Gabon", "fr", 80, 1, "", AF, 0),
