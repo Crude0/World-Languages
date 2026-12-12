@@ -164,6 +164,8 @@ LANG_EN = {
 OTHER_EN = {
     # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
     # 2017 Mozambik sayımıyla gelenler
+    # 2010 Endonezya sayımının dil grupları (BPS)
+    "Cirebon dili": "Cirebonese", "Doğu Nusa Tenggara dilleri": "Languages of East Nusa Tenggara", "Ticaret Malaycası": "Trade Malay", "Musi dili": "Musi (Palembang)", "Güney ve Batı Sulawesi dilleri": "Languages of South and West Sulawesi", "Papua dilleri": "Languages of Papua", "Maluku dilleri": "Languages of Maluku", "Dayak dilleri": "Dayak languages", "Orta Malayca": "Central Malay", "Sumatra'nın diğer dilleri": "Other languages of Sumatra", "Doğu ve Güneydoğu Sulawesi dilleri": "Languages of East and Southeast Sulawesi", "Batı Nusa Tenggara'nın diğer dilleri": "Other languages of West Nusa Tenggara", "Lampung dilleri": "Lampung languages", "Kuzey Sulawesi dilleri": "Languages of North Sulawesi", "Sulawesi'nin diğer dilleri": "Other languages of Sulawesi", "Kalimantan'ın diğer dilleri": "Other languages of Kalimantan", "Nias dili": "Nias", "Açe'nin diğer dilleri": "Other languages of Aceh",
     "Chuwabo": "Chuwabo", "Ndau": "Ndau", "Tswa": "Tswa", "Nyungwe": "Nyungwe", "Chopi": "Chopi", "Tewe": "Tewe", "Bitonga": "Bitonga", "Lolo": "Lolo", "Manyika": "Manyika", "Barwe": "Barwe", "Mwani": "Mwani", "Koti": "Koti", "Makonde": "Makonde", "Ronga": "Ronga",
     "Mewati": "Mewati", "Kohistani": "Kohistani", "Tamang": "Tamang", "Bajjika": "Bajjika", "Avadhi": "Awadhi", "Nevari": "Newar", "Magar": "Magar", "Doteli": "Doteli", "Gurung": "Gurung", "Magahi": "Magahi", "Baitadeli": "Baitadeli", "Rai": "Rai", "Meru": "Meru", "Masai": "Maasai", "Turkana": "Turkana",
     "Abhazca": "Abkhaz", "Adi": "Adi", "Afarca": "Afar", "Afrikaanca": "Afrikaans",
@@ -327,7 +329,7 @@ NOTE_EN = {
     "336": "Latin is the official language of record.",
     "344": "English and Mandarin are also official.",
     "356": "No majority language; 22 official languages, Hindi the most widespread.",
-    "360": "~20% as a first language; almost everyone speaks it as the national lingua franca.",
+    "360": "No majority language; Javanese is the largest home language. Indonesian is the national and common language: ~94% speak it, 20% at home; it is counted as a second language.",
     "364": "Azerbaijani, Kurdish and Luri are major minority languages.",
     "368": "Kurdish is the second official language (~18%).",
     "372": "Irish is the first official language; everyday use is limited.",
@@ -371,7 +373,7 @@ NOTE_EN = {
     "580": "No majority language; Chamorro and English are also official.",
     "583": "No majority language; English is the lingua franca.",
     "585": "English is also official.",
-    "586": "~8% as a first language; a majority speaks it as a lingua franca. Punjabi is the largest first language (~38%).",
+    "586": "No majority language; Punjabi is the largest first language. Urdu is the national and common language: ~77% speak it, 9% as a first language; it is counted as a second language.",
     "598": "The world's most linguistically diverse country, with more than 840 languages.",
     "600": "Spanish is also official; most of the population is bilingual.",
     "604": "Quechua and Aymara have official status.",
