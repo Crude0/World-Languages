@@ -28,8 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # dmgbuild sabit: 2.0.0 (16 Kasım 2026) yazılabilir UDRW biçimini
+      # kaldırdı, aşağıdaki "önce yazılabilir imaj, bless, sonra UDZO" akışı
+      # ona dayanıyor. v0.25.0'ın ilk denemesi bu yüzden düştü.
       - name: araçlar
-        run: pip install --quiet dmgbuild pillow
+        run: pip install --quiet "dmgbuild==1.6.7" pillow
 
       - name: uygulamayı çıkar
         run: |
