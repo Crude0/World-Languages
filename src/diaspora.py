@@ -33,12 +33,20 @@ DIASPORA = {
         ("Haiti Kreolcesi", 0.9),
     ],
     # ---------------------------------------------------------- Batı Avrupa
+    # Mikrozensus 2024, tablo 12211-40: evde vorwiegend konuşulan dil, özel
+    # hanelerde 82,8 milyon kişi; %0,05 üstündeki ayrı satırlar. Farsça satırı
+    # Darice'yi de kapsıyor; Afganistan doğumluların 239 bini Darice, kalan
+    # 203 bin Farsça sayıldı. "Chinesisch" Mandarin'e yazıldı (151 binin 134
+    # bini Çin doğumlu). Eski kaynaksız satırlardan Filipince ve toplu
+    # Sırp-Hırvatça düştü; tablo Sırpça, Hırvatça, Boşnakça'yı ayrı veriyor.
     "276": [  # Almanya
-        ("Ukraynaca", 1.4), ("Kürtçe", 1.2), ("Arapça", 1.2), ("Romence", 1),
-        ("İtalyanca", 0.8), ("Sırp-Hırvatça", 0.8), ("İngilizce", 0.5),
-        ("Bulgarca", 0.4), ("Yunanca", 0.4), ("Farsça", 0.3), ("İspanyolca", 0.3),
-        ("Hırvatça", 0.3), ("Fransızca", 0.2), ("Vietnamca", 0.2),
-        ("Mandarin Çincesi", 0.2), ("Filipince", 0.1),
+        ("Arapça", 1.72), ("İngilizce", 1.26), ("Romence", 0.92), ("Ukraynaca", 0.86),
+        ("Arnavutça", 0.76), ("Kürtçe", 0.71), ("İtalyanca", 0.58), ("Hırvatça", 0.46),
+        ("İspanyolca", 0.42), ("Yunanca", 0.37), ("Sırpça", 0.33), ("Boşnakça", 0.3),
+        ("Bulgarca", 0.29), ("Darice", 0.29), ("Farsça", 0.25), ("Macarca", 0.24),
+        ("Fransızca", 0.23), ("Portekizce", 0.22), ("Vietnamca", 0.19),
+        ("Mandarin Çincesi", 0.18), ("Urduca", 0.13), ("Hintçe", 0.1),
+        ("Makedonca", 0.1), ("Felemenkçe", 0.1), ("Peştuca", 0.07),
     ],
     "250": [  # Fransa
         # Kürtçe Almanya'dan sonraki en büyük topluluk (150–240 bin) olmasına
@@ -73,12 +81,20 @@ DIASPORA = {
         ("Arapça", 0.6), ("İngilizce", 0.5), ("Slovakça", 0.5), ("Bulgarca", 0.4),
         ("Farsça", 0.3), ("Kürtçe", 0.3), ("Slovence", 0.2), ("Çekçe", 0.2),
     ],
+    # İngiltere ve Galler 2021 sayımı, TS024 ana dil (3 yaş üstü 57,7 milyon,
+    # Birleşik Krallık nüfusunun %89'u; İskoçya ve Kuzey İrlanda bu tabloda
+    # yok). %0,05 üstündeki tek-dil satırları. "Diğer Çince" (%0,2) Mandarin
+    # mi Kantonca mı belli olmadığı için eklenmedi.
     "826": [  # Birleşik Krallık
-        ("Bengalce", 0.8), ("Romence", 0.8), ("Pencapça", 0.5), ("Arapça", 0.5),
-        ("Portekizce", 0.4), ("İspanyolca", 0.4), ("Türkçe", 0.4),
-        ("Mandarin Çincesi", 0.3), ("Fransızca", 0.3), ("Tamilce", 0.3),
-        ("Gucaratça", 0.3), ("İtalyanca", 0.2), ("Litvanca", 0.2),
-        ("Somalice", 0.2), ("Farsça", 0.2),
+        ("Romence", 0.82), ("Pencapça", 0.5), ("Urduca", 0.47), ("Portekizce", 0.39),
+        ("İspanyolca", 0.37), ("Arapça", 0.35), ("Bengalce", 0.35),
+        ("Gucaratça", 0.33), ("İtalyanca", 0.28), ("Tamilce", 0.22),
+        ("Fransızca", 0.21), ("Litvanca", 0.21), ("Türkçe", 0.2), ("Bulgarca", 0.19),
+        ("Rusça", 0.16), ("Farsça", 0.15), ("Macarca", 0.15), ("Yunanca", 0.13),
+        ("Nepalce", 0.13), ("Kürtçe", 0.12), ("Malayalam", 0.11), ("Somalice", 0.11),
+        ("Filipince", 0.11), ("Kantonca", 0.1), ("Arnavutça", 0.09), ("Hintçe", 0.09),
+        ("Slovakça", 0.09), ("Peştuca", 0.08), ("Almanca", 0.08), ("Letonca", 0.07),
+        ("Telugu", 0.05), ("Mandarin Çincesi", 0.05), ("Çekçe", 0.05),
     ],
     "372": [  # İrlanda
         ("Ukraynaca", 1.3), ("Romence", 0.9), ("Litvanca", 0.6),
@@ -168,20 +184,35 @@ DIASPORA = {
         ("Tamilce", 0.1), ("Sırp-Hırvatça", 0.08), ("Miao dilleri", 0.07),
         ("İbranice", 0.07), ("Khmerce", 0.06),
     ],
+    # 2021 sayımı, evde en sık konuşulan dil, tek yanıtlar (StatCan
+    # 98-10-0200, 36,6 milyon); %0,05 üstündeki diller. Farsça satırı İran
+    # Farsçası ile belirtilmemiş Farsçanın toplamı; Süryanice satırı Asur ve
+    # Keldani Yeni Aramicesi. Sırp-Hırvatça sayımda dillerine bölünmüş:
+    # Sırpça %0,08 eklendi, Hırvatça (%0,04) eşiğin altında kaldı.
     "124": [  # Kanada
-        ("Filipince", 1.6), ("Kantonca", 1.5), ("Arapça", 1.3), ("İspanyolca", 1.3),
-        ("Hintçe", 0.7), ("Urduca", 0.5), ("İtalyanca", 0.8), ("Almanca", 0.6),
-        ("Portekizce", 0.6), ("Farsça", 0.6), ("Tamilce", 0.5), ("Rusça", 0.5),
-        ("Vietnamca", 0.4), ("Korece", 0.4), ("Lehçe", 0.4), ("Ukraynaca", 0.3),
-        ("Yunanca", 0.2), ("Haiti Kreolcesi", 0.2), ("Türkçe", 0.1),
+        ("Kantonca", 1.07), ("İspanyolca", 0.87), ("Arapça", 0.78),
+        ("Filipince", 0.75), ("Urduca", 0.43), ("Farsça", 0.39), ("Rusça", 0.34),
+        ("Korece", 0.34), ("Portekizce", 0.32), ("Vietnamca", 0.32), ("Tamilce", 0.31),
+        ("Gucaratça", 0.25), ("Hintçe", 0.25), ("İtalyanca", 0.25), ("Almanca", 0.24),
+        ("Lehçe", 0.18), ("Bengalce", 0.15), ("Romence", 0.13), ("Malayalam", 0.1),
+        ("Darice", 0.1), ("Yunanca", 0.1), ("Sırpça", 0.08), ("Ukraynaca", 0.08),
+        ("Türkçe", 0.08), ("Somalice", 0.07), ("İnuktitut", 0.07), ("Tigrinya", 0.06),
+        ("Haiti Kreolcesi", 0.06), ("Süryanice", 0.06), ("Ermenice", 0.06),
+        ("Ilocano", 0.05), ("Telugu", 0.05), ("Nepalce", 0.05), ("Japonca", 0.05),
     ],
     # ---------------------------------------------------------- Okyanusya
+    # 2021 sayımı, G13 evde kullanılan dil (ABS, 25,4 milyon; %5,7 yanıtsız).
+    # Filipince = Tagalog + Filipino satırları. Avustralya yerli dilleri
+    # (%0,31) tabloda tek satır, dile bölünemediği için eklenmedi.
     "036": [  # Avustralya
-        ("Pencapça", 1), ("Yunanca", 0.9), ("İtalyanca", 0.9), ("Filipince", 0.8),
-        ("Hintçe", 0.8), ("İspanyolca", 0.6), ("Nepalce", 0.5), ("Farsça", 0.4),
-        ("Tamilce", 0.4), ("Korece", 0.4), ("Sırp-Hırvatça", 0.4), ("Almanca", 0.3),
-        ("Urduca", 0.3), ("Makedonca", 0.3), ("Türkçe", 0.2), ("Endonezce", 0.2),
-        ("Japonca", 0.2), ("Rusça", 0.2), ("Lehçe", 0.15), ("Portekizce", 0.15),
+        ("Pencapça", 0.94), ("Yunanca", 0.9), ("İtalyanca", 0.9), ("Filipince", 0.87),
+        ("Hintçe", 0.78), ("İspanyolca", 0.67), ("Nepalce", 0.52), ("Korece", 0.45),
+        ("Urduca", 0.44), ("Tamilce", 0.38), ("Sinhalca", 0.34), ("Gucaratça", 0.32),
+        ("Malayalam", 0.31), ("Endonezce", 0.29), ("Farsça", 0.29),
+        ("Fransızca", 0.28), ("Almanca", 0.28), ("Bengalce", 0.28),
+        ("Portekizce", 0.26), ("Tayca", 0.26), ("Makedonca", 0.26), ("Türkçe", 0.26),
+        ("Japonca", 0.23), ("Sırpça", 0.23), ("Rusça", 0.22), ("Hırvatça", 0.21),
+        ("Afrikaanca", 0.19), ("Samoaca", 0.19), ("Lehçe", 0.18), ("Khmerce", 0.16),
     ],
     "554": [  # Yeni Zelanda
         ("Hintçe", 1.7), ("Fransızca", 1.2), ("Filipince", 1.1), ("Tongaca", 0.7),

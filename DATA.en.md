@@ -50,8 +50,9 @@ the map.
 **Regional language data** is compiled from different sources per country: the
 2021 Russian census; the Language Atlas of China (中国语言地图集) together with
 the ethnic breakdown of the 2020 census; South Africa's Census 2022; Germany's
-Zensus 2022 (the language predominantly spoken in the household — first asked in
-2022); Ethnologue and ethnic-distribution estimates for Nigeria, which has no
+Mikrozensus 2023 (the language mainly spoken at home, per state, from the
+Integrationsmonitoring der Länder indicators J2 and A1a; an earlier note wrongly
+credited the question to Zensus 2022); Ethnologue and ethnic-distribution estimates for Nigeria, which has no
 census asking about language; and INED/INSEE surveys for France, whose census
 does not ask either. The Nigerian and French figures are therefore estimates.
 
@@ -82,6 +83,23 @@ home-language share for Swahili came from no census. The same rule applies to
 Tanzania (previously 95%); its census asks neither language nor ethnicity, so only
 the Sukuma and Chagga shares are known and most of the population is deliberately
 left unassigned.
+
+**Four immigrant countries** were rewritten from official tables: Canada's 2021
+census (language spoken most often at home, StatCan 98-10-0200), Australia's 2021
+census (language used at home, ABS G13), the 2021 census of England and Wales
+(main language, ONS TS024; 89% of the UK population) and Germany's Mikrozensus
+2024 (language mainly spoken at home, Destatis 12211-40). Every language at 0.05%
+and above was taken; the earlier immigrant rows were rounded estimates. Two main
+language shares changed measure: German in Germany went from 95% to 81% and
+English in the UK from 98% to 91%. The old figures were the share who speak the
+language and stay that way on the country row; the home-language list now gives
+the language mainly spoken at home. Canada's old row used mother tongue and now
+uses the language spoken most often at home. Groups the censuses do not split by
+language (Australian Indigenous languages, "other Chinese" in England) are not
+added. Germany's 16 states were updated from the Mikrozensus 2023 state table
+(German from 72% in Bremen to 93% in Mecklenburg-Vorpommern); the table splits
+only people with a migration background by language, so everyone else is counted
+as German-speaking.
 
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
