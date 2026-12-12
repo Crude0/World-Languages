@@ -733,30 +733,48 @@ put("250", [("Réunion Kreolcesi", 85), (FR, 40)], "Réunion")
 put("250", [("Komorca", 60), ("Kibushi", 25), (FR, 40)], "Mayotte")
 
 # =============================================================== Almanya
-# Kaynak: Zensus 2022, hanede ağırlıklı olarak konuşulan dil. Almanya'da
-# uzun süre dil sorusu sorulmamıştı; 2022 sayımı ilk kez sordu.
+# Kaynak: Mikrozensus 2023 ilk sonuçları, Integrationsmonitoring der Länder
+# 2025, gösterge J2 (göç geçmişi olanların evde ağırlıklı konuştuğu dil) ve
+# A1a (eyalet nüfusu, özel haneler). Almanca = göç geçmişi olup evde Almanca
+# konuşanlar + göç geçmişi olmayanların tamamı; bu varsayım ülke toplamını
+# %82,6 veriyor, 2024 ülke tablosu %81,2 ölçüyor. Tablo Türkçe, Rusça, Lehçe
+# ve Arapçayı ayrı veriyor; 5 binin altındaki hücreler gizli, o diller o
+# eyalette yazılmadı. Romence, İtalyanca, İngilizce, Ukraynaca (tabloda
+# "diğer Batı / diğer Avrupa dilleri" içinde), Danca ve Sorbca satırları bu
+# tablodan gelmiyor, önceki değerleriyle duruyor.
 DE = "Almanca"
-put("276", [(DE, 78), ("Türkçe", 5), ("Rusça", 3.5), ("Arapça", 3),
-            ("Lehçe", 2), ("İngilizce", 2)], "Berlin")
-put("276", [(DE, 85), ("Türkçe", 4), ("Arapça", 2), ("Lehçe", 2),
-            ("Rusça", 1.5)], "Nordrhein-Westfalen")
-put("276", [(DE, 87), ("Türkçe", 2), ("Romence", 1.5), ("Rusça", 1.5),
-            ("Arapça", 1)], "Bayern")
-put("276", [(DE, 85), ("Türkçe", 3), ("Romence", 1.5), ("İtalyanca", 1.5),
-            ("Rusça", 1.5)], "Baden-Württemberg")
-put("276", [(DE, 84), ("Türkçe", 3.5), ("Arapça", 2), ("Lehçe", 1.5)], "Hessen")
-put("276", [(DE, 82), ("Türkçe", 3.5), ("Arapça", 2), ("Lehçe", 2),
-            ("Rusça", 2)], "Hamburg")
-put("276", [(DE, 81), ("Türkçe", 5), ("Arapça", 3), ("Lehçe", 2)], "Bremen")
-put("276", [(DE, 89), ("Türkçe", 2.5), ("Arapça", 1.5), ("Lehçe", 1.5),
-            ("Rusça", 1.5)], "Niedersachsen")
-put("276", [(DE, 88), ("Türkçe", 2), ("Arapça", 1.5), ("Lehçe", 1.5)], "Rheinland-Pfalz")
-put("276", [(DE, 89), ("Türkçe", 2), ("Arapça", 2), ("İtalyanca", 1.5)], "Saarland")
-put("276", [(DE, 92), ("Türkçe", 1.5), ("Danca", 1), ("Arapça", 1)], "Schleswig-Holstein")
-put("276", [(DE, 95), ("Rusça", 1.5), ("Ukraynaca", 1), ("Sorbca", 0.3)], "Sachsen")
-put("276", [(DE, 95), ("Rusça", 1.5), ("Ukraynaca", 1), ("Sorbca", 0.1)], "Brandenburg")
-put("276", [(DE, 96), ("Rusça", 1.5), ("Ukraynaca", 1)], "Sachsen-Anhalt",
-    "Thüringen", "Mecklenburg-Vorpommern")
+put("276", [(DE, 74), ("Arapça", 3.5), ("Türkçe", 3.2), ("Rusça", 2.4),
+            ("İngilizce", 2), ("Lehçe", 1.6)], "Berlin")
+put("276", [(DE, 80.5), ("Türkçe", 3.4), ("Rusça", 2.5), ("Arapça", 2.3),
+            ("Lehçe", 1.6)], "Nordrhein-Westfalen")
+put("276", [(DE, 83), ("Rusça", 2.2), ("Türkçe", 1.7), ("Romence", 1.5),
+            ("Arapça", 0.9), ("Lehçe", 0.9)], "Bayern")
+put("276", [(DE, 79.2), ("Türkçe", 2.8), ("Rusça", 2.7), ("Romence", 1.5),
+            ("İtalyanca", 1.5), ("Arapça", 1.2), ("Lehçe", 0.8)], "Baden-Württemberg")
+put("276", [(DE, 77.5), ("Türkçe", 3.2), ("Rusça", 2.3), ("Arapça", 2),
+            ("Lehçe", 1.3)], "Hessen")
+put("276", [(DE, 74.1), ("Türkçe", 3.6), ("Rusça", 2.4), ("Lehçe", 2.3),
+            ("Arapça", 2.2)], "Hamburg")
+put("276", [(DE, 72.1), ("Türkçe", 4.2), ("Rusça", 3.6), ("Arapça", 2.8),
+            ("Lehçe", 2.1)], "Bremen")
+put("276", [(DE, 85.4), ("Rusça", 2.4), ("Arapça", 1.7), ("Lehçe", 1.6),
+            ("Türkçe", 1.4)], "Niedersachsen")
+put("276", [(DE, 83.4), ("Rusça", 2.5), ("Türkçe", 1.8), ("Arapça", 1.8),
+            ("Lehçe", 1)], "Rheinland-Pfalz")
+put("276", [(DE, 84.1), ("Arapça", 2.9), ("Rusça", 2.2), ("İtalyanca", 1.5),
+            ("Türkçe", 1.2)], "Saarland")
+put("276", [(DE, 87.8), ("Rusça", 1.6), ("Arapça", 1.5), ("Türkçe", 1.3),
+            ("Lehçe", 1.1), ("Danca", 1)], "Schleswig-Holstein")
+put("276", [(DE, 91.9), ("Arapça", 1.4), ("Rusça", 1.3), ("Ukraynaca", 1),
+            ("Lehçe", 0.7), ("Sorbca", 0.3)], "Sachsen")
+put("276", [(DE, 92.7), ("Rusça", 1.3), ("Lehçe", 1.1), ("Arapça", 1.1),
+            ("Ukraynaca", 1), ("Sorbca", 0.1)], "Brandenburg")
+put("276", [(DE, 91.7), ("Arapça", 1.4), ("Rusça", 1.3), ("Ukraynaca", 1),
+            ("Lehçe", 0.5), ("Türkçe", 0.3)], "Sachsen-Anhalt")
+put("276", [(DE, 92.3), ("Arapça", 1.1), ("Ukraynaca", 1), ("Rusça", 0.9),
+            ("Lehçe", 0.6), ("Türkçe", 0.3)], "Thüringen")
+put("276", [(DE, 93.3), ("Rusça", 1.2), ("Lehçe", 1.2), ("Arapça", 1.1),
+            ("Ukraynaca", 1)], "Mecklenburg-Vorpommern")
 
 # --- 0.7.0'da eklenen bölgelerin nüfusları (bin kişi)
 # Rusya: Rosstat 2024 tahmini · Çin: 2020 sayımı · Nijerya: 2022 tahmini

@@ -50,8 +50,9 @@ the map.
 **Regional language data** is compiled from different sources per country: the
 2021 Russian census; the Language Atlas of China (中国语言地图集) together with
 the ethnic breakdown of the 2020 census; South Africa's Census 2022; Germany's
-Zensus 2022 (the language predominantly spoken in the household — first asked in
-2022); Ethnologue and ethnic-distribution estimates for Nigeria, which has no
+Mikrozensus 2023 (the language mainly spoken at home, per state, from the
+Integrationsmonitoring der Länder indicators J2 and A1a; an earlier note wrongly
+credited the question to Zensus 2022); Ethnologue and ethnic-distribution estimates for Nigeria, which has no
 census asking about language; and INED/INSEE surveys for France, whose census
 does not ask either. The Nigerian and French figures are therefore estimates.
 
@@ -95,7 +96,10 @@ language and stay that way on the country row; the home-language list now gives
 the language mainly spoken at home. Canada's old row used mother tongue and now
 uses the language spoken most often at home. Groups the censuses do not split by
 language (Australian Indigenous languages, "other Chinese" in England) are not
-added.
+added. Germany's 16 states were updated from the Mikrozensus 2023 state table
+(German from 72% in Bremen to 93% in Mecklenburg-Vorpommern); the table splits
+only people with a migration background by language, so everyone else is counted
+as German-speaking.
 
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no

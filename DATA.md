@@ -48,8 +48,9 @@ dizininde ve haritada yer almıyor.
 
 **Bölge dil verisi** ülkeye göre değişen kaynaklardan derlendi: Rusya 2021
 sayımı, Çin dil atlası (中国语言地图集) ve 2020 sayımının etnik dağılımı, Güney
-Afrika Census 2022, Almanya Zensus 2022 (hanede ağırlıklı konuşulan dil — bu
-soruyu ilk kez 2022'de sordu), Nijerya için Ethnologue ve etnik dağılım
+Afrika Census 2022, Almanya Mikrozensus 2023 (eyalet başına evde ağırlıklı
+konuşulan dil, Integrationsmonitoring der Länder J2 ve A1a; önceki not dil
+sorusunu yanlışlıkla Zensus 2022'ye bağlıyordu), Nijerya için Ethnologue ve etnik dağılım
 tahminleri (dil sorusu soran sayım yok), Fransa için INED/INSEE anketleri
 (sayım dil sormaz). Nijerya ve Fransa rakamları bu yüzden tahmindir.
 
@@ -90,7 +91,10 @@ indi. Eski rakamlar dili konuşanların payıydı ve ülke satırında öyle kal
 ev dili listesi artık evde ağırlıklı konuşulan dili veriyor. Kanada'da eski
 satır ana dil (mother tongue) ölçüsündeydi, evde en sık konuşulan dile geçildi.
 Sayımın dile bölmediği gruplar (Avustralya yerli dilleri, İngiltere'de "diğer
-Çince") eklenmedi.
+Çince") eklenmedi. Almanya'nın 16 eyaleti de Mikrozensus 2023'ün eyalet
+tablosuyla güncellendi (Almanca %72 Bremen ile %93 Mecklenburg-Ön Pomeranya
+arası); tablo yalnız göç geçmişi olanları dile böldüğü için geri kalanlar
+Almanca sayıldı.
 
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
