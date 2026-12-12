@@ -38,3 +38,6 @@ __pycache__/
 
 # denetim betiklerinin bıraktığı ekran görüntüleri
 tools/*.png
+
+# CLDR karşılaştırma verisi (tools/check-cldr.py indiriyor)
+.cache/
