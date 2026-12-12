@@ -122,6 +122,14 @@ evde %20, Urduca %77'ye karşı ana dil olarak %9,2. Kenya, Tanzanya ve Mozambik
 gibi ulusal dil ortak dil olarak ikinci dil listesinde duruyor; haritada en büyük
 ev dili görünüyor: Endonezya'da Cava dili (%31,8), Pakistan'da Pencapça (%37).
 
+**Etiyopya** 2007 sayımının ulusal raporundaki ana dil tablosuyla (CSA, Tablo 3.2)
+güncellendi; CSA'nın sitesi yanıt vermediği için raporun İnternet Arşivi
+kopyası kullanıldı. Tablonun 92 dilinden %0,1 ve üzerindeki 34'ü alındı (önce
+10 dil vardı; Sidamo %4,8 değil %4,0). Etiyopya o tarihten beri sayım yapmadı,
+paylar 2007'nin. Kenya kuralı burada da uygulandı: haritada en büyük ana dil
+Oromoca (%33,8); Amharca federal çalışma dili ve ortak dil olarak ikinci dil
+listesinde (%33).
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç

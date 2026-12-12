@@ -9,7 +9,8 @@ sayının kötüleşmesine izin vermiyor:
      açıkları saymadığı için daha az diyor; Kenya'da Svahili'nin ikinci dile
      geçmesi 5,7 milyon ekledi, gerçek bir açık). Göç alan dört ülkenin sayım
      tabloları 174,7 milyona indirdi, eşik 175'e çekildi. Endonezya'nın 2010
-     sayımının 35 dil grubu 141,9 milyona indirdi, eşik 143. Eşik, veri iyileştikçe
+     sayımının 35 dil grubu 141,9 milyona, Etiyopya'nın 2007 sayımı 130,1 milyona
+     indirdi, eşik 131. Eşik, veri iyileştikçe
      aşağı çekilmeli; yukarı çekmek gerekiyorsa sebebi commit'e yazılmalı.
   2. Dil tablosunda olup hiçbir ülkeye ya da bölgeye bağlı olmayan diller.
      Yalnız Latince bilerek böyle (resmî dil, ev dili değil).
@@ -21,7 +22,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-MAX_UNASSIGNED_MN = 143         # milyon kişi
+MAX_UNASSIGNED_MN = 131         # milyon kişi
 ORPHAN_OK = {"la"}               # bağlanmamış olabilecek diller
 # Kaynağı hiç olmadığı için bilerek atanmamış bırakılan ülkeler: eşiğe sayılmaz,
 # ayrıca yazdırılır. Kaynak bulunursa buradan çıkarılmalı.
