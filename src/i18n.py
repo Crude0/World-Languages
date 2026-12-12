@@ -19,6 +19,7 @@ FAM_EN = {
     "Afro-Asyatik · Kuşi": "Afro-Asiatic · Cushitic",
     "Afro-Asyatik · Sami": "Afro-Asiatic · Semitic",
     "Afro-Asyatik · Çad": "Afro-Asiatic · Chadic",
+    "Afro-Asyatik · Omo": "Afro-Asiatic · Omotic",
     "Avustroasyatik diller": "Austroasiatic languages",
     "Avustronezya · Malayo-Polinezya": "Austronesian · Malayo-Polynesian",
     "Avustronezya · Okyanusya": "Austronesian · Oceanic",
@@ -74,6 +75,11 @@ FAM_EN = {
 
 # ------------------------------------------------------- 142 dilin adları
 LANG_EN = {
+    # 0.24.0'da eklenen bölgesel diller: adı Türkçeden farklı olanlar burada
+    # yoksa "ne" Türkçe adı alıyordu (ve "tx"teki OTHER_EN karşılığını ezerdi)
+    "ban": "Balinese", "ace": "Acehnese", "btk": "Batak languages",
+    "aa": "Afar", "glk": "Gilaki", "mzn": "Mazanderani", "bal": "Balochi",
+    "qxq": "Qashqai", "ach": "Acholi", "cjy": "Jin Chinese",
     # 0.8.0: dağılım tablolarında satırı olduğu hâlde düşen diller
     "jv": "Javanese", "su": "Sundanese", "mad": "Madurese", "ceb": "Cebuano",
     "ilo": "Ilocano", "hil": "Hiligaynon", "bho": "Bhojpuri", "mai": "Maithili",
