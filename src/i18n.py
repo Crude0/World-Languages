@@ -163,6 +163,8 @@ LANG_EN = {
 # --------------------- dağılım tablolarında geçen diğer dil adları (210)
 OTHER_EN = {
     # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
+    # 2017 Mozambik sayımıyla gelenler
+    "Chuwabo": "Chuwabo", "Ndau": "Ndau", "Tswa": "Tswa", "Nyungwe": "Nyungwe", "Chopi": "Chopi", "Tewe": "Tewe", "Bitonga": "Bitonga", "Lolo": "Lolo", "Manyika": "Manyika", "Barwe": "Barwe", "Mwani": "Mwani", "Koti": "Koti", "Makonde": "Makonde", "Ronga": "Ronga",
     "Mewati": "Mewati", "Kohistani": "Kohistani", "Tamang": "Tamang", "Bajjika": "Bajjika", "Avadhi": "Awadhi", "Nevari": "Newar", "Magar": "Magar", "Doteli": "Doteli", "Gurung": "Gurung", "Magahi": "Magahi", "Baitadeli": "Baitadeli", "Rai": "Rai", "Meru": "Meru", "Masai": "Maasai", "Turkana": "Turkana",
     "Abhazca": "Abkhaz", "Adi": "Adi", "Afarca": "Afar", "Afrikaanca": "Afrikaans",
         "Afarca": "Afar",
@@ -352,7 +354,7 @@ NOTE_EN = {
     "498": "The language is officially called Romanian in the country.",
     "499": "43% of the population calls the language Serbian; the two are mutually intelligible.",
     "504": "Berber (Tamazight) is official and widely spoken (~26%).",
-    "508": "~17% as a first language; Makhuwa is the largest local language.",
+    "508": "No majority language; Makhuwa is the largest home language. Portuguese is the official and common language: 47% speak it, 17% at home; it is counted as a second language.",
     "516": "No majority language; English is official, Afrikaans a common lingua franca.",
     "524": "~45% as a first language; more than 120 languages are spoken.",
     "528": "Frisian is the second official language in the north.",

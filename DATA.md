@@ -96,6 +96,18 @@ tablosuyla güncellendi (Almanca %72 Bremen ile %93 Mecklenburg-Ön Pomeranya
 arası); tablo yalnız göç geçmişi olanları dile böldüğü için geri kalanlar
 Almanca sayıldı.
 
+**Mozambik** 2017 sayımından (INE, IV. RGPH) yeniden yazıldı. INE'nin sitesi
+erişilemediği için tablolar İnternet Arşivi'ndeki 2019–2020 kopyalarından
+alındı. Ülke tablosu (Quadro 23, evde en sık konuşulan dil) dokuz dil veriyor;
+"diğer Mozambik dilleri" (%11,9) 11 eyaletin tablolarından Yao, Chopi, Bitonga,
+Ronga, Mwani, Makonde, Koti ve Manica'nın Şona varyantlarına ayrıldı. Evde en
+sık konuşulan dil Makhuwa (%26,3); Portekizce %16,8 ile ikinci, ama nüfusun
+%47,4'ü konuşuyor (Quadro 24). Kenya'daki kural uygulandı: Portekizce ortak
+dil olarak ikinci dil listesinde (%30,6), haritada en büyük ev dili Makhuwa
+görünüyor. Önceki %50'lik Portekizce ev dili payı hiçbir sayımdan gelmiyordu.
+Cabo Delgado'da yanıtların %16'sı "bilinmiyor"; Makonde'nin düşük çıkması
+(%0,28) büyük olasılıkla bundan.
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç

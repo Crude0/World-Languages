@@ -558,7 +558,7 @@ C = {
  "478": ("Moritanya", "ar", 80, 1, "Hassaniye Arapçası; Pulaar, Soninke ve Volofça ulusal diller.", AF, 0),
  "480": ("Mauritius", "mfe", 86, 1, "İngilizce ve Fransızca yönetim ve eğitim dilleri.", AF, 0),
  "504": ("Fas", "ar", 92, 1, "Berberi dilleri (Tamazight) resmî ve yaygın (~%26).", AF, 0),
- "508": ("Mozambik", "pt", 50, 0, "Ana dil olarak ~%17; Makhuwa en büyük yerel dil.", AF, 0),
+ "508": ("Mozambik", "vmw", 26.3, 0, "Çoğunluk dili yok; en büyük ev dili Makhuwa. Portekizce resmî ve ortak dil: nüfusun %47'si konuşuyor, %17'si evde; ikinci dil olarak sayılıyor.", AF, 0),
  "516": ("Namibya", "kj", 49, 0, "Çoğunluk dili yok; İngilizce resmî, Afrikaanca yaygın ortak dil.", AF, 0),
  "562": ("Nijer", "ha", 60, 1, "Zarma ikinci büyük dil; Fransızca resmî.", AF, 0),
  "566": ("Nijerya", "pcm", 60, 0, "Çoğunluk dili yok; Hausa, Yorubaca ve İgboca en büyük ana diller, İngilizce resmî.", AF, 0),
