@@ -7,7 +7,8 @@ sayının kötüleşmesine izin vermiyor:
   1. Hiçbir dile atanmamış nüfus (ülke listesinin toplamı %100'ün altında
      kaldığı kadar). 12 Aralık 2026'da 176,0 milyon (audit-data.py küçük
      açıkları saymadığı için daha az diyor; Kenya'da Svahili'nin ikinci dile
-     geçmesi 5,7 milyon ekledi, gerçek bir açık). Eşik, veri iyileştikçe
+     geçmesi 5,7 milyon ekledi, gerçek bir açık). Göç alan dört ülkenin sayım
+     tabloları 174,7 milyona indirdi, eşik 175'e çekildi. Eşik, veri iyileştikçe
      aşağı çekilmeli; yukarı çekmek gerekiyorsa sebebi commit'e yazılmalı.
   2. Dil tablosunda olup hiçbir ülkeye ya da bölgeye bağlı olmayan diller.
      Yalnız Latince bilerek böyle (resmî dil, ev dili değil).
@@ -19,7 +20,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-MAX_UNASSIGNED_MN = 177          # milyon kişi
+MAX_UNASSIGNED_MN = 175         # milyon kişi
 ORPHAN_OK = {"la"}               # bağlanmamış olabilecek diller
 # Kaynağı hiç olmadığı için bilerek atanmamış bırakılan ülkeler: eşiğe sayılmaz,
 # ayrıca yazdırılır. Kaynak bulunursa buradan çıkarılmalı.

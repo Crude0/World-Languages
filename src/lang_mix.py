@@ -30,7 +30,10 @@ MIX = {
     "248": [("İsveççe", 98), ("Fince", 2)],
     "250": [("Fransızca", 97), ("Arapça", 2), ("Portekizce", 1)],
     "268": [("Gürcüce", 88), ("Azerbaycanca", 6), ("Ermenice", 4)],
-    "276": [("Almanca", 95), ("Türkçe", 2.5), ("Rusça", 2), ("Lehçe", 1)],
+    # Mikrozensus 2024, tablo 12211-40 (özel hanelerde 82,8 milyon kişi, evde
+    # vorwiegend konuşulan dil): yalnız Almanca %76,6 + ağırlıklı Almanca %4,6.
+    # Eski %95 konuşan payıydı, ülke satırında (C) duruyor.
+    "276": [("Almanca", 81), ("Türkçe", 2.64), ("Rusça", 2.26), ("Lehçe", 1.19)],
     "300": [("Yunanca", 99), ("Arnavutça", 4)],
     "304": [("Grönlandca", 88), ("Danca", 12)],
     "336": [("İtalyanca", 100)],
@@ -64,7 +67,10 @@ MIX = {
     "792": [("Türkçe", 88), ("Kürtçe", 11), ("Arapça", 3), ("Zazaca", 1)],
     "804": [("Ukraynaca", 68), ("Rusça", 30)],
     "807": [("Makedonca", 67), ("Arnavutça", 25), ("Türkçe", 4), ("Romanca", 2)],
-    "826": [("İngilizce", 98), ("Lehçe", 1), ("Galce", 1), ("Urduca", 1)],
+    # İngiltere ve Galler 2021 sayımı, TS024 ana dil (3 yaş üstü 57,7 milyon,
+    # Birleşik Krallık nüfusunun %89'u): İngilizce (Galler'de "İngilizce ya da
+    # Galce") %91,1. Eski %98 konuşan payıydı, ülke satırında (C) duruyor.
+    "826": [("İngilizce", 91), ("Lehçe", 1.06), ("Galce", 1)],
     "831": [("İngilizce", 97), ("Fransızca", 2)],
     "832": [("İngilizce", 97), ("Portekizce", 2)],
     "833": [("İngilizce", 99), ("Manksça", 2)],
@@ -231,7 +237,11 @@ MIX = {
     "076": [("Portekizce", 99), ("Almanca", 0.5), ("İtalyanca", 0.5)],
     "084": [("İngilizce", 63), ("İspanyolca", 56), ("Belize Kriolcesi", 44), ("Maya dilleri", 10)],
     "092": [("İngilizce", 95)],
-    "124": [("İngilizce", 56), ("Fransızca", 22), ("Mandarin Çincesi", 2), ("Pencapça", 2)],
+    # 2021 sayımı, evde en sık konuşulan dil (StatCan 98-10-0200, 36,6 milyon).
+    # Eski satır ana dil (mother tongue) ölçüsündeydi. Tek yanıtlar: İngilizce
+    # %63,8, Fransızca %19,2; "İngilizce ve başka bir dil" gibi çoklu yanıtlar
+    # (%4,3) resmî dillere eklendi, o yüzden toplam %100'ü biraz aşıyor.
+    "124": [("İngilizce", 67.7), ("Fransızca", 20.4), ("Mandarin Çincesi", 1.45), ("Pencapça", 1.42)],
     "136": [("İngilizce", 95)],
     "152": [("İspanyolca", 99), ("Mapudungun", 1)],
     "170": [("İspanyolca", 99), ("Yerli dilleri", 1)],

@@ -83,6 +83,20 @@ Tanzania (previously 95%); its census asks neither language nor ethnicity, so on
 the Sukuma and Chagga shares are known and most of the population is deliberately
 left unassigned.
 
+**Four immigrant countries** were rewritten from official tables: Canada's 2021
+census (language spoken most often at home, StatCan 98-10-0200), Australia's 2021
+census (language used at home, ABS G13), the 2021 census of England and Wales
+(main language, ONS TS024; 89% of the UK population) and Germany's Mikrozensus
+2024 (language mainly spoken at home, Destatis 12211-40). Every language at 0.05%
+and above was taken; the earlier immigrant rows were rounded estimates. Two main
+language shares changed measure: German in Germany went from 95% to 81% and
+English in the UK from 98% to 91%. The old figures were the share who speak the
+language and stay that way on the country row; the home-language list now gives
+the language mainly spoken at home. Canada's old row used mother tongue and now
+uses the language spoken most often at home. Groups the censuses do not split by
+language (Australian Indigenous languages, "other Chinese" in England) are not
+added.
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the

@@ -79,6 +79,19 @@ aynı kural uygulandı (önce %95); orada sayım ne dil ne etnik köken sorduğu
 ev dillerinin yalnız Sukuma ve Chagga payı biliniyor, nüfusun büyük kısmı
 bilinçli olarak hiçbir dile atanmamış kalıyor.
 
+**Göç alan dört ülke** resmî tablolarla yeniden yazıldı. Kanada 2021 sayımı
+(evde en sık konuşulan dil, StatCan 98-10-0200), Avustralya 2021 sayımı (evde
+kullanılan dil, ABS G13), İngiltere ve Galler 2021 sayımı (ana dil, ONS TS024;
+Birleşik Krallık nüfusunun %89'u) ve Almanya Mikrozensus 2024 (evde ağırlıklı
+konuşulan dil, Destatis 12211-40). Her ülkede %0,05 ve üzerindeki diller alındı;
+önceki göçmen satırları yuvarlak tahminlerdi. İki ana dil payı ölçü değiştirdi:
+Almanya'da Almanca %95'ten %81'e, Birleşik Krallık'ta İngilizce %98'den %91'e
+indi. Eski rakamlar dili konuşanların payıydı ve ülke satırında öyle kalıyor;
+ev dili listesi artık evde ağırlıklı konuşulan dili veriyor. Kanada'da eski
+satır ana dil (mother tongue) ölçüsündeydi, evde en sık konuşulan dile geçildi.
+Sayımın dile bölmediği gruplar (Avustralya yerli dilleri, İngiltere'de "diğer
+Çince") eklenmedi.
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç
