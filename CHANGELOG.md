@@ -10,6 +10,35 @@ Numaralandırma [semantik sürümleme](https://semver.org/lang/tr/) mantığın�
 - **1.0.0** — veri katmanı oturduğunda, kaynakların tamamı belgelenip il
   rakamlarının anket temelli olanları ayrıştırıldığında.
 
+## v0.27.0 — 12 Aralık 2026
+
+**Haritanın ölçütü netleşti.** Harita her ülkede en çok kişinin evde konuştuğu
+dili gösteriyor. Ortak dil çoğunlukla ikinci dil olarak konuşuluyorsa o dil
+artık kartta ikinci diller arasında, haritada ise en büyük ev dili var. Altı
+ülkenin rengi bu yüzden değişti: Kenya'da Kikuyu, Tanzanya'da Sukuma,
+Endonezya'da Cava dili, Pakistan'da Pencapça, Etiyopya'da Oromoca,
+Mozambik'te Makhuwa. Svahili, Endonezce, Urduca, Amharca ve Portekizce bu
+ülkelerde ikinci dil listesinde.
+
+**Veri sayımlardan.** 16 ülkenin dil listesi ulusal sayım tablolarıyla yeniden
+yazıldı; kaynaklar DATA.md'de:
+- Pakistan 2023, Nepal 2021, Kenya 2019 (etnik grup tablosu, küçük gruplar
+  dahil).
+- Göç alan dört ülke: Kanada, Avustralya, Birleşik Krallık ve Almanya (16
+  eyaletiyle birlikte, Mikrozensus 2023).
+- Mozambik 2017, Endonezya 2010 (35 dil grubu), Etiyopya 2007 (34 dil),
+  Benin 2002 (38 dil).
+- Gana 2021, Vietnam 2019, Zambiya 2022, Mali 2022, Burkina Faso 2019.
+
+Tanzanya dışında hiçbir dile atanmamış nüfus 176 milyondan 90 milyona indi.
+Tanzanya sayımı dil ve etnik köken sormuyor; ev dillerinin çoğunun payı
+bilinmiyor.
+
+**Düzeltmeler.** Vietnam'daki Tày dili bir eşleme hatası yüzünden Tayland'ın
+diline (Tayca) bağlanıyordu; artık kendi adıyla duruyor. Benin'de Fransızca
+ev dili listesinde %35 görünüyordu; ortak dil olarak ikinci dil listesine
+geçti.
+
 ## v0.26.0 — 12 Aralık 2026
 
 **Sayfa sadeleşti.** "Yapay zekâyla yapılmış site" izi taşıyan kalıplar
