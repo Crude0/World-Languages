@@ -90,7 +90,7 @@ LANG_EN = {
     "kmb": "Kimbundu", "luy": "Luhya", "suk": "Sukuma", "nyn": "Runyankole",
     "seh": "Sena", "tso": "Changana", "toi": "Tonga", "yao": "Yao",
     "chag": "Chagga", "dyu": "Dyula", "emk": "Maninka", "men": "Mende",
-    "tem": "Temne", "bci": "Baoulé", "gaa": "Ga", "sef": "Senufo",
+    "tem": "Temne", "bci": "Baoulé", "gaa": "Ga-Dangme", "sef": "Senufo",
     "kbp": "Kabiye", "om": "Oromo", "bej": "Beja", "luo": "Luo",
     "kln": "Kalenjin", "teo": "Ateso", "laj": "Lango", "din": "Dinka",
     "nub": "Nubian languages", "dje": "Zarma", "nah": "Nahuatl",
@@ -166,6 +166,12 @@ OTHER_EN = {
     # 2017 Mozambik sayımıyla gelenler
     # 2019 Kenya sayımının küçük grupları
     "Embu": "Embu", "Taita": "Taita", "Samburu": "Samburu", "Kuria": "Kuria", "Tharaka": "Tharaka", "Mbeere": "Mbeere", "Suba": "Suba", "Pokomo": "Pokomo", "Rendille": "Rendille",
+    # Gana 2021, Vietnam 2019, Zambiya 2022, Mali 2022 ve Burkina Faso 2019 sayımları
+    "Mole-Dagbani dilleri": "Mole-Dagbani languages", "Ga-Dangme": "Ga-Dangme", "Gurma dilleri": "Gurma languages", "Guan dilleri": "Guan languages", "Gurunsi dilleri": "Gurunsi languages", "Mande dilleri": "Mande languages",
+    "Tày": "Tày", "Thái": "Tai (Thái)", "Nùng": "Nùng", "Dao": "Dao (Yao)", "Jarai": "Jarai", "Rade": "Rade (Ê Đê)", "Bahnar": "Bahnar", "Sedang": "Sedang", "San Chay": "San Chay", "Koho": "Koho", "San Diu": "San Diu", "Hre": "Hre", "Roglai": "Roglai", "Mnong": "Mnong", "Stieng": "Stieng",
+    "Nsenga": "Nsenga", "Kaonde": "Kaonde", "Lunda": "Lunda", "Luvale": "Luvale", "Lamba": "Lamba", "Lala": "Lala-Bisa", "Mambwe": "Mambwe-Lungu", "Namwanga": "Namwanga", "Lenje": "Lenje",
+    "Dogon": "Dogon", "Minyanka": "Minyanka (Mamara)", "Bomu": "Bomu", "Bozo": "Bozo", "Khassonke": "Khassonke", "Samogo": "Samogo", "Marka (Dafing)": "Marka (Dafing)",
+    "Bissa": "Bissa", "Bwamu": "Bwamu", "Dagara": "Dagaare", "San (Samo)": "San (Samo)", "Bobo": "Bobo", "Lobi": "Lobi", "Birifor": "Birifor",
     # 2002 Benin sayımının alt grupları (RGPH3)
     "Aja": "Aja", "Gun": "Gun", "Ayizo": "Ayizo", "Mahi": "Maxi", "Saxwe": "Saxwe", "Weme": "Weme", "Toli": "Toli", "Dendi": "Dendi", "Ditammari": "Ditammari", "Yom": "Yom", "İdaasha": "Idaasha", "Biali": "Biali", "Kotafon": "Kotafon", "Xwla": "Xwla", "Holi": "Holi", "Tofin": "Tofin", "Lokpa": "Lukpa", "Mina": "Mina (Gen)", "Waama": "Waama", "Nateni": "Nateni", "Boko": "Boko", "Xwela": "Xwela", "Waci": "Waci", "İfe": "Ife", "Anii": "Anii", "Mokole": "Mokole", "Seto": "Seto", "Tem": "Tem", "Yende": "Yende", "Foodo": "Foodo", "Ngangam": "Ngangam",
     # 2007 Etiyopya sayımıyla gelenler
@@ -262,7 +268,7 @@ OTHER_EN = {
     "Sunda dili": "Sundanese", "Susu": "Susu", "Süryanice": "Syriac",
     "Sırp-Hırvatça": "Serbo-Croatian", "Tahiti dili": "Tahitian",
     "Talışça": "Talysh", "Tamaşek": "Tamasheq", "Tangkhul": "Tangkhul",
-    "Tatarca": "Tatar", "Tay dili": "Thai", "Tayvanca (Hokkien)": "Taiwanese (Hokkien)",
+    "Tatarca": "Tatar", "Tayvanca (Hokkien)": "Taiwanese (Hokkien)",
     "Temne": "Temne", "Tharu": "Tharu", "Tigre": "Tigre", "Tonga": "Tonga",
     "Tshangla": "Tshangla", "Tshiluba": "Tshiluba", "Tumbuka": "Tumbuka",
     "Ulster İskoççası": "Ulster Scots", "Umbundu": "Umbundu", "Uygurca": "Uyghur",
@@ -354,7 +360,7 @@ NOTE_EN = {
     "450": "French is also official.",
     "454": "English is the official language.",
     "458": "Chinese and Tamil are major community languages.",
-    "466": "~46% as a first language; more widespread as a lingua franca.",
+    "466": "49.9% as a first language (2022); more widespread as a lingua franca.",
     "470": "Maltese is the only Semitic language written in the Latin alphabet.",
     "478": "Hassaniya Arabic; Pulaar, Soninke and Wolof are national languages.",
     "480": "English and French are the languages of administration and education.",
