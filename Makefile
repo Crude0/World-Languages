@@ -12,6 +12,7 @@ all: web
 data:
 	$(PY) src/build_map.py
 	$(PY) src/build_subs.py
+	$(PY) src/build_cities.py
 	$(PY) src/build_data.py
 
 ## web: tek dosyalık sayfa (docs/index.html ve docs/mobile.html)

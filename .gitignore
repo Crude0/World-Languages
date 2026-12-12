@@ -1,6 +1,7 @@
 # üretilen veri ve sayfalar
 map_paths.json
 sub_paths.json
+sub_cities.json
 data.json
 dunya-dilleri.html
 preview.html
@@ -11,6 +12,8 @@ android/assets/
 # indirilen kaynak (40 MB, build_subs.py otomatik indirir)
 ne_admin1_10m.json
 ne_admin1.json
+# şehirler (19 MB, build_cities.py otomatik indirir)
+ne_populated_places_10m.json
 
 # derleme çıktıları
 desktop/out/

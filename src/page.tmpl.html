@@ -1192,6 +1192,12 @@ body.fs-on { overflow: hidden; }
   text-transform: uppercase; color: var(--ink-3); margin: 0;
 }
 .d-off .d-hint { margin-top: 6px; }
+.city-rows { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 3px; }
+.city-rows li { display: flex; justify-content: space-between; gap: 10px; font-size: .8125rem; min-width: 0; }
+.city-rows span {
+  flex: none; font-size: .6875rem; color: var(--ink-3);
+  font-family: "Plex Mono", monospace; font-variant-numeric: tabular-nums;
+}
 /* resmî dil rozetleri */
 .off-rows { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .off-chip {
@@ -1911,6 +1917,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       people: "kişi", popLbl: "ülke nüfusu", regionPopLbl: "bölge nüfusu",
       regionPop: (v) => `Bölge nüfusu ≈ ${v} kişi.`,
       home: "Evde konuşulan diller",
+      cities: "Büyük şehirler",
+      citiesNote: "Kentsel alan nüfusu, Natural Earth tahmini. Şehir bölgeye haritadaki konumuyla bağlı.",
       homeNote: "Ana dil olarak yaklaşık paylar. Çok dilli ülkelerde toplam %100'ü aşar: pek çok kişi evde birden fazla dil konuşur.",
       l2: "İkinci dil olarak bilenler",
       l2Note: "Ana dili olmadığı hâlde sohbet edecek düzeyde konuşabilenler.",
@@ -2070,6 +2078,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       people: "people", popLbl: "country population", regionPopLbl: "region population",
       regionPop: (v) => `Region population ≈ ${v}.`,
       home: "Languages spoken at home",
+      cities: "Largest cities",
+      citiesNote: "Urban area population, Natural Earth estimate. Each city is placed in the region by its position on the map.",
       homeNote: "Approximate first-language shares. Totals exceed 100% in multilingual countries: many people speak more than one language at home.",
       l2: "Spoken as a second language",
       l2Note: "People who can hold a conversation in it without it being their first language.",
@@ -3428,6 +3438,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         `<span class="tl" style="--c:${col(g)}"><i class="${g === "oth" ? "oth" : ""}"></i>` +
         `${esc(tx(top[0]))} · ${pc(top[1])}</span>` +
         `<span class="tf">${esc(cn(C[s.p]))}${s.pop ? " · " + fmtK(s.pop) : ""}</span>` +
+        (s.k ? `<span class="tf">${esc(s.k.slice(0, 3).map(cityName).join(", "))}</span>` : "") +
         minorLine(s);
       place(e); return;
     }
@@ -4141,6 +4152,14 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       (rest ? `<p class="d-hint">${t().more(rest, pc(show[show.length - 1][1]))}</p>` : "");
   }
 
+  // Bölgenin en kalabalık şehirleri (build_cities.py). Ayrı bir d-sec değil:
+  // geniş ekranda ızgaraya dördüncü sütun olarak girip satır açardı.
+  const cityName = (r) => ui === "en" && r[2] ? r[2] : r[0];
+  function citySection(list) {
+    return `<div class="d-off d-city"><h4>${t().cities}</h4><ol class="city-rows">` +
+      list.map((r) => `<li>${esc(cityName(r))}<span>${fmtK(r[1])}</span></li>`).join("") +
+      `</ol><p class="d-hint">${t().citiesNote}</p></div>`;
+  }
   function offSection(cid) {
     const o = C[cid], list = o.o || [];
     if (!list.length) return "";
@@ -4228,7 +4247,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     // Bölge bazında ikinci dil sayımı yok; ülke geneli veri gösterilir (etiketli)
     const c = sub
       ? { n: sub.n, r: C[sub.p].n, t: 0, l: sub.l, p: sub.mix[0][1], m: 1,
-          pop: sub.pop, mix: sub.mix, c: sub.c, a: sub.a, sub: true,
+          pop: sub.pop, mix: sub.mix, c: sub.c, a: sub.a, sub: true, k: sub.k,
           l2: C[sub.p].l2, l2country: !!C[sub.p].l2 }
       : C[id];
     const l = LG[c.l] || LG[C[id].l], u = unit();
@@ -4259,6 +4278,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         cardLead(id, c, l) +
         (c.m ? "" : `<span class="chip">${t().noMajChip}</span>`) +
         (noteOf(C[id]) ? `<p class="d-note">${esc(noteOf(C[id]))}</p>` : "") +
+        (c.k ? citySection(c.k) : "") +
         // Resmî dil ülkenin kimlik bilgisi; iki büyük dağılım tablosunun
         // yanında ayrı bir sütun olarak durursa ızgaraya dördüncü öğe
         // olarak giriyor ve ikinci satır açıp koca boşluklar bırakıyordu.

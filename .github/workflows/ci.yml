@@ -31,6 +31,13 @@ jobs:
           path: ne_admin1_10m.json
           key: ne-admin1-10m-v1
 
+      # 19 MB'lık şehir dosyası da aynı şekilde (build_cities.py indiriyor).
+      - name: Natural Earth şehir dosyası
+        uses: actions/cache@v4
+        with:
+          path: ne_populated_places_10m.json
+          key: ne-populated-places-10m-v1
+
       - name: veri ve sayfaları derle
         run: make
 

@@ -442,6 +442,9 @@ body.zoomed .orn { opacity: 0; }
 .bar-t { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--rule); overflow: hidden; }
 .bar-t i { display: block; height: 100%; background: var(--c); border-radius: 4px; }
 .note { margin: 10px 0 0; font-size: .8125rem; color: var(--ink-3); }
+.city-rows { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.city-rows li { display: flex; justify-content: space-between; gap: 12px; font-size: .9375rem; min-width: 0; }
+.city-rows span { flex: none; color: var(--ink-3); font-size: .8125rem; }
 /* "Bildiğim diller" kipinde yer kartının yüzde satırı */
 .know-line { color: var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
 .know-line i { width: 10px; height: 10px; border-radius: 2px; align-self: center; flex: none; }
@@ -779,6 +782,8 @@ body.zoomed .orn { opacity: 0; }
       noHit: (q) => `“${q}” için sonuç yok`, cnt: (n) => `${n} ülke`,
       speaks: "bu dili konuşuyor", people: "kişi", pop: "nüfus",
       home: "Evde konuşulan diller",
+      cities: "Büyük şehirler",
+      citiesNote: "Kentsel alan nüfusu, Natural Earth tahmini.",
       homeNote: "Ana dil olarak yaklaşık paylar; çok dilli yerlerde toplam %100'ü aşar.",
       l2: "İkinci dil olarak bilenler",
       l2Note: "Ana dili olmadığı hâlde sohbet edecek düzeyde konuşabilenler.",
@@ -843,6 +848,8 @@ body.zoomed .orn { opacity: 0; }
       noHit: (q) => `No results for “${q}”`, cnt: (n) => `${n} countries`,
       speaks: "speak this language", people: "people", pop: "population",
       home: "Languages spoken at home",
+      cities: "Largest cities",
+      citiesNote: "Urban area population, Natural Earth estimate.",
       homeNote: "Approximate first-language shares; totals exceed 100% where people speak several.",
       l2: "Spoken as a second language",
       l2Note: "People who can hold a conversation in it without it being their first language.",
@@ -1420,7 +1427,8 @@ body.zoomed .orn { opacity: 0; }
     const t = o ? null : e.target.closest("[data-id]");
     if (!o && !t) { tip.classList.remove("on"); return; }
     const c = o || C[t.dataset.id], l = LG[c.l];
-    tip.innerHTML = `<b>${esc(o ? sn(c) : cn(c))}</b><span>${esc(l ? ln(l) : "")} · ${pc(o ? c.mix[0][1] : c.p)}</span>`;
+    tip.innerHTML = `<b>${esc(o ? sn(c) : cn(c))}</b><span>${esc(l ? ln(l) : "")} · ${pc(o ? c.mix[0][1] : c.p)}</span>` +
+      (o && o.k ? `<span>${esc(o.k.slice(0, 3).map((r) => ui === "en" && r[2] ? r[2] : r[0]).join(", "))}</span>` : "");
     tip.style.left = Math.min(innerWidth - 12, Math.max(12, e.clientX)) + "px";
     tip.style.top = Math.max(70, e.clientY - 54) + "px";
     tip.classList.add("on");
@@ -2130,7 +2138,7 @@ body.zoomed .orn { opacity: 0; }
     const id = state.sel;
     const c = sub
       ? { n: sn(sub), r: cn(C[sub.p]) + " · " + t().region, l: sub.l, p: sub.mix[0][1],
-          pop: sub.pop, mix: sub.mix, l2: C[sub.p].l2, l2c: !!C[sub.p].l2, sub: true }
+          pop: sub.pop, mix: sub.mix, l2: C[sub.p].l2, l2c: !!C[sub.p].l2, sub: true, k: sub.k }
       : { n: cn(C[id]), r: (ui === "en" ? C[id].re : C[id].r) + (C[id].t ? " · " + t().dep : ""),
           l: C[id].l, p: C[id].p, pop: C[id].pop, mix: C[id].mix, l2: C[id].l2,
           note: noteOf(C[id]), m: C[id].m };
@@ -2197,6 +2205,10 @@ body.zoomed .orn { opacity: 0; }
       (reachFirst ? "" : knowLine(id, c)) +
       (c.m === 0 ? `<p class="note">${t().noMajority}</p>` : "") +
       (c.note ? `<p class="note">${esc(c.note)}</p>` : "") +
+      // bölgenin en kalabalık şehirleri (build_cities.py)
+      (c.k ? sec(t().cities, `<ol class="city-rows">` + c.k.map((r) =>
+          `<li>${esc(ui === "en" && r[2] ? r[2] : r[0])}<span class="num">${fmtK(r[1])}</span></li>`).join("") +
+        `</ol><p class="note">${t().citiesNote}</p>`) : "") +
       (offFirst ? "" : offSection(id)) +
       (c.mix ? `<div class="sec"><div class="sec-h"><h2>${t().home}</h2></div>
          ${bars(c.mix, c.pop, col(l.g), 12)}
