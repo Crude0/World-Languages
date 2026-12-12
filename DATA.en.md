@@ -10,7 +10,7 @@ of magnitude, not to the decimal.
 
 | Layer | File | Coverage | What it says |
 |---|---|---|---|
-| Majority language | `C` in `src/build_data.py` | 234/234 | The language the largest part of the population uses in daily life |
+| Majority language | `C` in `src/build_data.py` | 234/234 | The language most people speak at home; where the common language is mostly a second language, the largest home language |
 | Home languages | `src/lang_mix.py` (`MIX`) | 234/234 | Distribution of native-language shares |
 | Migrant/minority tail | `src/diaspora.py` | 56 countries, 440 rows | Communities below 1%, down to 0.05% |
 | Second language | `src/lang_mix.py` (`L2`) | 189/234 | Languages spoken well enough to hold a conversation without being native |
@@ -113,6 +113,21 @@ language on the second-language list (30.6%), and the map shows the largest home
 language, Makhuwa. The earlier 50% home-language share for Portuguese came from
 no census. In Cabo Delgado 16% of answers are "unknown", which probably explains
 the low Makonde figure (0.28%).
+
+**Indonesia** now uses the full language table of its 2010 census (BPS,
+*Kewarganegaraan, Suku Bangsa, Agama, dan Bahasa Sehari-hari Penduduk Indonesia*,
+2011, Table L4.1: language used daily at home). BPS's site blocks automated access
+with a verification screen, so the publication's 2015 Internet Archive copy was
+used. The earlier 14 rows became 35 groups; BPS's own grouped rows ("languages of
+Maluku", "Dayak languages" and so on) are taken as they are. The country's
+unassigned population fell from 34.6 million to 1.7 million.
+
+**The Kenya rule now also applies to Indonesia and Pakistan.** In both, the
+national language is spoken by most people but is a small home language:
+Indonesian is spoken by 94% but used at home by 20%, Urdu by 77% but a first
+language for 9.2%. As in Kenya, Tanzania and Mozambique, the national language
+stays on the second-language list as the common language, and the map shows the
+largest home language: Javanese in Indonesia (31.8%) and Punjabi in Pakistan (37%).
 
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no

@@ -10,7 +10,7 @@ olarak okunmalı, ondalık hassasiyetle değil.
 
 | Katman | Dosya | Kapsam | Ne anlatır |
 |---|---|---|---|
-| Çoğunluk dili | `src/build_data.py` içindeki `C` | 234/234 | Ülkede nüfusun en büyük bölümünün günlük hayatta konuştuğu dil |
+| Çoğunluk dili | `src/build_data.py` içindeki `C` | 234/234 | Ülkede en çok kişinin evde konuştuğu dil; ortak dil çoğunlukla ikinci dilse en büyük ev dili |
 | Evde konuşulan diller | `src/lang_mix.py` (`MIX`) | 234/234 | Ana dil paylarının dağılımı |
 | Göçmen/azınlık kuyruğu | `src/diaspora.py` | 56 ülke, 440 satır | %1'in altında kalan topluluklar, %0,05'e kadar |
 | İkinci dil | `src/lang_mix.py` (`L2`) | 189/234 | Ana dili olmadığı hâlde sohbet edecek düzeyde konuşulan diller |
@@ -107,6 +107,20 @@ dil olarak ikinci dil listesinde (%30,6), haritada en büyük ev dili Makhuwa
 görünüyor. Önceki %50'lik Portekizce ev dili payı hiçbir sayımdan gelmiyordu.
 Cabo Delgado'da yanıtların %16'sı "bilinmiyor"; Makonde'nin düşük çıkması
 (%0,28) büyük olasılıkla bundan.
+
+**Endonezya** 2010 sayımının tam dil tablosuyla güncellendi (BPS, *Kewarganegaraan,
+Suku Bangsa, Agama, dan Bahasa Sehari-hari Penduduk Indonesia*, 2011, Tablo L4.1:
+evde günlük kullanılan dil). BPS'nin sitesi otomatik erişimi bir doğrulama
+ekranıyla engellediği için yayının İnternet Arşivi'ndeki 2015 kopyası
+kullanıldı. Önceki 14 satır 35 gruba çıktı; BPS'nin kendi toplu grupları
+("Maluku dilleri", "Dayak dilleri" gibi) bölünmeden alındı. Ülkenin atanmamış
+payı 34,6 milyondan 1,7 milyona indi.
+
+**Kenya kuralı Endonezya ve Pakistan'a da uygulandı.** İki ülkede de ulusal dil
+nüfusun çoğunluğunca konuşuluyor ama ev dili olarak küçük: Endonezce %94'e karşı
+evde %20, Urduca %77'ye karşı ana dil olarak %9,2. Kenya, Tanzanya ve Mozambik'teki
+gibi ulusal dil ortak dil olarak ikinci dil listesinde duruyor; haritada en büyük
+ev dili görünüyor: Endonezya'da Cava dili (%31,8), Pakistan'da Pencapça (%37).
 
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
