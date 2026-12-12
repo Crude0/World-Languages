@@ -134,6 +134,15 @@ paylar 2007'nin. Kenya kuralı burada da uygulandı: haritada en büyük ana dil
 Oromoca (%33,8); Amharca federal çalışma dili ve ortak dil olarak ikinci dil
 listesinde (%33).
 
+**Benin** 2002 sayımının (RGPH3) dil adıyla kodlanmış etnik alt gruplarıyla
+güncellendi: Benin sayımı dil sormuyor, Kenya'daki gibi etnik grup vekil.
+Kaynak, sayımı işleyen Assani'nin ODSEF raporu (2009, ek tablolar A2–A9);
+2013 sayımı yalnız dokuz ana grubu yayımladı. %0,1 ve üzerindeki 38 dil alındı
+(önce 4 satır vardı). Fransızca ev dili listesinde %35 ile duruyordu; oysa
+ortak dil, ikinci dil listesinde zaten %35'ti. Kenya kuralına uygun olarak ev
+dili listesinden çıktı. Haritada yine Fon görünüyor, ama payı %25 değil %17,6:
+Gun, Ayizo, Mahi gibi yakın Gbe dilleri sayımda ayrı sayılıyor.
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç

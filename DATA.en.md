@@ -141,6 +141,16 @@ since, so the shares are from 2007. The Kenya rule applies here too: the map
 shows the largest first language, Oromo (33.8%), and Amharic, the federal working
 language and common language, is on the second-language list (33%).
 
+**Benin** now uses the ethnic subgroups of its 2002 census (RGPH3), which are
+coded by language name: Benin's census asks no language question, so ethnicity
+is the proxy, as in Kenya. The source is Assani's ODSEF report on that census
+(2009, annex tables A2–A9); the 2013 census published only the nine main groups.
+The 38 languages at 0.1% and above were taken (there were 4 rows before). French
+sat on the home-language list at 35%, while as the common language it was
+already on the second-language list at 35%. Under the Kenya rule it came off
+the home-language list. The map still shows Fon, but at 17.6%, not 25%: close
+Gbe languages such as Gun, Ayizo and Mahi are counted separately.
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the

@@ -166,6 +166,8 @@ OTHER_EN = {
     # 2017 Mozambik sayımıyla gelenler
     # 2019 Kenya sayımının küçük grupları
     "Embu": "Embu", "Taita": "Taita", "Samburu": "Samburu", "Kuria": "Kuria", "Tharaka": "Tharaka", "Mbeere": "Mbeere", "Suba": "Suba", "Pokomo": "Pokomo", "Rendille": "Rendille",
+    # 2002 Benin sayımının alt grupları (RGPH3)
+    "Aja": "Aja", "Gun": "Gun", "Ayizo": "Ayizo", "Mahi": "Maxi", "Saxwe": "Saxwe", "Weme": "Weme", "Toli": "Toli", "Dendi": "Dendi", "Ditammari": "Ditammari", "Yom": "Yom", "İdaasha": "Idaasha", "Biali": "Biali", "Kotafon": "Kotafon", "Xwla": "Xwla", "Holi": "Holi", "Tofin": "Tofin", "Lokpa": "Lukpa", "Mina": "Mina (Gen)", "Waama": "Waama", "Nateni": "Nateni", "Boko": "Boko", "Xwela": "Xwela", "Waci": "Waci", "İfe": "Ife", "Anii": "Anii", "Mokole": "Mokole", "Seto": "Seto", "Tem": "Tem", "Yende": "Yende", "Foodo": "Foodo", "Ngangam": "Ngangam",
     # 2007 Etiyopya sayımıyla gelenler
     "Gedeo": "Gedeo", "Silte": "Silte", "Kafa": "Kafa", "Kambaata": "Kambaata", "Dawro": "Dawro", "Awngi": "Awngi", "Gofa": "Gofa", "Bench": "Bench", "Aari": "Aari", "Konso": "Konso", "Alaba": "Alaba", "Xamtanga": "Xamtanga", "Berta": "Berta", "Gumuz": "Gumuz", "Koorete": "Koorete", "Me'en": "Me'en", "Tembaro": "Tembaro", "Male": "Male", "Basketo": "Basketo", "Yem": "Yem", "Anuak": "Anuak", "Konta": "Konta", "Shekkacho": "Shekkacho",
     # 2010 Endonezya sayımının dil grupları (BPS)
@@ -578,7 +580,7 @@ OFF_NOTE_EN = {
     "132": "Portuguese is official; the constitution provides for making Kriolu official, but the step has not been taken.",
     "152": "No official language in the constitution; Spanish is the de facto state language.",
     "158": "Mandarin has been the de facto state language since 1949; a 2018 act made every indigenous language a \"national language\".",
-    "204": "French is the sole official language; the most widely spoken home languages are Fon and Yoruba.",
+    "204": "French is the sole official language; the most widely spoken home languages are Fon, Aja, Yoruba and Bariba.",
     "208": "No official language in the constitution; Danish is the de facto state language. Neighbouring Sweden made Swedish official by law in 2009.",
     "232": "No official language has been declared; Tigrinya, Arabic and English are working languages.",
     "262": "Arabic and French are official; most of the population speaks Somali.",
