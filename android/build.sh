@@ -56,6 +56,7 @@ echo "· hizalama"
 "$BT/zipalign" -p -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "· imzalama"
+mkdir -p "$HERE/../desktop/dist"   # temiz kopyada yok; apksigner klasörü kendisi açmıyor
 KS="$HERE/atlas.keystore"
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -v -keystore "$KS" -alias atlas \

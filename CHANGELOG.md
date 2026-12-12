@@ -10,6 +10,30 @@ Numaralandırma [semantik sürümleme](https://semver.org/lang/tr/) mantığın�
 - **1.0.0** — veri katmanı oturduğunda, kaynakların tamamı belgelenip il
   rakamlarının anket temelli olanları ayrıştırıldığında.
 
+## v0.25.0 — 12 Aralık 2026
+
+**Bölgelere tıklayınca artık en büyük şehirleri de görünüyor.** Bölge kipinde
+ipucu bölgenin en kalabalık üç şehrini yazıyor (Bavyera: Münih, Nürnberg,
+Augsburg), sağdaki kart ve telefondaki kart altısını nüfuslarıyla birlikte
+listeliyor. Kaynak Natural Earth'ün 7342 yerleşim yeri. Şehirler bölgeye adla
+değil haritadaki konumuyla bağlanıyor: Natural Earth Fransa'da hâlâ 2016 öncesi
+bölge adlarını taşıyor (Rhône-Alpes, Midi-Pyrénées), harita ise yenilerini
+gösteriyor; adla eşleştirme orada sessizce boş kalırdı. 2902 şehir bir bölgeye
+düştü, 507 bölgenin 492'sinde liste var. Kırım'daki şehirler bilerek dışarıda:
+yarımada bölge katmanında yok.
+
+**On dilin İngilizce adı Türkçe kalmıştı.** İngilizce arayüzde "Bali dili",
+"Açece", "Afarca" yazıyordu; artık Balinese, Acehnese, Afar. Omotik dillerin
+aile adı da çevrildi.
+
+**Temiz bir kopyada derleme çöküyordu.** `build_subs.py` Natural Earth dosyasını
+indirmeye kalktığında bir yol nesnesine metin eklemeye çalışıp düşüyordu. Bu
+yüzden CI 29 Ağustos'tan beri kırmızıydı; şimdi yeşil.
+
+**Android paketi yeni bir anahtarla imzalandı.** Önceki imza anahtarı
+kayboldu. Eski APK'yı kurmuş olanlar yeni sürümü güncelleme olarak kuramaz:
+uygulamayı bir kez silip yeniden kurmak gerekiyor.
+
 ## v0.24.2 — 21 Ağustos 2026
 
 **Geniş ekranda sayfanın kenarları boş duruyordu.** Genişlik sınırı 1560
