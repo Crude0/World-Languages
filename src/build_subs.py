@@ -13,6 +13,7 @@ import shutil
 import sys
 import urllib.request
 from anchor import label_anchor
+from regions import region_key          # build_cities.py ile ortak bölge kimliği
 from collections import defaultdict
 from build_map import rdp, ring_area, to_svg, W, H   # aynı projeksiyon
 import pathlib
@@ -27,34 +28,6 @@ OUT = ROOT / "sub_paths.json"
 Q = 0.05              # ızgara: ortak noktaların birebir çakışması için
 TOL = 0.22            # yay başına RDP toleransı (svg birimi)
 MIN_AREA = 0.6
-
-WANT = {
-    "CAN": ("124", "self"), "USA": ("840", "self"), "CHE": ("756", "self"),
-    "BEL": ("056", "self"), "ESP": ("724", "region"), "GBR": ("826", "nation"),
-    "IND": ("356", "self"), "ITA": ("380", "region"), "TUR": ("792", "self"),
-    "UKR": ("804", "self"), "FIN": ("246", "self"), "BOL": ("068", "self"),
-    # 0.7.0'da eklendi. Brezilya bilerek dışarıda: 27 eyaletin hepsinde
-    # Portekizce ~%98, yani 2389 nokta karşılığında tek renkli bir yüzey.
-    "RUS": ("643", "self"), "CHN": ("156", "self"), "NGA": ("566", "self"),
-    "ZAF": ("710", "self"), "FRA": ("250", "region"), "DEU": ("276", "self"),
-}
-
-# Natural Earth admin-1'de Kırım ve Sivastopol Rusya'ya bağlı görünüyor.
-# Bu depo sınırlarda taraf tutmuyor (bkz. README): ülke katmanı Natural
-# Earth 1:50m'i olduğu gibi çiziyor, alt bölge katmanı da bu iki birimi
-# hiç almıyor. Böylece bölge kipine geçmek yarımadanın hangi ülkeye ait
-# sayıldığını değiştirmiyor — 0.6.1'deki davranış birebir korunuyor.
-# Paracel (Xisha) Adaları da aynı sebeple dışarıda: Çin, Vietnam ve Tayvan
-# talep ediyor, üzerinde yerleşik nüfus yok.
-SKIP = {("RUS", "Crimea"), ("RUS", "Sevastopol"), ("CHN", "Paracel Islands")}
-
-GBR_NATION = {
-    "Northern Ireland": "Kuzey İrlanda",
-    "West Wales and the Valleys": "Galler", "East Wales": "Galler",
-    "Eastern": "İskoçya", "North Eastern": "İskoçya",
-    "South Western": "İskoçya", "Highlands and Islands": "İskoçya",
-}
-
 
 def qz(x, y):
     return (round(x / Q) * Q, round(y / Q) * Q)
@@ -260,22 +233,10 @@ def main():
     data = json.load(open(SRC))
     feats = []                                # (sid, ad, ülke, kod, [halkalar])
     for feat in data["features"]:
-        p = feat["properties"]
-        iso3 = p.get("adm0_a3")
-        if iso3 not in WANT:
+        rk = region_key(feat["properties"])
+        if not rk:
             continue
-        cid, mode = WANT[iso3]
-        name = p.get("name") or p.get("name_en") or ""
-        if (iso3, name) in SKIP:
-            continue
-        if mode == "region":
-            key = p.get("region")
-        elif mode == "nation":
-            key = GBR_NATION.get(p.get("region"), "İngiltere")
-        else:
-            key = name
-        if not key:
-            continue
+        cid, key = rk
         rings = []
         for poly in rings_of(feat["geometry"]):
             for k, r in enumerate(poly):

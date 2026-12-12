@@ -852,6 +852,13 @@ try:
 except FileNotFoundError:
     sp = {}
     print("UYARI: sub_paths.json yok, alt bölge katmanı atlandı")
+try:
+    # bölgenin en kalabalık şehirleri (build_cities.py): [[ad, nüfus bin, İngilizce ad?], ...]
+    cities = json.load(open(ROOT / "sub_cities.json"))
+except FileNotFoundError:
+    cities = {}
+    if sp:
+        print("UYARI: sub_cities.json yok, bölgelerde şehir listesi olmayacak")
 
 if sp:
     from subdiv import SUB, NAME, SUBPOP, US_FALLBACK
@@ -874,6 +881,8 @@ if sp:
                      "mix": [[n, p] for n, p in mix]}
         if sid in SUBPOP:
             subs[sid]["pop"] = SUBPOP[sid]
+        if cities.get(sid):
+            subs[sid]["k"] = cities[sid]
 
     # dil -> alt bölge indeksi (süzgeçte bölgeleri de vurgulamak için)
     for slug, tr in ((s, v[0]) for s, v in L.items()):
