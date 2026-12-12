@@ -333,7 +333,7 @@ NOTE_EN = {
     "384": "Dyula is widespread as a language of trade.",
     "388": "English is official; Patois is the everyday spoken language.",
     "398": "Russian is still a very widespread lingua franca.",
-    "404": "English is also official; Kikuyu is the largest first language.",
+    "404": "No majority language; Kikuyu is the largest home language. Swahili is the common language and, with English, official; both are counted as second languages.",
     "414": "Much of the population consists of foreign workers.",
     "417": "Russian has official status as a lingua franca.",
     "422": "French and English are very common in education.",

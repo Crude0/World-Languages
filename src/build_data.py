@@ -547,7 +547,8 @@ C = {
  "288": ("Gana", "ak", 58, 1, "İngilizce resmî dil; 80'den fazla dil konuşuluyor.", AF, 0),
  "324": ("Gine", "ff", 32, 0, "Çoğunluk dili yok; Maninka ve Susu de büyük diller.", AF, 0),
  "384": ("Fildişi Sahili", "fr", 70, 1, "Diyula ticaret dili olarak yaygın.", AF, 0),
- "404": ("Kenya", "sw", 90, 1, "İngilizce de resmî; Kikuyu en büyük ana dil.", AF, 0),
+ # Svahili ortak dil sayılıyor (ikinci dil, %75); ev dillerinin hiçbiri çoğunluk değil.
+ "404": ("Kenya", "ki", 17, 0, "Çoğunluk dili yok; en büyük ev dili Kikuyu. Svahili ortak dil, İngilizceyle birlikte resmî; ikisi de ikinci dil olarak sayılıyor.", AF, 0),
  "426": ("Lesotho", "st", 98, 1, "", AF, 0),
  "430": ("Liberya", "en", 85, 1, "Günlük dil büyük ölçüde Liberya İngilizcesi ve Kpelle gibi yerel diller.", AF, 0),
  "434": ("Libya", "ar", 95, 1, "", AF, 0),

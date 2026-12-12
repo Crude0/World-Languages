@@ -174,7 +174,8 @@ MIX = {
     # Kenya: 2019 sayımı, etnik grup (KNBS Cilt IV; 47,56 milyon). Dil sorusu
     # yok, Nijerya ve Uganda'daki gibi vekil olarak kullanıldı. Kamba, Somali,
     # Gusii, Mijikenda, Meru, Masai ve Turkana listede yoktu.
-    "404": [("Svahili", 90), ("Kikuyu", 17), ("Luhya", 14), ("Luo", 10.6), ("Kalenjin", 13),
+    # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %75).
+    "404": [("Kikuyu", 17), ("Luhya", 14), ("Luo", 10.6), ("Kalenjin", 13),
             ("Kamba", 9.8), ("Somalice", 5.8), ("Gusii", 5.6), ("Mijikenda", 5.2),
             ("Meru", 4.1), ("Masai", 2.5), ("Turkana", 2.1)],
     "426": [("Sesotho", 98), ("Zuluca", 2)],

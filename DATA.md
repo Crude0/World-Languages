@@ -71,9 +71,10 @@ alındı, Nijerya'daki gibi; rakamlar alt uçtan yuvarlandı.
 ana dil tablosu (PBS, Gilgit-Baltistan ve Azad Keşmir hariç) Beluçça, Hintko ve
 Brohice'yi getirdi; Nepal 2021 sayımının ana dil tablosundan %0,5 ve üzerindeki
 16 dil alındı. Kenya sayımı dil sormuyor: 2019 sayımının etnik grup tablosu
-(KNBS Cilt IV) vekil olarak kullanıldı. Kenya'da Svahili'nin ev dili payı (%90)
-bu kaynaktan gelmiyor ve ayrıca gözden geçirilmeli: Svahili ortak dil, etnik
-dillerle birlikte toplam %100'ü çok aşıyor.
+(KNBS Cilt IV) vekil olarak kullanıldı. Svahili Kenya'da ortak dil olarak
+sayılıyor: ev dili listesinde değil, ikinci dil listesinde (%75). Bu yüzden
+Kenya'nın çoğunluk dili yok; haritada en büyük ev dili Kikuyu (%17) görünüyor.
+Önceki %90'lık Svahili ev dili payı hiçbir sayımdan gelmiyordu.
 
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye

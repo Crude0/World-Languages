@@ -5,8 +5,9 @@ audit-data.py ve check-cldr.py iş listesi çıkarıyor; bu betik yalnızca iki
 sayının kötüleşmesine izin vermiyor:
 
   1. Hiçbir dile atanmamış nüfus (ülke listesinin toplamı %100'ün altında
-     kaldığı kadar). 12 Aralık 2026'da 170,3 milyon (audit-data.py küçük
-     açıkları saymadığı için 147 milyon diyor). Eşik, veri iyileştikçe
+     kaldığı kadar). 12 Aralık 2026'da 176,0 milyon (audit-data.py küçük
+     açıkları saymadığı için daha az diyor; Kenya'da Svahili'nin ikinci dile
+     geçmesi 5,7 milyon ekledi, gerçek bir açık). Eşik, veri iyileştikçe
      aşağı çekilmeli; yukarı çekmek gerekiyorsa sebebi commit'e yazılmalı.
   2. Dil tablosunda olup hiçbir ülkeye ya da bölgeye bağlı olmayan diller.
      Yalnız Latince bilerek böyle (resmî dil, ev dili değil).
@@ -18,7 +19,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-MAX_UNASSIGNED_MN = 172          # milyon kişi
+MAX_UNASSIGNED_MN = 177          # milyon kişi
 ORPHAN_OK = {"la"}               # bağlanmamış olabilecek diller
 
 D = json.load(open(HERE / "data.json", encoding="utf-8"))

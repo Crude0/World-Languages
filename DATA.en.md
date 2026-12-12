@@ -75,9 +75,10 @@ mother-tongue table (PBS, excluding Gilgit-Baltistan and Azad Kashmir) added
 Balochi, Hindko and Brahui; from Nepal's 2021 mother-tongue table every language
 at 0.5% and above was taken (16 languages). Kenya's census asks no language
 question, so the ethnic table of the 2019 census (KNBS Volume IV) is used as a
-proxy. Kenya's 90% home-language share for Swahili does not come from this
-source and needs a separate review: Swahili is the common language, and with the
-ethnic languages the total runs far above 100%.
+proxy. Swahili is counted as Kenya's common language: it is on the second-language
+list (75%), not the home-language list. Kenya therefore has no majority language,
+and the map shows its largest home language, Kikuyu (17%). The earlier 90%
+home-language share for Swahili came from no census.
 
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
