@@ -10,6 +10,40 @@ Numaralandırma [semantik sürümleme](https://semver.org/lang/tr/) mantığın�
 - **1.0.0** — veri katmanı oturduğunda, kaynakların tamamı belgelenip il
   rakamlarının anket temelli olanları ayrıştırıldığında.
 
+## v0.26.0 — 12 Aralık 2026
+
+**Sayfa sadeleşti.** "Yapay zekâyla yapılmış site" izi taşıyan kalıplar
+temizlendi: manşetteki italik kelimeler düz yazıldı, aralıklı büyük harf
+etiketler cümle düzenine döndü, düğmelerdeki 17 kalıcı ok kalktı (kart
+bağlantılarında ok yalnız üstüne gelince ya da klavyeyle odaklanınca açılıyor),
+veri ayırmayan "·" işaretleri masaüstünde 63'ten 11'e, telefonda 29'dan 4'e
+indi. Telefon kartındaki üç gri kutu ince çizgili bir diziye döndü. Kimlik aynı:
+Newsreader, IBM Plex ve dil ailesi renkleri.
+
+**Geçişler.** Kart rakamları değer değişince sırayla netleşerek beliriyor; soru
+ya da katman değişince manşet yumuşakça değişiyor; menüler kendi düğmesinden
+büyüyerek açılıyor; sonuçsuz aramada kutu bir kez sallanıyor; bağlantı
+kopyalama ve PNG/SVG indirme kısa bir bildirim ve onay işaretiyle
+doğrulanıyor. Hareket azaltma tercihi açıkken hepsi kapalı.
+
+**Veri daha eksiksiz.** Yeni `tools/check-cldr.py` atlası Unicode CLDR'ın
+ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor; ilk turda bulunan
+boşluklar kapatıldı:
+- Bölgelere ayrılmış ülkelerde bölge verisinde olup ülke listesinde olmayan 54
+  dil, bölge nüfusuyla ağırlıklandırılmış payıyla ülke kartına girdi (Nijerya 4
+  dilden 14'e, Rusya 16'dan 31'e). Napolice ve Sicilyaca dil dizinine eklendi.
+- Çin'deki Yi (8,5 milyon kişi) adı eşleşmediği için haritada yoktu; artık var.
+- Uganda'nın dil tablosunda olup hiçbir ülkeye bağlanmamış altı dili, UBOS 2014
+  sayımıyla ülkeye bağlandı; atanmamış nüfus %36'dan %6,5'e indi.
+- ABD'de ACS 2019–2023'e göre listede olmayan sekiz azınlık dili eklendi: Haiti
+  Kreolcesi, Telugu, Gucaratça, Tamilce, Sırp-Hırvatça, Hmong, İbranice, Khmerce.
+
+Hiçbir dile atanmamış nüfus 194 milyondan 177 milyona indi.
+
+**Türkçe ekler doğru.** "İspanya'yi bölgelere ayır" artık "İspanya'yı",
+"halkın %34'i" artık "%34'ü"; ekler ada ve sayıya göre kuruluyor. Görünüm
+menüsünün başlıkları da tasarlandığı boyutta.
+
 ## v0.25.0 — 12 Aralık 2026
 
 **Bölgelere tıklayınca artık en büyük şehirleri de görünüyor.** Bölge kipinde
