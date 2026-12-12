@@ -158,6 +158,15 @@ DIASPORA = {
         ("Farsça", 0.15), ("Kantonca", 0.3), ("Amharca", 0.1), ("Ermenice", 0.1),
         ("Yunanca", 0.1), ("Bengalce", 0.1), ("Pencapça", 0.1), ("Ukraynaca", 0.1),
         ("Türkçe", 0.06), ("Somalice", 0.06), ("Navaho", 0.05),
+        # ACS 2019–2023 5 yıllık, tablo B16001 (evde konuşulan dil, 5 yaş üstü
+        # 313,4 milyon): %0,05 eşiğinin üstünde olup listede olmayan tek-dil
+        # satırları. Haiti Kreolcesi 911 bin, Telugu 473 bin, Gucaratça 453 bin,
+        # Tamilce 328 bin, Sırp-Hırvatça 250 bin, Hmong 236 bin, İbranice 222
+        # bin, Khmerce 195 bin. "Yoruba, Twi, İgbo…" gibi gruplanmış satırlar
+        # bu tabloda bölünemiyor, eklenmedi.
+        ("Haiti Kreolcesi", 0.29), ("Telugu", 0.15), ("Gucaratça", 0.14),
+        ("Tamilce", 0.1), ("Sırp-Hırvatça", 0.08), ("Miao dilleri", 0.07),
+        ("İbranice", 0.07), ("Khmerce", 0.06),
     ],
     "124": [  # Kanada
         ("Filipince", 1.6), ("Kantonca", 1.5), ("Arapça", 1.3), ("İspanyolca", 1.3),
