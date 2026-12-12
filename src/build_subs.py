@@ -202,7 +202,7 @@ def fetch_source():
     """
     if os.path.exists(SRC):
         return
-    tmp = SRC + ".part"
+    tmp = SRC.with_name(SRC.name + ".part")   # SRC bir Path; + ".part" TypeError veriyordu
     last = ""
     for attempt in range(1, 4):
         print(f"· {SRC} yok, Natural Earth'ten indiriliyor (~40 MB, deneme {attempt})")
