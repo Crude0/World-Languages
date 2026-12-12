@@ -164,6 +164,8 @@ LANG_EN = {
 OTHER_EN = {
     # 2021 Nepal, 2023 Pakistan ve 2019 Kenya sayımlarıyla gelen küçük diller
     # 2017 Mozambik sayımıyla gelenler
+    # 2019 Kenya sayımının küçük grupları
+    "Embu": "Embu", "Taita": "Taita", "Samburu": "Samburu", "Kuria": "Kuria", "Tharaka": "Tharaka", "Mbeere": "Mbeere", "Suba": "Suba", "Pokomo": "Pokomo", "Rendille": "Rendille",
     # 2007 Etiyopya sayımıyla gelenler
     "Gedeo": "Gedeo", "Silte": "Silte", "Kafa": "Kafa", "Kambaata": "Kambaata", "Dawro": "Dawro", "Awngi": "Awngi", "Gofa": "Gofa", "Bench": "Bench", "Aari": "Aari", "Konso": "Konso", "Alaba": "Alaba", "Xamtanga": "Xamtanga", "Berta": "Berta", "Gumuz": "Gumuz", "Koorete": "Koorete", "Me'en": "Me'en", "Tembaro": "Tembaro", "Male": "Male", "Basketo": "Basketo", "Yem": "Yem", "Anuak": "Anuak", "Konta": "Konta", "Shekkacho": "Shekkacho",
     # 2010 Endonezya sayımının dil grupları (BPS)

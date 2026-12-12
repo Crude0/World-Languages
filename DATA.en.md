@@ -79,7 +79,11 @@ question, so the ethnic table of the 2019 census (KNBS Volume IV) is used as a
 proxy. Swahili is counted as Kenya's common language: it is on the second-language
 list (75%), not the home-language list. Kenya therefore has no majority language,
 and the map shows its largest home language, Kikuyu (17%). The earlier 90%
-home-language share for Swahili came from no census. The same rule applies to
+home-language share for Swahili came from no census. The smaller groups above
+0.1% in the same table were added too (Teso, Embu, Taita, Samburu, Kuria, Tharaka,
+Mbeere, Suba, Pokomo, Rendille); the Borana, Orma, Gabra and Sakuye speak Oromo,
+so they are counted under Oromo (1.27%), and the Swahili and Bajuni communities
+under Swahili as a first language (0.31%). The same rule applies to
 Tanzania (previously 95%); its census asks neither language nor ethnicity, so only
 the Sukuma and Chagga shares are known and most of the population is deliberately
 left unassigned.

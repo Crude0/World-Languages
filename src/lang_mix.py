@@ -203,11 +203,17 @@ MIX = {
     "384": [("Fransızca", 70), ("Diyula", 15), ("Baule", 12), ("Senufo", 10)],
     # Kenya: 2019 sayımı, etnik grup (KNBS Cilt IV; 47,56 milyon). Dil sorusu
     # yok, Nijerya ve Uganda'daki gibi vekil olarak kullanıldı. Kamba, Somali,
-    # Gusii, Mijikenda, Meru, Masai ve Turkana listede yoktu.
-    # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %75).
+    # Gusii, Mijikenda, Meru, Masai ve Turkana listede yoktu. Tablo 2.31'deki
+    # %0,1 üstü küçük gruplar da eklendi. Borana, Orma, Gabra ve Sakuye
+    # Oromoca konuşuyor (toplam 603 bin); Teso'nun dili Ateso. Svahili ortak
+    # dil olarak ikinci dil listesinde (L2, %75); buradaki %0,31 yalnız Swahili
+    # ve Bajuni toplulukları, yani Svahili'yi ana dil olarak konuşanlar.
     "404": [("Kikuyu", 17), ("Luhya", 14), ("Luo", 10.6), ("Kalenjin", 13),
             ("Kamba", 9.8), ("Somalice", 5.8), ("Gusii", 5.6), ("Mijikenda", 5.2),
-            ("Meru", 4.1), ("Masai", 2.5), ("Turkana", 2.1)],
+            ("Meru", 4.1), ("Masai", 2.5), ("Turkana", 2.1), ("Oromoca", 1.27),
+            ("Ateso", 0.88), ("Embu", 0.85), ("Taita", 0.72), ("Samburu", 0.7),
+            ("Kuria", 0.66), ("Tharaka", 0.46), ("Mbeere", 0.41), ("Suba", 0.33),
+            ("Svahili", 0.31), ("Pokomo", 0.24), ("Rendille", 0.2)],
     "426": [("Sesotho", 98), ("Zuluca", 2)],
     "430": [("İngilizce", 85), ("Kpelle", 10), ("Bassa", 8), ("Grebo", 5)],
     "434": [("Arapça", 95), ("Berberi (Tamazight)", 5)],

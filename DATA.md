@@ -75,7 +75,11 @@ Brohice'yi getirdi; Nepal 2021 sayımının ana dil tablosundan %0,5 ve üzerind
 (KNBS Cilt IV) vekil olarak kullanıldı. Svahili Kenya'da ortak dil olarak
 sayılıyor: ev dili listesinde değil, ikinci dil listesinde (%75). Bu yüzden
 Kenya'nın çoğunluk dili yok; haritada en büyük ev dili Kikuyu (%17) görünüyor.
-Önceki %90'lık Svahili ev dili payı hiçbir sayımdan gelmiyordu. Tanzanya'da da
+Önceki %90'lık Svahili ev dili payı hiçbir sayımdan gelmiyordu. Aynı tablodan
+%0,1 üstündeki küçük gruplar da eklendi (Teso, Embu, Taita, Samburu, Kuria,
+Tharaka, Mbeere, Suba, Pokomo, Rendille); Borana, Orma, Gabra ve Sakuye
+Oromoca konuştuğu için Oromoca'ya (%1,27), Swahili ve Bajuni toplulukları
+Svahili'ye ana dil olarak (%0,31) yazıldı. Tanzanya'da da
 aynı kural uygulandı (önce %95); orada sayım ne dil ne etnik köken sorduğu için
 ev dillerinin yalnız Sukuma ve Chagga payı biliniyor, nüfusun büyük kısmı
 bilinçli olarak hiçbir dile atanmamış kalıyor.
