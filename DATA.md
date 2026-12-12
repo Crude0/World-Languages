@@ -143,6 +143,25 @@ ortak dil, ikinci dil listesinde zaten %35'ti. Kenya kuralına uygun olarak ev
 dili listesinden çıktı. Haritada yine Fon görünüyor, ama payı %25 değil %17,6:
 Gun, Ayizo, Mahi gibi yakın Gbe dilleri sayımda ayrı sayılıyor.
 
+**Beş ülke daha sayım tablolarıyla güncellendi**; her birinde listede yalnız
+dört dil vardı:
+- **Gana:** 2021 sayımının dokuz ana etnik grubu (GSS, Cilt 3C, Tablo 5.5).
+  Sayım dil sormuyor ve alt grupları yayımlamadı; satırlar bu yüzden dil
+  grupları (Mole-Dagbani dilleri %18,5, Gurma, Guan, Gurunsi ve Mande dilleri).
+  Ga ile Dangme tek grupta sayıldığı için dil dizinindeki Ga girişi Ga-Dangme
+  oldu.
+- **Vietnam:** 2019 sayımının etnik grup tablosu (GSO, Tablo 2); %0,1 üstü 21
+  grup, Kinh (Vietnamca) %85,32. Tày dili bir eşleme hatası yüzünden Tayca'ya
+  (Tayland dili) bağlanıyordu; artık kendi adıyla duruyor.
+- **Zambiya:** 2022 sayımında evde en çok konuşulan dil (ZamStats, Ulusal
+  Analitik Rapor, Şekil 10.1). Sayım Nyanja ile Chewa'yı ayrı sayıyor; ikisi
+  aynı dil olduğu için Çeva altında toplandı (%18,1). %1 altındaki diller
+  (%10,2) ayrılmamış.
+- **Mali:** 2022 sayımının ana dil tablosu (RGPH5, INSTAT, Tablo 3.01);
+  Bambara %49,9. Hassaniya Moritanya'daki gibi Arapça altında.
+- **Burkina Faso:** 2019 sayımında başlıca konuşulan dil (INSD, Tablo 11);
+  Moore %52,9, Fransızca evde %2,2.
+
 **Dışarıdan karşılaştırma.** `tools/check-cldr.py` atlası Unicode CLDR'ın
 ülke-dil tablosuyla karşılaştırıp bir iş listesi çıkarıyor: hiçbir ülkeye
 bağlanmamış diller, dil tablosuyla eşleşmeyen adlar, CLDR'ın sayıp atlasın hiç

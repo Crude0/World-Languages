@@ -159,7 +159,15 @@ MIX = {
     "634": [("Arapça", 56), ("Hintçe-Urduca", 20), ("Nepalce", 10), ("Filipince", 5)],
     "682": [("Arapça", 90), ("Urduca", 5), ("Filipince", 3)],
     "702": [("İngilizce", 48), ("Mandarin Çincesi", 30), ("Malayca", 9), ("Tamilce", 3)],
-    "704": [("Vietnamca", 86), ("Tay dili", 2), ("Muong", 1), ("Hmong", 1)],
+    # 2019 sayımı (GSO, Tablo 2): 96,2 milyon kişi, etnik grup. Vietnam sayımı
+    # dil sormuyor; Kenya'daki gibi etnik grup vekil. %0,1 üstü 21 grup. Hoa'nın
+    # çoğu Kantonca konuşuyor. Tày dili Tayca değil (eski eşleme yanlıştı).
+    "704": [("Vietnamca", 85.32), ("Tày", 1.92), ("Thái", 1.89), ("Muong", 1.51),
+            ("Hmong", 1.45), ("Khmerce", 1.37), ("Nùng", 1.13), ("Dao", 0.93),
+            ("Kantonca", 0.78), ("Jarai", 0.53), ("Rade", 0.41), ("Bahnar", 0.3),
+            ("Sedang", 0.22), ("San Chay", 0.21), ("Koho", 0.21), ("San Diu", 0.19),
+            ("Çamca", 0.19), ("Hre", 0.16), ("Roglai", 0.15), ("Mnong", 0.13),
+            ("Stieng", 0.1)],
     "760": [("Arapça", 90), ("Kürtçe", 8), ("Ermenice", 1)],
     "762": [("Tacikçe", 84), ("Özbekçe", 12), ("Rusça", 1)],
     "764": [("Tayca", 88), ("Isan", 27), ("Malayca", 3), ("Khmerce", 2)],
@@ -214,7 +222,13 @@ MIX = {
     "262": [("Somalice", 60), ("Afarca", 35), ("Arapça", 10)],
     "266": [("Fransızca", 80), ("Fang", 32), ("Mbere", 10)],
     "270": [("Mandinka", 38), ("Fulaca", 21), ("Volofça", 18), ("Sarahulli", 9)],
-    "288": [("Akanca", 44), ("Eve", 13), ("Ga", 8), ("Dagbani", 4)],
+    # 2021 sayımı (GSS, Cilt 3C, Tablo 5.5): 30,5 milyon Ganalı, dokuz ana etnik
+    # grup; sayım dil sormuyor, Kenya'daki gibi vekil. Alt gruplar yayımlanmadı,
+    # bu yüzden satırlar dil grupları (Mole-Dagbani: Dagbani, Dagaare, Gurene,
+    # Kusaal, Mampruli…). %1,6'lık "diğer" yok.
+    "288": [("Akanca", 45.7), ("Mole-Dagbani dilleri", 18.5), ("Eve", 12.8),
+            ("Ga-Dangme", 7.1), ("Gurma dilleri", 6.4), ("Guan dilleri", 3.2),
+            ("Gurunsi dilleri", 2.7), ("Mande dilleri", 2.0)],
     "324": [("Fulaca", 32), ("Maninka", 30), ("Susu", 11), ("Kissi", 6)],
     "384": [("Fransızca", 70), ("Diyula", 15), ("Baule", 12), ("Senufo", 10)],
     # Kenya: 2019 sayımı, etnik grup (KNBS Cilt IV; 47,56 milyon). Dil sorusu
@@ -235,7 +249,13 @@ MIX = {
     "434": [("Arapça", 95), ("Berberi (Tamazight)", 5)],
     "450": [("Malgaşça", 98), ("Fransızca", 5)],
     "454": [("Çeva", 70), ("Yao", 10), ("Tumbuka", 9), ("Lomwe", 6)],
-    "466": [("Bambara", 46), ("Fulfulde", 9), ("Songhay", 6), ("Soninke", 6)],
+    # 2022 sayımı (RGPH5, INSTAT, Tablo 3.01): 3 yaş üstü 19,1 milyon kişi, ana
+    # dil. Hassaniya (0,92) ve Arapça (0,42) Moritanya'daki gibi Arapça altında.
+    # Bobo/Bomu satırı Bomu adıyla. %0,1 altı Hausa ve Kunabere yok.
+    "466": [("Bambara", 49.9), ("Fulfulde", 8.19), ("Maninka", 7.11), ("Soninke", 6.53),
+            ("Dogon", 5.43), ("Songhay", 4.57), ("Minyanka", 4.08), ("Tamaşek", 3.85),
+            ("Senufo", 2.83), ("Bomu", 1.93), ("Bozo", 1.41), ("Arapça", 1.34),
+            ("Khassonke", 1.1), ("Samogo", 0.53), ("Moore", 0.32), ("Marka (Dafing)", 0.31)],
     "478": [("Arapça", 80), ("Pulaar", 10), ("Soninke", 5), ("Volofça", 5)],
     "480": [("Mauritius Kreolcesi", 86), ("Bhojpuri", 5), ("Fransızca", 4)],
     "504": [("Arapça", 92), ("Berberi (Tamazight)", 26)],
@@ -282,8 +302,20 @@ MIX = {
     "818": [("Arapça", 99)],
     # Svahili burada yok: ortak dil olarak ikinci dil listesinde (L2, %80).
     "834": [("Sukuma", 8), ("Chagga", 3)],
-    "854": [("Moore", 52), ("Fulfulde", 10), ("Diyula", 9), ("Gurma", 7)],
-    "894": [("Bemba", 35), ("Nyanja", 20), ("Tonga", 11), ("Lozi", 6)],
+    # 2019 sayımı (RGPH, INSD, Tablo 11): 3 yaş üstü 16,5 milyon kişi, başlıca
+    # konuşulan dil. Gourounsi bir dil grubu (Gana'daki Grusi). %5,7'lik "diğer
+    # ulusal diller" ayrılmamış.
+    "854": [("Moore", 52.9), ("Fulfulde", 7.8), ("Gurma", 6.8), ("Diyula", 5.7),
+            ("Bissa", 3.3), ("Gurunsi dilleri", 3.2), ("Fransızca", 2.2), ("Bwamu", 2.0),
+            ("Dagara", 2.0), ("San (Samo)", 1.7), ("Marka (Dafing)", 1.6), ("Bobo", 1.5),
+            ("Senufo", 1.5), ("Lobi", 1.2), ("Birifor", 0.7)],
+    # 2022 sayımı (ZamStats, Ulusal Analitik Rapor, Şekil 10.1): evde en çok
+    # konuşulan dil. Sayım Nyanja (11,4) ile Chewa'yı (6,7) ayrı sayıyor; ikisi
+    # aynı dil, Çeva altında toplandı. %1 altı diller (%10,2) ayrılmamış.
+    "894": [("Bemba", 34.0), ("Çeva", 18.1), ("Tonga", 12.8), ("Lozi", 5.4),
+            ("Nsenga", 2.6), ("Tumbuka", 2.5), ("Kaonde", 2.3), ("Lunda", 2.1),
+            ("İngilizce", 1.9), ("Luvale", 1.6), ("Lamba", 1.5), ("Lala", 1.4),
+            ("Mambwe", 1.2), ("Namwanga", 1.2), ("Lenje", 1.1)],
     "902": [("Somalice", 95), ("Arapça", 5)],
     # ---------------------------------------------------------- Amerika
     "028": [("İngilizce", 95), ("İspanyolca", 2)],

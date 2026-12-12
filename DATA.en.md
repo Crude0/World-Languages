@@ -151,6 +151,26 @@ already on the second-language list at 35%. Under the Kenya rule it came off
 the home-language list. The map still shows Fon, but at 17.6%, not 25%: close
 Gbe languages such as Gun, Ayizo and Mahi are counted separately.
 
+**Five more countries now use census tables**; each had only four languages
+listed:
+- **Ghana:** the nine major ethnic groups of the 2021 census (GSS, Volume 3C,
+  Table 5.5). The census asks no language question and did not publish
+  subgroups, so the rows are language groups (Mole-Dagbani languages 18.5%,
+  Gurma, Guan, Gurunsi and Mande languages). Ga and Dangme are counted as one
+  group, so the language index entry for Ga became Ga-Dangme.
+- **Vietnam:** the ethnic-group table of the 2019 census (GSO, Table 2); the 21
+  groups at 0.1% and above, Kinh (Vietnamese) 85.32%. The Tày language was
+  linked to Thai (the language of Thailand) by a matching error; it now stands
+  under its own name.
+- **Zambia:** the language most often spoken at home in the 2022 census
+  (ZamStats, National Analytical Report, Figure 10.1). The census counts Nyanja
+  and Chewa separately; they are one language, so they are combined under Chewa
+  (18.1%). Languages under 1% (10.2% together) are not broken down.
+- **Mali:** the mother-tongue table of the 2022 census (RGPH5, INSTAT, Table
+  3.01); Bambara 49.9%. Hassaniya is counted under Arabic, as in Mauritania.
+- **Burkina Faso:** the main language spoken in the 2019 census (INSD, Table
+  11); Mooré 52.9%, French at home 2.2%.
+
 **An outside check.** `tools/check-cldr.py` compares the atlas with Unicode
 CLDR's territory–language table and prints a worklist: languages attached to no
 country, names that match no language record, and languages CLDR counts that the

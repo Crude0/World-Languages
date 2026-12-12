@@ -212,7 +212,8 @@ REGIONAL = {
     "men":  ("Mende", "Mɛnde yia", "Nijer-Kongo · Mande", N),
     "tem":  ("Temne", "KʌThemnɛ", "Nijer-Kongo · Atlantik", N),
     "bci":  ("Baule", "Baoulé", "Nijer-Kongo · Kva", N),
-    "gaa":  ("Ga", "Gã", "Nijer-Kongo · Kva", N),
+    # Gana sayımı Ga ile Dangme'yi tek grupta sayıyor; giriş ikisini kapsıyor.
+    "gaa":  ("Ga-Dangme", "Gã-Dangme", "Nijer-Kongo · Kva", N),
     "sef":  ("Senufo", "Senufo", "Nijer-Kongo · Gur", N),
     "kbp":  ("Kabiye", "Kabɩyɛ", "Nijer-Kongo · Gur", N),
     "om":   ("Oromoca", "Afaan Oromoo", "Afro-Asyatik · Kuşi", A),
@@ -252,7 +253,6 @@ ALIAS = {
     "Nyanja": "Çeva",
     "Sitsonga": "Tsonga",
     "Sivenda": "Venda",
-    "Tay dili": "Tayca",
     "Hintçe-Urduca": "Hintçe",
     "Yakutça": "Sahaca",
     "İnuitçe": "İnuktitut",
@@ -554,7 +554,7 @@ C = {
  "434": ("Libya", "ar", 95, 1, "", AF, 0),
  "450": ("Madagaskar", "mg", 98, 1, "Fransızca da resmî.", AF, 0),
  "454": ("Malavi", "ny", 70, 1, "İngilizce resmî dil.", AF, 0),
- "466": ("Mali", "bm", 80, 1, "Ana dil olarak ~%46; ortak dil olarak daha yaygın.", AF, 0),
+ "466": ("Mali", "bm", 80, 1, "Ana dil olarak %49,9 (2022); ortak dil olarak daha yaygın.", AF, 0),
  "478": ("Moritanya", "ar", 80, 1, "Hassaniye Arapçası; Pulaar, Soninke ve Volofça ulusal diller.", AF, 0),
  "480": ("Mauritius", "mfe", 86, 1, "İngilizce ve Fransızca yönetim ve eğitim dilleri.", AF, 0),
  "504": ("Fas", "ar", 92, 1, "Berberi dilleri (Tamazight) resmî ve yaygın (~%26).", AF, 0),
@@ -583,7 +583,7 @@ C = {
  # Svahili ortak dil sayılıyor (ikinci dil). Sayım dil ve etnik köken sormuyor;
  # ev dillerinin çoğunun payı bilinmiyor, nüfusun büyük kısmı atanmamış kalıyor.
  "834": ("Tanzanya", "suk", 8, 0, "Çoğunluk dili yok; sayım dil ve etnik köken sormadığı için ev dillerinin çoğunun payı bilinmiyor. Svahili ortak dil, İngilizceyle birlikte resmî; ikisi de ikinci dil olarak sayılıyor.", AF, 0),
- "854": ("Burkina Faso", "mos", 52, 1, "Fransızca resmî; 60'tan fazla dil var.", AF, 0),
+ "854": ("Burkina Faso", "mos", 52.9, 1, "Fransızca resmî; 60'tan fazla dil var.", AF, 0),
  "894": ("Zambiya", "bem", 35, 0, "Çoğunluk dili yok; Nyanja ve İngilizce de yaygın.", AF, 0),
  "902": ("Somaliland", "so", 95, 1, "", AF, 0),
  # --- Amerika
