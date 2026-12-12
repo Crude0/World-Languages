@@ -796,6 +796,32 @@ body.zoomed .orn { opacity: 0; }
     ({ "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c" }[c]));
   const dec = (x, d) => ui === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ",");
   const pc = (p) => ui === "en" ? String(p) + "%" : "%" + String(p).replace(".", ",");
+  /* Türkçe ekler, ünlü uyumuyla. Eskiden sabit yazılıydı: "İspanya'yi",
+     "halkın %34’i" çıkıyordu. */
+  const UNLU = "aeıioöuü";
+  // Son ünlüye göre dar ünlü: a/ı → ı, e/i → i, o/u → u, ö/ü → ü.
+  const darUnlu = (v) => "aı".includes(v) ? "ı" : "ei".includes(v) ? "i" : "ou".includes(v) ? "u" : "ü";
+  // Belirtme hâli: "İspanya'yı", "Çin'i", "Amerika Birleşik Devletleri'ni".
+  // İyelik ekiyle biten çok sözcüklü adlar (…Devletleri, …Adaları) n alır.
+  function belirtme(ad) {
+    const k = ad.toLocaleLowerCase("tr");
+    const e = darUnlu([...k].reverse().find((h) => UNLU.includes(h)) || "e");
+    const son = k.slice(-1);
+    if (!UNLU.includes(son)) return `${ad}'${e}`;
+    return `${ad}'${/\s/.test(k) && "ıiuü".includes(son) ? "n" : "y"}${e}`;
+  }
+  // Yüzdenin iyelik eki, sayının okunuşuna göre: %34’ü (dört), %50’si
+  // (elli), %0,9’u (dokuz), %100’ü (yüz).
+  const BIRLER = { 1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u" };
+  const ONLAR = { 1: "u", 2: "si", 3: "u", 4: "ı", 5: "si", 6: "ı", 7: "i", 8: "i", 9: "ı" };
+  function yuzdeEki(p) {
+    const s = p.replace(/[^\d,]/g, ""), d = s.slice(-1);
+    if (d !== "0") return `${p}’${BIRLER[d] || "i"}`;
+    const n = s.split(",")[0];
+    if (/^0+$/.test(n)) return `${p}’ı`;          // sıfır
+    if (/00$/.test(n)) return `${p}’ü`;           // yüz
+    return `${p}’${ONLAR[n.slice(-2, -1)] || "i"}`;
+  }
   const fmtK = (k) => {                       // k: bin kişi
     const n = k * 1000, L = ui === "en" ? "en" : "tr";
     if (n >= 1e9) return dec(n / 1e9, 1) + t().bil;
@@ -856,7 +882,7 @@ body.zoomed .orn { opacity: 0; }
       noteHome: "Yalnız seçtiğiniz dillerin evde konuşulan çoğunluk dili olduğu ülkeler yanıyor; öbürleri sönük.",
       noteKnow: "Renk, seçtiğiniz dillerden en az birini konuşan nüfusun payı. Paylar toplandığı için bu bir üst sınır.",
       exportT: "Dışa aktar",
-      tipKnow: (p) => `halkın ${p}’i ile anlaşabilirsiniz`,
+      tipKnow: (p) => `halkın ${yuzdeEki(p)} ile anlaşabilirsiniz`,
       tipKnowNone: "bildiğiniz diller burada kayda değer değil",
       noteKnowEmpty: "Aşağıdaki dil listesinden bildiğiniz dillere dokunun.",
       noteScr: "Yazı dilin değil devletin ve tarihin seçimi: Türkçe, Vietnamca ve Endonezce akraba değil ama üçü de Latin yazıyor.",

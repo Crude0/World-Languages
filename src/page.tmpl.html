@@ -749,8 +749,10 @@ body.busy .hud-panels > .minor {
 .sheet-x { width: 20px; height: 20px; border-radius: 6px; color: var(--ink-3); line-height: 1; }
 .sheet-x:hover { background: var(--glass-hi); color: var(--ink); }
 .mgroup { margin-top: 11px; }
+/* "font: … inherit" kısaltması geçersiz ve bildirimi tümden düşürüyordu:
+   başlıklar varsayılan h4 boyutunda kalıyordu. Özellikler tek tek. */
 .mgroup h4 {
-  margin: 0; font: 600 .75rem/1.3 inherit; color: var(--ink);
+  margin: 0; font-size: .75rem; font-weight: 600; line-height: 1.3; color: var(--ink);
 }
 .mgroup p, .mgroup-p { margin: 1px 0 6px; font-size: .6875rem; color: var(--ink-3); line-height: 1.35; }
 .mgroup-p { margin-top: 8px; }
@@ -1829,6 +1831,34 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
   // nüfuslar bin kişi cinsinden tutuluyor
   const dec = (x, d) => ui === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ",");
   const pc = (p) => ui === "en" ? String(p) + "%" : "%" + String(p).replace(".", ",");
+  /* Türkçe ekler, ünlü uyumuyla. Eskiden sabit yazılıydı: "İspanya'yi",
+     "halkın %34’i" çıkıyordu. */
+  const UNLU = "aeıioöuü";
+  // Son ünlüye göre dar ünlü: a/ı → ı, e/i → i, o/u → u, ö/ü → ü.
+  const darUnlu = (v) => "aı".includes(v) ? "ı" : "ei".includes(v) ? "i" : "ou".includes(v) ? "u" : "ü";
+  // Belirtme hâli: "İspanya'yı", "Çin'i", "Amerika Birleşik Devletleri'ni".
+  // İyelik ekiyle biten çok sözcüklü adlar (…Devletleri, …Adaları) n alır.
+  function belirtme(ad) {
+    const k = ad.toLocaleLowerCase("tr");
+    const e = darUnlu([...k].reverse().find((h) => UNLU.includes(h)) || "e");
+    const son = k.slice(-1);
+    if (!UNLU.includes(son)) return `${ad}'${e}`;
+    return `${ad}'${/\s/.test(k) && "ıiuü".includes(son) ? "n" : "y"}${e}`;
+  }
+  // Yüzdenin iyelik eki, sayının okunuşuna göre: %34’ü (dört), %50’si
+  // (elli), %0,9’u (dokuz), %100’ü (yüz).
+  const BIRLER = { 1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u" };
+  const ONLAR = { 1: "u", 2: "si", 3: "u", 4: "ı", 5: "si", 6: "ı", 7: "i", 8: "i", 9: "ı" };
+  function yuzdeEki(p) {
+    const s = p.replace(/[^\d,]/g, ""), d = s.slice(-1);
+    if (d !== "0") return `${p}’${BIRLER[d] || "i"}`;
+    const n = s.split(",")[0];
+    if (/^0+$/.test(n)) return `${p}’ı`;          // sıfır
+    if (/00$/.test(n)) return `${p}’ü`;           // yüz
+    return `${p}’${ONLAR[n.slice(-2, -1)] || "i"}`;
+  }
+  // Aynısının belirtme hâli: %75’ini, %50’sini, %34’ünü.
+  const yuzdeEkiNi = (p) => { const e = yuzdeEki(p); return e + "n" + e.slice(-1); };
   const fmtK = (k) => {
     const n = k * 1000;
     const LC = ui === "en" ? "en" : "tr";
@@ -1889,7 +1919,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       knowScale: "anlaşılabilen nüfusun payı",
       binsKnow: ["<%5", "%5–20", "%20–45", "%45–70", "%70–90", ">%90"], binZero: "%0",
       knowLive: (n) => `${n} dil seçili.`,
-      tipKnow: (p) => `halkın ${p}’i ile anlaşabilirsiniz`,
+      tipKnow: (p) => `halkın ${yuzdeEki(p)} ile anlaşabilirsiniz`,
       tipKnowNone: "bildiğiniz diller burada kayda değer değil",
       kmShare: "Pay", kmHome: "Ana dil",
       tipLayHome: "Evde konuşulan dil", tipLayScr: "Dilin yazıldığı alfabe",
@@ -1922,7 +1952,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       tipOffDe: "fiilî devlet dili", tipOffMism: "evin dili resmî değil",
       kWith: "Buradaki payı oluşturan diller", kNoneHere: "Bildiğiniz diller burada kayda değer değil.",
       kinTip: (l, o) => `${l}, bildiğiniz bir dile yakın: yaklaşık %${o} oranında anlaşabilirsiniz.`,
-      tipKin: (bildigin, orada, o) => `${bildigin} bilen biri ${orada} konuşulanın yaklaşık %${o}\u2019ini anlar`,
+      tipKin: (bildigin, orada, o) => `${bildigin} bilen biri ${orada} konuşulanın yaklaşık ${yuzdeEkiNi("%" + o)} anlar`,
       kHomeLang: "Ülkenin ana dili",
       speaksNote: (h) => `Ana dil ve ikinci dil birlikte; evde bu dili konuşanların payı ${h}.`,
       spkNoHit: "eşleşen dil yok",
@@ -1993,7 +2023,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       l2Country: (c) => ` Oranlar <b>${c} geneli</b> — ikinci dil bilgisi bölge bazında toplanmıyor; kişi sayıları bu oranın bölge nüfusuna uygulanmasıyla bulundu.`,
       more: (n, p) => `Her biri ${p} altında kalan ${n} dil daha var.`,
       noMajChip: "çoğunluk dili yok, en yaygın dil gösteriliyor",
-      back: (c) => `${c} geneline dön`, toSubs: (c) => `${c}'yi bölgelere ayır`,
+      back: (c) => `${c} geneline dön`, toSubs: (c) => `${belirtme(c)} bölgelere ayır`,
       showLang: (l, n) => `${l} konuşulan ${n} ülkeyi göster`,
       langMaj: "Çoğunluğun dili olduğu yerler",
       langOff: "Resmî dil olduğu yerler",
