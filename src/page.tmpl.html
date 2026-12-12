@@ -144,10 +144,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 1px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.eyebrow {
-  font-size: .6875rem; font-weight: 600; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--ink-3);
-}
+/* Bölüm etiketleri cümle düzeninde: küçük, aralıklı büyük harf etiketler
+   ("DİL ATLASI · 2026", "DİL AİLELERİ") sayfanın her köşesinde tekrar
+   edince hazır şablon gibi duruyordu. Büyük harf yalnız tablo başlığında. */
+.eyebrow { font-family: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
+.masthead .eyebrow { font-weight: 500; color: var(--ink-3); }
 .num { font-family: "Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- shell */
@@ -172,7 +173,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (min-width: 900px) { .masthead { grid-template-columns: minmax(0, 1fr) minmax(280px, 460px); } }
 .masthead h1 { font-size: clamp(1.75rem, 3.5vw, 3.1rem); line-height: 1.03; letter-spacing: -.032em; margin-top: 8px; }
-.masthead h1 em { font-style: italic; }
 /* İki soru. Kutulu bir anahtar değil altı çizili sekme: manşetin devamı gibi
    okunuyor, bir ayar gibi değil. Katman denetiminin (Görünüm → Katman)
    üstünde duran daha kaba bir seçim — üç dünya katmanı ilk soruya, "Bildiğim"
@@ -191,10 +191,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-family: "Newsreader", Georgia, serif; font-size: 1.375rem; letter-spacing: -.014em;
   border-bottom: 2px solid transparent;
 }
-/* Ok her iki sekmede de yer kaplıyor, yalnız görünürlüğü değişiyor: seçim
-   değişince yazıların yeri oynamasın. Seçili olmayanda duruyor ve görünüyor —
-   üstüne gelmeyi beklemiyor, "buraya gidilir" demesi gereken şey o. */
-.ask .q::after { content: "→"; display: inline-block; margin-left: 10px; opacity: .5; }
+/* Sekmelerde ok yok: seçili olanın altındaki kalın çizgi ve üstüne gelince
+   çizilen ince çizgi "basılabilir" demeye yetiyor. Her düğmenin ucunda duran
+   ok sayfayı hazır bir şablona benzetiyordu. */
 /* Üstüne gelince alt çizgi soldan sağa çiziliyor: kutu ya da gölge eklemeden
    "basılabilir" demenin sessiz yolu. Seçili sekmenin çizgisi zaten duruyor. */
 .ask .q::before {
@@ -203,7 +202,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .ask .q:hover { color: var(--ink); }
 .ask .q:hover::before { transform: scaleX(1); }
-.ask .q:hover::after { opacity: 1; transform: translateX(3px); }
 /* Seçili sekmenin çizgisi her sekmenin kendi kenarlığı değil, ikisinin
    arasında kayan tek bir çubuk: geçişin nereden nereye gittiğini gösteren şey
    o. Ölçüsü JS'ten geliyor çünkü etiket genişlikleri dile göre değişiyor. */
@@ -216,12 +214,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
                                     width .44s cubic-bezier(.32, .72, 0, 1); }
 }
 .ask .q[aria-pressed="true"] { color: var(--ink); }
-.ask .q[aria-pressed="true"]::after { opacity: 0; }
 .ask .q[aria-pressed="true"]::before { content: none; }
 @media (prefers-reduced-motion: no-preference) {
   .ask .q { transition: color .18s ease; }
   .ask .q::before { transition: transform .26s cubic-bezier(.32, .72, 0, 1); }
-  .ask .q::after { transition: opacity .18s ease, transform .22s cubic-bezier(.32, .72, 0, 1); }
 }
 /* İlk ziyaret balonu: ikinci soruyu işaret ediyor, bir kez görülüyor. Altta
    değil sağda duruyor — altında arama kutusu var ve balon onu örtüyordu;
@@ -236,7 +232,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--ink-3); border: 1px solid var(--rule-2);
 }
 .ask-help:hover { color: var(--ink); border-color: var(--ink-3); background: var(--panel-2); }
-/* Kenarında dolaşan ışık: koni gradyanın açısı dönüyor, gradyan da yalnız
+/* Kenarında dolaşan ışık: koni gradyanın açısı balon belirince bir tur
+   dönüp duruyor — sürekli dönen, nefes alan bir parıltı dikkat çekmek için
+   bağıran hazır efektlere benziyordu. Gradyan yalnız
    kenarlıkta görünüyor (dolgu padding-box'ta, ışık border-box'ta). Açının
    canlandırılabilmesi için @property ile kaydı gerekiyor; kayıt yoksa
    değişken yine tanımlı olduğu için gradyan geçerli kalıyor, sadece dönmüyor
@@ -260,9 +258,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       var(--tip-dim) 0deg, var(--tip-dim) 250deg,
       rgba(255, 255, 255, .55) 300deg, #fff 332deg,
       rgba(255, 255, 255, .55) 350deg, var(--tip-dim) 360deg) border-box;
-  /* Kuyruklu yıldızın arkasından gelen hâle: ışığın kendisi kenarlıkta,
-     bu da onun etrafa vuran yumuşak parıltısı. Aynı ritimde nefes alıyor. */
-  box-shadow: 0 0 0 rgba(255, 255, 255, 0);
 }
 /* Holografik yüzey — gümüş prizma.
    Balon dururken de bir dokuya sahip: prizma çizgileri sönük ama orada.
@@ -440,14 +435,9 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
   /* "both" değil "backwards": bitiş karesini tutsaydı transform'u kalıcı
      olarak animasyona bağlar, imlece göre eğilme hiç uygulanamazdı. */
   .ask-tip { animation: tipIn .34s cubic-bezier(.32, .72, 0, 1) backwards,
-                        beam 3.2s linear .4s infinite,
-                        beamGlow 3.2s ease-in-out .4s infinite; }
+                        beam 2.4s cubic-bezier(.45, 0, .2, 1) .4s 1; }
 }
 @keyframes beam { to { --beam: 360deg; } }
-@keyframes beamGlow {
-  0%, 100% { box-shadow: 0 0 14px -4px rgba(255, 255, 255, .18); }
-  50%      { box-shadow: 0 0 22px -2px rgba(255, 255, 255, .42); }
-}
 
 /* ---------------------------------------------------------------- tanıtım */
 .tour { position: fixed; inset: 0; z-index: 90; }
@@ -463,8 +453,7 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
   border-radius: 6px; padding: 14px 16px 13px;
   box-shadow: 0 18px 48px rgba(0, 0, 0, .34);
 }
-.tour-n { margin: 0 0 6px; font-size: .625rem; letter-spacing: .12em;
-          text-transform: uppercase; color: var(--ink-3); font-family: "Plex Mono", monospace; }
+.tour-n { margin: 0 0 6px; font-size: .6875rem; color: var(--ink-3); font-family: "Plex Mono", monospace; }
 .tour-t { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--ink); }
 .tour-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
 .tour-act button { font-size: .8125rem; color: var(--ink-3); padding: 6px 4px; }
@@ -475,11 +464,14 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
 .tour-act .tour-go:hover { opacity: .88; color: var(--panel); }
 /* Yumuşak kip: tanıtım bittikten sonra "şimdi buraya" demek için. Karartma
    hafif ve kaplama tıklamaları geçiriyor — insan vurgulanan yere gerçekten
-   basabilmeli. Halka yanıp sönüyor, kutu da yalnız tek satırlık bir cümle. */
+   basabilmeli. Halka üç kez atıp duruyor (sonsuz atan bir halka göz yoruyor),
+   kutu da yalnız tek satırlık bir cümle. */
 .tour.soft { pointer-events: none; }
 .tour.soft .tour-hole {
   box-shadow: 0 0 0 9999px rgba(8, 9, 12, .3), 0 0 0 2px rgba(255, 255, 255, .3);
-  animation: nudgeRing 1.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour.soft .tour-hole { animation: nudgeRing 1.7s ease-in-out 3; }
 }
 .tour.soft .tour-n, .tour.soft .tour-act { display: none; }
 .tour.soft .tour-box { box-shadow: 0 10px 30px rgba(0, 0, 0, .26); }
@@ -507,7 +499,9 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
   .swap { animation: askSwap .44s cubic-bezier(.32, .72, 0, 1) both; }
   #map.q-switch .cty, #map.q-switch .sub, #map.q-switch .dot { transition: fill .5s ease; }
 }
-@keyframes askSwap { from { opacity: 0; transform: translateY(7px); } }
+/* Bulanıklık metnin "yerini değiştirdiğini" değil "değiştiğini" söylüyor:
+   yalnız kayma bir yerleşim kayması gibi okunuyordu. */
+@keyframes askSwap { from { opacity: 0; transform: translateY(7px); filter: blur(4px); } }
 @media (max-width: 899px) {
   @keyframes tipIn { from { opacity: 0; transform: translateY(-5px); } }
 }
@@ -528,8 +522,7 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
                border-left: 1px solid var(--rule); min-width: 0; }
 .stats > div:first-child { padding-left: 0; border-left: 0; }
 .stats dt { font: 400 1.7rem/1 "Newsreader", Georgia, serif; font-variant-numeric: tabular-nums; letter-spacing: -.028em; }
-.stats dd { margin: 0; font-size: .625rem; letter-spacing: .09em; text-transform: uppercase;
-            color: var(--ink-3); line-height: 1.25; }
+.stats dd { margin: 0; font-size: .75rem; color: var(--ink-3); line-height: 1.25; }
 /* Dar ekranda dört sütun sığmıyor: ikiye ikilik bloğa geçiyor, cetveller de
    satır başlarından kalkıyor. */
 @media (max-width: 559px) {
@@ -602,7 +595,7 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
 .search .clear:hover { color: var(--ink); }
 
 .key { padding: 13px 13px 12px; }
-.key h2 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.key h2 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
 .key-rows { display: flex; flex-direction: column; margin: 9px 0 11px; }
 .key-row {
   display: grid; grid-template-columns: 11px minmax(0,1fr) auto; align-items: center;
@@ -652,8 +645,7 @@ body.spk-rail .rail #spkList { max-height: 42vh; overflow-y: auto; overscroll-be
 @media (min-width: 1000px) { .index-list { max-height: none; } }
 .idx-group {
   position: sticky; top: 0; z-index: 1; background: var(--panel);
-  padding: 8px 8px 4px; font-size: .6875rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+  padding: 8px 8px 4px; font-size: .75rem; font-weight: 600; color: var(--ink-3);
   display: flex; align-items: center; gap: 7px;
 }
 .idx-row {
@@ -782,8 +774,7 @@ body.busy .hud-panels > .minor {
             gap: 2px 12px; margin: 10px 0 2px; }
 .spk-figs > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .spk-figs dt { font: 400 1.375rem/1 "Newsreader", Georgia, serif; font-variant-numeric: tabular-nums; }
-.spk-figs dd { margin: 0; font-size: .625rem; letter-spacing: .05em; text-transform: uppercase;
-               color: var(--ink-3); line-height: 1.2; }
+.spk-figs dd { margin: 0; font-size: .6875rem; color: var(--ink-3); line-height: 1.2; }
 .spk-q {
   width: 100%; margin-top: 10px; padding: 6px 9px; font: inherit; font-size: .8125rem;
   background: var(--panel-2); color: var(--ink);
@@ -1128,8 +1119,7 @@ body.fs-on { overflow: hidden; }
   .d-sec { margin-top: 0; padding-top: 2px; border-top: 0; padding-left: 28px; border-left: 1px solid var(--rule); }
 }
 .d-sec h4 {
-  font-family: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px;
+  font-family: inherit; font-size: .75rem; font-weight: 600; color: var(--ink-2); margin: 0 0 8px;
 }
 .bars { display: grid; gap: 5px; }
 .bar-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(34px, 84px) 34px 54px; gap: 8px; align-items: center; }
@@ -1150,7 +1140,7 @@ body.fs-on { overflow: hidden; }
 .detail .close:hover { color: var(--ink); }
 .d-country { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-right: 18px; }
 .d-country h3 { font-size: 1.3rem; line-height: 1.12; letter-spacing: -.01em; }
-.d-region { font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.d-region { font-size: .75rem; color: var(--ink-3); }
 .d-endo {
   font: 400 1.55rem/1.15 "Newsreader", Georgia, serif; margin-top: 10px;
   overflow-wrap: anywhere;
@@ -1172,8 +1162,7 @@ body.fs-on { overflow: hidden; }
    ("anlaşabildiğiniz" 85 piksellik kutuda 99 piksel). Kırılmasına izin var:
    metin kısaltıldığı için normalde gerekmiyor, ama başka bir dilde ya da
    büyük puntoda kırpmak yerine hecelenmesi doğrusu. */
-.d-figs dd { margin: 0; font-size: .625rem; letter-spacing: .04em; text-transform: uppercase;
-             color: var(--ink-3); line-height: 1.2; overflow-wrap: anywhere; }
+.d-figs dd { margin: 0; font-size: .6875rem; color: var(--ink-3); line-height: 1.2; overflow-wrap: anywhere; }
 .meter-top { display: flex; align-items: baseline; justify-content: space-between; font-size: .75rem; color: var(--ink-3); }
 .meter-top b { font-family: "Plex Mono", monospace; font-size: .8125rem; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .meter-track { height: 6px; background: var(--panel-2); border: 1px solid var(--rule); margin-top: 4px; border-radius: 1px; overflow: hidden; }
@@ -1188,8 +1177,7 @@ body.fs-on { overflow: hidden; }
 /* Resmî dil bloğu ana sütunun içinde, ince bir çizgiyle ayrılmış */
 .d-off { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .d-off h4 {
-  font-family: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink-3); margin: 0;
+  font-family: inherit; font-size: .75rem; font-weight: 600; color: var(--ink-2); margin: 0;
 }
 .d-off .d-hint { margin-top: 6px; }
 .city-rows { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 3px; }
@@ -1227,15 +1215,34 @@ body.fs-on { overflow: hidden; }
 @media (min-width: 900px) { .d-act { grid-column: 1 / -1; } }
 .d-act button { font-size: .8125rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-2); }
 .d-act button:hover { text-decoration-color: var(--ink); }
+/* Ok kalıcı değil: üstüne gelince ya da klavyeyle odaklanınca kayarak açılıyor.
+   Yeri baştan ayrılmış (saydam), yani açılırken satır kıpırdamıyor. */
+.d-act button::after, .ask-tip-cta::after {
+  content: "→"; display: inline-block; margin-left: .35em;
+  opacity: 0; transform: translateX(-5px);
+}
+.d-act button:hover::after, .d-act button:focus-visible::after,
+.ask-tip-go:hover .ask-tip-cta::after, .ask-tip-go:focus-visible .ask-tip-cta::after {
+  opacity: 1; transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .d-act button::after, .ask-tip-cta::after {
+    transition: opacity .16s ease, transform .26s cubic-bezier(.32, .72, 0, 1);
+  }
+}
+/* "Bildiğim diller" çipleri: aile rengi soldaki renkli çubukta değil, diğer
+   rozetlerdeki gibi küçük bir karede. */
+.chip .sw { display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+            border-radius: 1px; background: var(--c); vertical-align: .04em; }
 
-.plate-note { font-size: .625rem; letter-spacing: .08em; text-transform: uppercase;
-              color: var(--ink-3); display: flex; gap: 6px 14px; flex-wrap: wrap; }
+/* Dört ayrı bilgi; aralarındaki "·" yerine boşluk ayırıyor. */
+.plate-note { font-size: .6875rem; color: var(--ink-3); display: flex; gap: 2px 20px; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------ renk ölçeği */
 .scale { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .6875rem; color: var(--ink-3); }
 /* display kuralı [hidden]'ı eziyor: cam kutu boşken de bir hap gibi görünüyordu */
 .scale[hidden] { display: none; }
-.scale-t { letter-spacing: .04em; text-transform: uppercase; }
+.scale-t { color: var(--ink-2); }
 .scale-bins { display: flex; align-items: stretch; }
 .scale-bin { display: grid; gap: 3px; justify-items: center; }
 .scale-bin i { display: block; width: 42px; height: 9px; border: 1px solid var(--rule); border-right: 0; }
@@ -1270,13 +1277,14 @@ body.fs-on { overflow: hidden; }
              gap: 4px 12px; margin: 12px 0 0; }
 .lang-figs dt { font: 400 1.375rem/1.1 "Newsreader", Georgia, serif;
                 font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.lang-figs dd { margin: 2px 0 0; font-size: .625rem; letter-spacing: .07em;
-                text-transform: uppercase; color: var(--ink-3); line-height: 1.3;
+.lang-figs dd { margin: 2px 0 0; font-size: .6875rem; color: var(--ink-3); line-height: 1.3;
                 overflow-wrap: anywhere; }
 .lang-sec { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--rule); }
-.lang-sec h4 { margin: 0; font: 600 .6875rem/1.3 inherit; letter-spacing: .09em;
-               text-transform: uppercase; color: var(--ink-3); }
-.lang-sec h4 span { font-weight: 400; letter-spacing: .02em; text-transform: none; }
+/* "font: … inherit" kısaltması geçersiz (inherit kısaltmanın içinde
+   kullanılamaz) ve tüm bildirimi düşürüyordu: başlık varsayılan h4
+   boyutunda kalıyordu. Özellikler tek tek. */
+.lang-sec h4 { margin: 0; font-size: .75rem; font-weight: 600; line-height: 1.3; color: var(--ink-2); }
+.lang-sec h4 span { font-weight: 400; color: var(--ink-3); }
 .lang-sec .minor-rows { margin-top: 8px; }
 
 /* ---------------------------------------------------------------- ranked */
@@ -1328,7 +1336,67 @@ footer {
   font-size: .8125rem; color: var(--ink-2); line-height: 1.55;
 }
 @media (min-width: 800px) { footer { grid-template-columns: repeat(3, minmax(0,1fr)); } }
-footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px; }
+footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+
+/* ------------------------------------------------------------ geçişler */
+/* Rakam belirişi: yeni bir yer seçilince kartın rakamları sırayla, hafif
+   aşağıdan ve bulanıktan netleşerek geliyor — değerin değiştiğini görmek
+   için. Aynı yerin kartı yeniden çizilince (dil değişimi) oynamıyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop dt { animation: numIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .pop > div:nth-child(2) dt { animation-delay: .05s; }
+  .pop > div:nth-child(3) dt { animation-delay: .1s; }
+  .pop > div:nth-child(4) dt { animation-delay: .15s; }
+}
+@keyframes numIn { from { opacity: 0; transform: translateY(.3em); filter: blur(5px); } }
+/* Yaprak (Görünüm, Bildiğim, Paylaş) kendi düğmesinden büyüyor: dönüşüm
+   merkezi JS'te düğmenin ortasına yazılıyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .hud .hud-panels > .sheet.opening { animation: sheetIn .28s cubic-bezier(.32, .72, 0, 1) both; }
+}
+@keyframes sheetIn { from { opacity: 0; transform: translateY(-4px) scale(.94); } }
+/* Sonuçsuz arama: kutu bir kez sallanıyor. Her tuşta değil, sonuçlar
+   bittiği an — sonra yazmaya devam eden kişiyi sallayıp durmuyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .shake { animation: shake .38s cubic-bezier(.36, .07, .19, .97) both; }
+}
+@keyframes shake {
+  20% { transform: translateX(-5px); } 40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); } 80% { transform: translateX(2px); }
+}
+/* Simge değişimi (tam ekran ⛶ / ✕, düğmedeki ✓): küçükten ve bulanıktan. */
+@media (prefers-reduced-motion: no-preference) {
+  .icon-in { animation: iconIn .32s cubic-bezier(.2, 1.2, .3, 1) both; }
+}
+@keyframes iconIn { from { opacity: 0; transform: scale(.5); filter: blur(4px); } }
+/* Bildirim: bağlantı kopyalandı, PNG/SVG indirildi. Düğmenin yazısını
+   birkaç saniyeliğine değiştirmek sonucu düğmenin içine saklıyordu; tam
+   ekranda yaprak kapalıyken hiç görünmüyordu. Ekran okuyucuya #live
+   söylüyor, bu yüzden bildirim aria-hidden. */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 95;
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  padding: 9px 15px 9px 12px; border-radius: 6px;
+  background: var(--tip-bg); color: var(--tip-fg); font-size: .8125rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  transform: translateX(-50%); pointer-events: none;
+  opacity: 0; visibility: hidden;
+}
+.toast.on { opacity: 1; visibility: visible; }
+.toast svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
+             stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast svg path { stroke-dasharray: 16; }
+.toast.bad svg { display: none; }
+.toast.bad { padding-left: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { transition: opacity .2s ease, transform .3s cubic-bezier(.32, .72, 0, 1),
+                       filter .2s ease, visibility 0s linear .3s; }
+  .toast:not(.on) { transform: translate(-50%, 14px) scale(.96); filter: blur(3px); }
+  .toast.on { transition: opacity .2s ease, transform .42s cubic-bezier(.2, 1.2, .3, 1),
+                          filter .2s ease, visibility 0s; }
+  .toast.on svg path { animation: tick .4s cubic-bezier(.65, 0, .35, 1) .12s both; }
+}
+@keyframes tick { from { stroke-dashoffset: 16; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .tip { transition: opacity .12s ease; }
@@ -1343,8 +1411,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
 <div class="app">
   <header class="masthead">
     <div>
-      <p class="eyebrow" id="eyebrow">Dil Atlası · 2026</p>
-      <h1 id="h1">Dünyanın çoğunluğu <em>hangi dilleri</em> konuşuyor?</h1>
+      <p class="eyebrow" id="eyebrow">Dünya Dilleri Atlası, 2026</p>
+      <h1 id="h1">Dünyanın çoğunluğu hangi dilleri konuşuyor?</h1>
       <!-- Atlas iki soruya cevap veriyor; ikincisi haritanın üstündeki cam
            çubukta iki kelimelik bir düğmeydi ve kimse bulamıyordu. Soru
            olarak, manşetin hemen altında duruyor. -->
@@ -1369,7 +1437,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
             <i class="tip-rim" aria-hidden="true"></i>
             <button class="ask-tip-go" id="askTipGo">
               <span id="askTipText">Konuştuğunuz dilleri buradan seçin.</span>
-              <span class="ask-tip-cta" id="askTipCta">Nasıl çalışır? →</span>
+              <span class="ask-tip-cta" id="askTipCta">Nasıl çalışır?</span>
             </button>
             <button class="ask-x" id="askTipX" aria-label="Kapat">✕</button>
           </div>
@@ -1441,7 +1509,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     <section class="stage">
       <div class="stage-bar">
         <div class="caption">
-          <h2 id="capTitle">Dünya · çoğunluğun konuştuğu dil</h2>
+          <h2 id="capTitle">Her ülkede çoğunluğun konuştuğu dil</h2>
           <p id="capSub">234 ülke ve bölge, ailelerine göre renklendirildi.</p>
         </div>
       </div>
@@ -1582,11 +1650,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
 
       <p class="plate-note" id="plateNote">
         <span id="noteProj">Doğal Dünya (Natural Earth) projeksiyonu</span>
-        <span>·</span>
         <span id="noteAnt">Antarktika gösterilmiyor</span>
-        <span>·</span>
         <span id="noteCount"></span>
-        <span>·</span>
         <span id="navHint">Tekerlekle yakınlaşıp sürükleyerek gezinebilirsiniz</span>
       </p>
 
@@ -1637,6 +1702,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
   </footer>
 </div>
 
+<div class="toast" id="toast" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.6l3 2.9 6-7"/></svg><span id="toastT"></span></div>
 <div class="vh" id="live" role="status" aria-live="polite"></div>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -1786,14 +1852,14 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
   const TX = D.tx || {};
   const T = {
     tr: {
-      eyebrow: "Dil Atlası · 2026",
-      h1: 'Dünyanın çoğunluğu <em>hangi dilleri</em> konuşuyor?',
+      eyebrow: "Dünya Dilleri Atlası, 2026",
+      h1: "Dünyanın çoğunluğu hangi dilleri konuşuyor?",
       lede: "Her ülkede nüfusun çoğunluğunun günlük hayatta konuştuğu dil. Renkler dil ailelerini gösterir; listeden bir dil seçerek haritayı süzebilirsiniz.",
       askWorld: "Dünya ne konuşuyor?", askMe: "Sen kimlerle konuşabilirsin?",
-      h1Me: 'Dünyanın <em>ne kadarıyla</em> konuşabilirsin?',
+      h1Me: "Dünyanın ne kadarıyla konuşabilirsin?",
       ledeMe: "Konuştuğunuz dilleri seçin; harita her ülkeyi, o dillerle anlaşabileceğiniz nüfus payına göre boyasın.",
       askTip: "Konuştuğunuz dilleri buradan seçin.",
-      askTipCta: "Nasıl çalışır? →",
+      askTipCta: "Nasıl çalışır?",
       mTour: "Tanıtım", mTourD: "Neyin nerede olduğunu dört adımda gösterir.",
       tourOpen: "Nasıl çalışır?",
       nudge: "Konuştuğun dilleri buradan işaretle.",
@@ -1806,7 +1872,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         "Atlas iki soruya cevap veriyor. Buradan birinden diğerine geçiyorsun; manşet de hangi soruya baktığını söylüyor.",
         "Renkler dil ailelerini gösteriyor. Bir ailenin üstüne gelince haritada yalnız o kalıyor, tıklayınca sabitleniyor.",
         "Bir ülkeye tıkla, kartı haritanın yanında açılsın. Tekerlekle yakınlaş, sürükleyerek gez. \u201cGörünüm\u201d katmanı ve ayrıntı düzeyini değiştiriyor.",
-        "Ve asıl mesele: konuştuğun dilleri seç, dünyanın ne kadarıyla anlaşabildiğini gör.",
+        "Son olarak: konuştuğun dilleri seç, dünyanın ne kadarıyla anlaşabildiğini gör.",
       ],
       stats: ["ülke", "bağımlı bölge", "farklı dil", "çoğunluk dili yok"],
       search: "Dil veya ülke ara…", families: "Dil aileleri",
@@ -1816,7 +1882,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       lHome: "Ana dil", lScr: "Yazı", lOff: "Resmî dil", lKnow: "Bildiğim",
       keyKnow: "Bildiğim diller", capKnow: "Bildiğim dillerle dünya",
       capKnowSub: (n, v) => n
-        ? `${n} dil seçili · dünyada ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + " milyar" : Math.round(v / 1000) + " milyon"} kişiyle anlaşılabilir`
+        ? `${n} dil seçili, dünyada ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + " milyar" : Math.round(v / 1000) + " milyon"} kişiyle anlaşılabilir`
         : "Bildiğiniz dilleri seçin.",
       noteKnow: "Renk, o ülkede seçtiğiniz dillerden en az birini konuşan nüfusun payı — ana dil ya da ikinci dil olarak. Yakın akraba diller de sayılıyor: Türkçe bilen biri Azerbaycanca konuşulan yerde yaklaşık %75 oranında anlaşır, o pay da eklenir ve çipin üstünde \"≈%75\" olarak yazar. Paylar toplandığı için iki dili birden bilenler iki kez sayılır: rakam bir üst sınırdır.",
       noteKnowEmpty: "Konuştuğunuz dilleri listeden işaretleyin. Seçim tarayıcıda saklanır ve bağlantıya girer.",
@@ -1852,7 +1918,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       barPpl: (v) => `yaklaşık ${v} kişi`,
       speakT: "Dillerim", spkSearch: "Dil ara", savedTo: "İndirilenler'e kaydedildi", saveNoShell: "Bu sürüm kaydedemiyor",
       kReach: "anlaşma payı", kReachPpl: "anlaşılan kişi",
-      noMajInline: "· çoğunluk yok", tipScrOf: (l) => `${l} bu yazıyla yazılıyor`,
+      noMajInline: "(çoğunluk yok)", tipScrOf: (l) => `${l} bu yazıyla yazılıyor`,
       tipOffDe: "fiilî devlet dili", tipOffMism: "evin dili resmî değil",
       kWith: "Buradaki payı oluşturan diller", kNoneHere: "Bildiğiniz diller burada kayda değer değil.",
       kinTip: (l, o) => `${l}, bildiğiniz bir dile yakın: yaklaşık %${o} oranında anlaşabilirsiniz.`,
@@ -1864,13 +1930,13 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       kStatCty: "ülkede yarıdan çok", kStatCtyHome: "ülkede evin dili",
       speakOpen: "Bildiğiniz dilleri seçin",
       capHomeSub: (n, c, v) => n
-        ? `${n} dil seçili · ${c} ülkede evin dili · ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + " milyar" : Math.round(v / 1000) + " milyon"} kişi`
+        ? `${n} dil seçili: ${c} ülkede evin dili, toplam ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + " milyar" : Math.round(v / 1000) + " milyon"} kişi`
         : "Bildiğiniz dilleri seçin.",
       noteHome: "Yalnız seçtiğiniz dillerden birinin evde konuşulan çoğunluk dili olduğu ülkeler yanıyor; her biri kendi dil ailesinin renginde. Öbürleri sönük — orada diliniz konuşuluyor olabilir ama çoğunluğun dili değil.",
       keyScr: "Yazı sistemleri", keyOff: "Resmî dilin ailesi",
-      capScr: "Dünya · çoğunluğun dilinin yazısı",
+      capScr: "Her ülkede çoğunluğun dilinin yazısı",
       capScrSub: (n) => `${n} ülke ve bölge, ana dillerinin alfabesine göre.`,
-      capOff: "Dünya · devletin resmî dili",
+      capOff: "Her ülkede devletin resmî dili",
       capOffSub: (n) => `${n} ülke ve bölge, resmî dillerinin ailesine göre.`,
       noteScr: "Yazı dilin değil devletin ve tarihin seçimi: Türkçe, Vietnamca ve Endonezce akraba değil ama üçü de Latin yazıyor; Sırpça ile Hırvatça neredeyse aynı dil ama biri Kiril biri Latin.",
       noteOff: "Renk, devletin resmî dilinin ailesini gösteriyor — evde konuşulanı değil. Çizgili taranan ülkelerde evin dili resmî dil listesinde hiç yok.",
@@ -1880,11 +1946,13 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       offMismatch: "evin dili resmî değil",
       offOnly: "yalnız resmî dil",
       offIn: (n) => `${n} ülke ve bölgede resmî dil`,
-      showOff: (l, n) => `${l} resmî dil olan ${n} ülkeyi göster →`,
+      showOff: (l, n) => `${l} resmî dil olan ${n} ülkeyi göster`,
       dAuto: "Oto", dOff: "Ülke", dOn: "Bölge",
       reset: "Süzgeci kaldır", table: "Tablo",
       link: "Bağlantı", linkOk: "Kopyalandı", linkFail: "Kopyalanamadı",
       saved: "İndirildi", saveFail: "İndirilemedi",
+      linkToast: "Bağlantı panoya kopyalandı",
+      savedAs: (f) => `${f} indirildi`, savedToAs: (f) => `${f} İndirilenler'e kaydedildi`,
       view: "Görünüm", share: "Paylaş", close: "Kapat",
       mLayer: "Katman", mLayerD: "Haritanın yanıtladığı soru.",
       mPaint: "Renk", mPaintD: "Ülkelerin neye göre koyulaşacağı.",
@@ -1892,18 +1960,18 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       mShareD: "Şu anki görünüm — aynı katman, süzgeç ve yakınlık.",
       full: "Tam ekran", fullExit: "Tam ekrandan çık",
       sideSwap: "Panelleri diğer yana al",
-      cmpPin: (n) => `${n} ile karşılaştır →`, cmpClear: "Karşılaştırmayı iptal et",
+      cmpPin: (n) => `${n} ile karşılaştır`, cmpClear: "Karşılaştırmayı iptal et",
       cmpPinned: "Sabitlendi. Karşılaştırmak için ikinci bir yer seçin.",
-      cmpOff: "Karşılaştırma kapatıldı.", cmpEnd: "Karşılaştırmayı bitir →",
+      cmpOff: "Karşılaştırma kapatıldı.", cmpEnd: "Karşılaştırmayı bitir",
       cmpBoth: "İki yerde de konuşulan diller", cmpNone: "Ortak dil yok.",
       cmpNote: "Oranlar iki yerdeki payların küçük olanı: o dille kaç kişiyle anlaşılabileceğinin alt sınırı.",
       cmpLive: (a, b) => `${a} ile ${b} karşılaştırılıyor.`,
-      capAll: "Dünya · çoğunluğun konuştuğu dil",
+      capAll: "Her ülkede çoğunluğun konuştuğu dil",
       capAllSub: (n) => `${n} ülke ve bölge, ailelerine göre renklendirildi.`,
       countries: "Ülkeler", noHit: (q) => `“${q}” için sonuç yok.`,
       cntry: (c, t) => `${c} ülke${t ? ` ve ${t} bağımlı bölge` : ""}`,
       noMaj: "hiçbir ülkede çoğunluk değil",
-      native: (v) => ` · ana dili ≈ ${v} kişi`, second: (v) => ` · ikinci dil ≈ ${v}`,
+      native: (v) => `, ana dili ≈ ${v} kişi`, second: (v) => `, ikinci dil ≈ ${v}`,
       proj: "Doğal Dünya (Natural Earth) projeksiyonu", noAnt: "Antarktika gösterilmiyor",
       nCount: (n) => `${n} ülke ve bölge`,
       navMouse: "Tekerlekle yakınlaşıp sürükleyerek gezinebilirsiniz",
@@ -1923,17 +1991,17 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       l2: "İkinci dil olarak bilenler",
       l2Note: "Ana dili olmadığı hâlde sohbet edecek düzeyde konuşabilenler.",
       l2Country: (c) => ` Oranlar <b>${c} geneli</b> — ikinci dil bilgisi bölge bazında toplanmıyor; kişi sayıları bu oranın bölge nüfusuna uygulanmasıyla bulundu.`,
-      more: (n, p) => `· ve her biri ${p} altında kalan ${n} dil daha.`,
-      noMajChip: "çoğunluk dili yok · en yaygın dil",
-      back: (c) => `${c} geneline dön →`, toSubs: (c) => `${c}'yi bölgelere ayır →`,
-      showLang: (l, n) => `${l} konuşulan ${n} ülkeyi göster →`,
+      more: (n, p) => `Her biri ${p} altında kalan ${n} dil daha var.`,
+      noMajChip: "çoğunluk dili yok, en yaygın dil gösteriliyor",
+      back: (c) => `${c} geneline dön`, toSubs: (c) => `${c}'yi bölgelere ayır`,
+      showLang: (l, n) => `${l} konuşulan ${n} ülkeyi göster`,
       langMaj: "Çoğunluğun dili olduğu yerler",
       langOff: "Resmî dil olduğu yerler",
       langNone: "Hiçbir ülkede çoğunluğun dili değil.",
       fNative: "ana dili", fSecond: "ikinci dil", fMaj: "ülkede çoğunluk",
       fOff: "ülkede resmî", langMin: "Azınlık olarak konuşulduğu yerler",
-      minorH: (l) => `${l} · azınlık olarak konuşulduğu ülkeler`,
-      minorSub: (n, v) => `· ${n} ülke, toplam ≈ ${v} kişi`,
+      minorH: (l) => `${l}: azınlık olarak konuşulduğu ülkeler`,
+      minorSub: (n, v) => `(${n} ülke, toplam ≈ ${v} kişi)`,
       minorNote: "Haritada soluk renkle işaretlendiler. Oranlar evde konuşulan ana dile göredir; okulda öğrenilen ikinci dil sayılmaz.",
       andMore: (n) => `+${n} ülke daha`,
       cols: ["Ülke / bölge", "Dil", "Kendi dilinde", "Aile", "Kıta", "~%", "Konuşan"],
@@ -1947,14 +2015,14 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       footer: null,
     },
     en: {
-      eyebrow: "Language Atlas · 2026",
-      h1: 'Which languages does <em>most of the world</em> speak?',
+      eyebrow: "World Language Atlas, 2026",
+      h1: "Which languages does most of the world speak?",
       lede: "The language spoken by most of the population in each country. Colours show language families; pick a language from the list to filter the map.",
       askWorld: "What does the world speak?", askMe: "Who could you talk to?",
-      h1Me: 'How much of the world <em>can you talk to</em>?',
+      h1Me: "How much of the world can you talk to?",
       ledeMe: "Pick the languages you speak; the map shades every country by the share of its population you could hold a conversation with.",
       askTip: "Pick the languages you speak here.",
-      askTipCta: "How does this work? →",
+      askTipCta: "How does this work?",
       mTour: "Walkthrough", mTourD: "Four steps through what is where.",
       tourOpen: "How does this work?",
       nudge: "Tick the languages you speak here.",
@@ -1967,7 +2035,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         "The atlas answers two questions. Switch between them here \u2014 the headline tells you which one you are looking at.",
         "Colours are language families. Hover one and only it stays on the map; click to keep it there.",
         "Click a country and its card opens beside the map. Scroll to zoom, drag to pan. \u201cView\u201d changes the layer and the level of detail.",
-        "And the point of it all: pick the languages you speak and see how much of the world you could hold a conversation with.",
+        "Last: pick the languages you speak and see how much of the world you could hold a conversation with.",
       ],
       stats: ["countries", "dependencies", "languages", "no majority language"],
       search: "Search a language or country…", families: "Language families",
@@ -1977,7 +2045,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       lHome: "Home", lScr: "Script", lOff: "Official", lKnow: "I speak",
       keyKnow: "Languages I speak", capKnow: "The world in the languages you speak",
       capKnowSub: (n, v) => n
-        ? `${n} selected · you could talk to ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2) + " billion" : Math.round(v / 1000) + " million"} people`
+        ? `${n} selected, enough to talk to ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2) + " billion" : Math.round(v / 1000) + " million"} people`
         : "Pick the languages you speak.",
       noteKnow: "Colour shows the share of the population that speaks at least one of your languages — as a first or second language. Closely related languages count too: someone who speaks Turkish understands roughly 75% of what is said in Azerbaijani, and that share is added, marked \"≈75%\" on the chip. Shares are added together, so people who speak two of them are counted twice: read the figure as an upper bound.",
       noteKnowEmpty: "Tick the languages you speak in the list. The choice is stored in your browser and goes into the link.",
@@ -2013,7 +2081,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       barPpl: (v) => `about ${v} people`,
       speakT: "My languages", spkSearch: "Search a language", savedTo: "Saved to Downloads", saveNoShell: "This build cannot save",
       kReach: "share you could talk to", kReachPpl: "people you could talk to",
-      noMajInline: "· no majority", tipScrOf: (l) => `${l} is written in it`,
+      noMajInline: "(no majority)", tipScrOf: (l) => `${l} is written in it`,
       tipOffDe: "de facto state language", tipOffMism: "the home language is not official",
       kWith: "Your languages here", kNoneHere: "None of your languages registers here.",
       kinTip: (l, o) => `${l} is close to one of your languages: roughly ${o}% mutual intelligibility.`,
@@ -2025,13 +2093,13 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       kStatCty: "countries, over half", kStatCtyHome: "countries, home language",
       speakOpen: "Pick the languages you speak",
       capHomeSub: (n, c, v) => n
-        ? `${n} selected · the home language in ${c} countries · ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2) + " billion" : Math.round(v / 1000) + " million"} people`
+        ? `${n} selected: the home language in ${c} countries, ≈ ${v >= 1e6 ? (v / 1e6).toFixed(2) + " billion" : Math.round(v / 1000) + " million"} people`
         : "Pick the languages you speak.",
       noteHome: "Only countries where one of your languages is the majority language spoken at home are lit, each in the colour of its own family. The rest are dimmed — your language may well be spoken there, just not by most people.",
       keyScr: "Writing systems", keyOff: "Family of the official language",
-      capScr: "World · the script of the majority language",
+      capScr: "The script of each country's majority language",
       capScrSub: (n) => `${n} countries and territories, by the alphabet they write in.`,
-      capOff: "World · the state's official language",
+      capOff: "The official language of each state",
       capOffSub: (n) => `${n} countries and territories, by the family of their official language.`,
       noteScr: "A script is chosen by states and by history, not by the language: Turkish, Vietnamese and Indonesian are unrelated yet all write in Latin; Serbian and Croatian are all but the same language, one in Cyrillic and one in Latin.",
       noteOff: "Colour shows the family of the state's official language — not the one spoken at home. In the hatched countries the home language is not on the official list at all.",
@@ -2041,11 +2109,13 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       offMismatch: "home language is not official",
       offOnly: "official language only",
       offIn: (n) => `official in ${n} countries and territories`,
-      showOff: (l, n) => `Show the ${n} countries where ${l} is official →`,
+      showOff: (l, n) => `Show the ${n} countries where ${l} is official`,
       dAuto: "Auto", dOff: "Country", dOn: "Region",
       reset: "Clear filter", table: "Table",
       link: "Link", linkOk: "Copied", linkFail: "Copy failed",
       saved: "Saved", saveFail: "Save failed",
+      linkToast: "Link copied to the clipboard",
+      savedAs: (f) => `${f} saved`, savedToAs: (f) => `${f} saved to Downloads`,
       view: "View", share: "Share", close: "Close",
       mLayer: "Layer", mLayerD: "The question the map answers.",
       mPaint: "Colour", mPaintD: "What makes a country darker.",
@@ -2053,18 +2123,18 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       mShareD: "The current view — same layer, filter and zoom.",
       full: "Full screen", fullExit: "Leave full screen",
       sideSwap: "Move the panels to the other side",
-      cmpPin: (n) => `Compare with ${n} →`, cmpClear: "Cancel comparison",
+      cmpPin: (n) => `Compare with ${n}`, cmpClear: "Cancel comparison",
       cmpPinned: "Pinned. Pick a second place to compare.",
-      cmpOff: "Comparison cleared.", cmpEnd: "End comparison →",
+      cmpOff: "Comparison cleared.", cmpEnd: "End comparison",
       cmpBoth: "Spoken in both", cmpNone: "No language in common.",
       cmpNote: "Shares are the smaller of the two: a floor on how many people that language reaches in both places.",
       cmpLive: (a, b) => `Comparing ${a} with ${b}.`,
-      capAll: "World · majority language",
+      capAll: "The majority language in each country",
       capAllSub: (n) => `${n} countries and territories, coloured by family.`,
       countries: "Countries", noHit: (q) => `No results for “${q}”.`,
       cntry: (c, t) => `${c} countries${t ? ` and ${t} dependencies` : ""}`,
       noMaj: "not a majority anywhere",
-      native: (v) => ` · ≈ ${v} native speakers`, second: (v) => ` · ≈ ${v} as a second language`,
+      native: (v) => `, ≈ ${v} native speakers`, second: (v) => `, ≈ ${v} as a second language`,
       proj: "Natural Earth projection", noAnt: "Antarctica not shown",
       nCount: (n) => `${n} countries and territories`,
       navMouse: "Scroll to zoom, drag to pan",
@@ -2084,17 +2154,17 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       l2: "Spoken as a second language",
       l2Note: "People who can hold a conversation in it without it being their first language.",
       l2Country: (c) => ` Shares are for <b>${c} as a whole</b> — second-language data is not collected by region; counts apply those shares to this region's population.`,
-      more: (n, p) => `· and ${n} more languages, each below ${p}.`,
-      noMajChip: "no majority language · most spoken",
-      back: (c) => `Back to ${c} →`, toSubs: (c) => `Split ${c} into regions →`,
-      showLang: (l, n) => `Show the ${n} countries where ${l} is spoken →`,
+      more: (n, p) => `${n} more languages, each below ${p}.`,
+      noMajChip: "no majority language, most spoken shown",
+      back: (c) => `Back to ${c}`, toSubs: (c) => `Split ${c} into regions`,
+      showLang: (l, n) => `Show the ${n} countries where ${l} is spoken`,
       langMaj: "Where it is the majority language",
       langOff: "Where it is an official language",
       langNone: "Not the majority language in any country.",
       fNative: "native speakers", fSecond: "second language", fMaj: "countries, majority",
       fOff: "countries, official", langMin: "Spoken as a minority language",
-      minorH: (l) => `${l} · spoken as a minority language`,
-      minorSub: (n, v) => `· ${n} countries, ≈ ${v} people in total`,
+      minorH: (l) => `${l}: spoken as a minority language`,
+      minorSub: (n, v) => `(${n} countries, ≈ ${v} people in total)`,
       minorNote: "Marked in a pale shade on the map. Shares refer to the language spoken at home; a second language learned at school is not counted.",
       andMore: (n) => `+${n} more`,
       cols: ["Country / territory", "Language", "Endonym", "Family", "Continent", "~%", "Speakers"],
@@ -2187,11 +2257,20 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
   const nCountry = ids.filter((i) => !C[i].t).length;
   const nTerr = ids.length - nCountry;
   const nNoMaj = ids.filter((i) => !C[i].m).length;
+  // Yeniden oynatılabilir sınıf: sınıf duruyorsa kaldırıp bir yerleşim
+  // okumasıyla sıfırlıyoruz, yoksa ikinci kez oynamaz.
+  function anim(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  }
+  let statsShown = false;
   function renderStats() {
     $("#stats").innerHTML = [
       [nCountry, 0], [nTerr, 1], [Object.keys(LG).length, 2], [nNoMaj, 3],
     ].map(([v, i]) =>
       `<div><dt class="num">${v}</dt><dd>${t().stats[i]}</dd></div>`).join("");
+    // Künyenin rakamları yalnız açılışta beliriyor; dil değişiminde değil.
+    if (!statsShown) { statsShown = true; anim($("#stats"), "pop"); }
   }
 
   /* ------------------------------------------------------------- map */
@@ -2440,7 +2519,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     const f = state.filter;
     const what = f && f.t === "l" ? ln(LG[f.k]) : t().scaleWhat;
     const labels = paint === "pct" ? t().binsPct : t().binsPpl;
-    box.innerHTML = `<span class="scale-t">${esc(what)} · ${paint === "pct" ? t().scalePct : t().scalePpl}</span>` +
+    box.innerHTML = `<span class="scale-t">${esc(what)}: ${paint === "pct" ? t().scalePct : t().scalePpl}</span>` +
       `<span class="scale-bins">` + ramp.map((c, i) =>
         `<span class="scale-bin"><i style="background:${c}"></i><span>${labels[i]}</span></span>`).join("") +
       `</span>`;
@@ -2818,9 +2897,16 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     SHEETS.forEach((s) => {
       // Sütuna inmiş seçici artık bir yaprak değil: açılıp kapanmıyor.
       if (s === "speakSheet" && spkRailed) return;
-      const on = s === id;
-      $("#" + s).hidden = !on;
+      const on = s === id, el = $("#" + s), was = el.hidden;
+      el.hidden = !on;
       $("#" + opener[s]).setAttribute("aria-expanded", String(on));
+      if (on && was && !reduce) {
+        // Dönüşüm merkezi düğmenin ortası: yaprak oradan büyüyor.
+        const a = el.getBoundingClientRect(), b = $("#" + opener[s]).getBoundingClientRect();
+        el.style.transformOrigin = `${Math.round(b.left + b.width / 2 - a.left)}px ${
+          Math.round(b.top + b.height / 2 - a.top)}px`;
+        anim(el, "opening");
+      }
     });
     if (id === "speakSheet") renderSpeak();
   }
@@ -3196,6 +3282,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     $("#btnFull").setAttribute("aria-pressed", String(on));
     $("#btnFull").setAttribute("aria-label", on ? t().fullExit : t().full);
     $("#btnFull").textContent = on ? "✕" : "⛶";
+    if (!reduce) anim($("#btnFull"), "icon-in");
     $("#btnTable").hidden = on;          // tablo tam ekranda görünmüyor
     $("#hudCap").hidden = !on;
     syncHudCap();
@@ -3476,9 +3563,9 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       tip.innerHTML =
         `<b>${esc(cn(c))}</b>` +
         `<span class="tl" style="--c:${col(og)}"><i class="${og === "oth" ? "oth" : ""}"></i>${
-          list.length ? list.map((k) => esc(LG[k] ? ln(LG[k]) : k)).join(" · ") : esc(t().offNoneChip)}</span>` +
+          list.length ? list.map((k) => esc(LG[k] ? ln(LG[k]) : k)).join(", ") : esc(t().offNoneChip)}</span>` +
         `<span class="tf">${o.oj ? "" : esc(t().tipOffDe)}${
-          o.om ? (o.oj ? "" : " · ") + esc(t().tipOffMism) : ""}</span>`;
+          o.om ? (o.oj ? "" : ", ") + esc(t().tipOffMism) : ""}</span>`;
       place(e); return;
     }
     tip.innerHTML =
@@ -3507,7 +3594,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       `<p class="d-lang" style="--c:${col(l.g)}"><i class="${
         l.g === "oth" ? "oth" : ""}"></i>${esc(ln(l))}</p>` +
       `<p class="d-fam">${esc(lf(l))}</p>` +
-      `<p class="d-fam">${t().script} · ${esc(scName(l.sc))}${
+      `<p class="d-fam">${t().script}: ${esc(scName(l.sc))}${
         l.sc2 ? ` <span class="chip chip-s" title="${esc(sc2Note(l))}">+ ${
           esc(scName(l.sc2))}</span>` : ""}</p>`;
     // Nüfus telefonda üç büyük rakamdan biri, masaüstünde ise silik bir
@@ -3550,8 +3637,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
          </div>` +
         (rows.length
           ? `<p class="d-fam">${t().kWith}</p>` + rows.map(([lg, q, f]) =>
-              `<span class="chip" style="box-shadow:inset 3px 0 0 ${col(lg.g)};padding-left:11px"${
-                f < 1 ? ` title="${esc(t().kinTip(ln(lg), Math.round(f * 100)))}"` : ""}>${
+              `<span class="chip" style="--c:${col(lg.g)}"${
+                f < 1 ? ` title="${esc(t().kinTip(ln(lg), Math.round(f * 100)))}"` : ""}><span class="sw"></span>${
                 esc(ln(lg))}${f < 1 ? ` <i class="kin">≈${Math.round(f * 100)}%</i>` : ""} ${pc(q)}</span>`).join(" ")
           : `<p class="d-hint">${t().kNoneHere}</p>`) +
         `<p class="d-hint">${t().noteKnow}</p>` +
@@ -3561,7 +3648,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       const g = SCR[l.sc] && SCR[l.sc].g;
       return `<p class="d-lang" style="--c:${col(g ? SGCOL[g] : "oth")}"><i></i>${
           esc(scName(l.sc))}${l.sc2 ? " + " + esc(scName(l.sc2)) : ""}</p>` +
-        `<p class="d-fam">${esc(ln(l))} · ${esc(lf(l))}</p>` +
+        `<p class="d-fam">${esc(ln(l))}, ${esc(lf(l))}</p>` +
         (l.sc2 ? `<p class="d-hint">${esc(sc2Note(l))}</p>` : "") +
         `<p class="d-hint">${t().noteScr}</p>` + homeFigs;
     }
@@ -3569,7 +3656,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       const o = C[id], list = o.o || [], g = LG[list[0]] ? LG[list[0]].g : "oth";
       return `<p class="d-lang" style="--c:${col(g)}"><i class="${
           g === "oth" ? "oth" : ""}"></i>${list.map((k) =>
-          esc(LG[k] ? ln(LG[k]) : k)).join(" · ")}</p>` +
+          esc(LG[k] ? ln(LG[k]) : k)).join(", ")}</p>` +
         `<p class="d-fam">${o.oj ? t().official : t().officialDe}</p>` +
         (o.od ? `<p class="d-hint">${t().officialDe}: ` +
           o.od.map((k) => esc(LG[k] ? ln(LG[k]) : k)).join(", ") + `</p>` : "") +
@@ -3740,7 +3827,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
   const total = (s) => LG[s].c + LG[s].t;
   const spk = (s) => LG[s].s;                        // ana dil (bin kişi)
   const spkAll = (s) => LG[s].s + LG[s].s2;          // + ikinci dil
-  const spkTitle = (s) => (LG[s].oo ? t().offOnly + " · " : "") +
+  const spkTitle = (s) => (LG[s].oo ? t().offOnly + ", " : "") +
     t().cntry(LG[s].c, LG[s].t) +
     t().native(fmtK(LG[s].s)) + (LG[s].s2 ? t().second(fmtK(LG[s].s2)) : "");
 
@@ -3752,6 +3839,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     return ids.some((i) => C[i].l === slug && (norm(C[i].n).includes(q) || norm(C[i].en).includes(q)));
   }
 
+  let idxEmpty = false;
   function renderIndex() {
     const hits = langIds.filter(matches);
     // aramada önce eşleşen ülkeler, sonra diller
@@ -3771,8 +3859,12 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     }
     if (!hits.length && !head) {
       idxList.innerHTML = `<p class="idx-empty">${esc(t().noHit(state.q))}</p>`;
+      // Yalnız sonuçlar bittiği an: aynı boş sonuçta yazmaya devam edince değil.
+      if (!idxEmpty && state.q) anim($(".rail > .search"), "shake");
+      idxEmpty = true;
       return;
     }
+    idxEmpty = false;
     const row = (s) => {
       const l = LG[s], on = layer === "know"
         ? known.has(s)
@@ -3991,8 +4083,10 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       ? `<span class="minor-chip" style="border-style:dashed">${t().andMore(rest)}</span>` : "")
       + `</div>`;
   }
+  let langFigKey = null;
   function renderMinor(f, minor) {
     if (!f || f.t !== "l" || state.table) {
+      langFigKey = null;
       minorBox.hidden = true; minorBox.innerHTML = ""; syncSide(); return;
     }
     const l = LG[f.k], k = f.k;
@@ -4011,7 +4105,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       `<div class="lang-head">` +
         `<h3 id="minorTitle" style="--c:${col(l.g)}"><i></i>${esc(ln(l))}` +
         `<span lang="${k.split("_")[0]}">${esc(l.e)}</span></h3>` +
-        `<p class="lang-fam">${esc(lf(l))} · ${t().script} · ${esc(scName(l.sc))}${
+        `<p class="lang-fam">${esc(lf(l))}. ${t().script}: ${esc(scName(l.sc))}${
           l.sc2 ? ` + ${esc(scName(l.sc2))}` : ""}</p>` +
       `</div>` +
       `<dl class="lang-figs">` +
@@ -4028,6 +4122,8 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         ? sec(t().langMin + ` <span>${esc(t().minorSub(minList.length, fmtK(tot)))}</span>`,
               langChips(minList, ppl) + `<p class="minor-note">${t().minorNote}</p>`)
         : "");
+    if (k !== langFigKey) anim(minorBox.querySelector(".lang-figs"), "pop");
+    langFigKey = k;
     minorBox.hidden = false;
     syncSide();
   }
@@ -4116,12 +4212,12 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       // Resmî dil katmanında süzgeç "nerede resmî" sorusunu soruyor;
       // altyazı da çoğunluk sayısını değil onu bildiriyor.
       capS.textContent = layer === "off"
-        ? lf(l) + " · " + t().offIn(hits.length)
-        : lf(l) + " · " + (l.c + l.t ? t().cntry(l.c, l.t) : t().noMaj) +
+        ? lf(l) + ". " + t().offIn(hits.length)
+        : lf(l) + ". " + (l.c + l.t ? t().cntry(l.c, l.t) : t().noMaj) +
           t().native(fmtK(l.s)) + (l.s2 ? t().second(fmtK(l.s2)) : "");
     } else {
       capT.textContent = keyName(f.k);
-      capS.textContent = `${keyDesc(f.k)} · ${t().nCount(gCount[f.k])}`;
+      capS.textContent = `${keyDesc(f.k)}, ${t().nCount(gCount[f.k])}`;
     }
     syncHudCap();
     live(f ? t().hi(capT.textContent, hits.length) : t().filterOff);
@@ -4189,7 +4285,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     const [id, sid] = key.split("|");
     const sub = sid ? SB[sid] : null;
     return sub
-      ? { name: sn(sub), sup: cn(C[sub.p]) + " · " + t().region, l: sub.l,
+      ? { name: sn(sub), sup: cn(C[sub.p]) + ", " + t().region, l: sub.l,
           pop: sub.pop, mix: sub.mix, id: sub.p }
       : { name: cn(C[id]), sup: ui === "en" ? C[id].re : C[id].r, l: C[id].l,
           pop: C[id].pop, mix: C[id].mix || [], id: id };
@@ -4207,7 +4303,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       return `<div class="cmp-side">` +
         `<h4>${esc(X.name)}</h4><p class="cmp-sup">${esc(X.sup)}</p>` +
         `<p class="d-lang" style="--c:${col(l.g)}"><i class="${l.g === "oth" ? "oth" : ""}"></i>${esc(ln(l))}</p>` +
-        `<p class="d-fam">${esc(lf(l))}${X.pop ? " · " + t().popIs(fmtK(X.pop)) : ""}</p>` +
+        `<p class="d-fam">${esc(lf(l))}${X.pop ? ". " + t().popIs(fmtK(X.pop)) : ""}</p>` +
         bars(X.mix.slice(0, 10), col(l.g), 10, X.pop) + `</div>`;
     };
     detail.innerHTML =
@@ -4226,12 +4322,15 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     live(t().cmpLive(A.name, B.name));
   }
 
+  // Kartın rakamları yalnız başka bir yer (ya da katman) seçilince beliriyor;
+  // aynı kart arayüz dili değişince yeniden çizildiğinde oynamıyor.
+  let figKey = null;
   function select(id, sid) {
     state.sel = id; state.selSub = sid || null;
     queueHash();
     svg.querySelectorAll(".sel").forEach((n) => n.classList.remove("sel"));
     marks.innerHTML = "";
-    if (!id) { detail.classList.remove("on"); syncSide(); return; }
+    if (!id) { figKey = null; detail.classList.remove("on"); syncSide(); return; }
     // sabitlenmiş bir yer varsa ve başka bir yer seçildiyse karşılaştır
     if (state.cmp && state.cmp !== cmpKey(id, sid)) {
       nodesOf(state.cmp.split("|")[0]).forEach((n) => n.classList.add("sel"));
@@ -4274,7 +4373,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       `<div class="d-main">` +
         `<div class="d-country"><h3>${esc(c.sub ? sn(c) : cn(c))}</h3><span class="d-region">${
           esc(c.sub ? cn(C[id]) : (ui === "en" ? C[id].re : c.r))}${
-          c.sub ? " · " + t().region : (c.t ? " · " + t().dep : "")}</span></div>` +
+          c.sub ? ", " + t().region : (c.t ? ", " + t().dep : "")}</span></div>` +
         cardLead(id, c, l) +
         (c.m ? "" : `<span class="chip">${t().noMajChip}</span>`) +
         (noteOf(C[id]) ? `<p class="d-note">${esc(noteOf(C[id]))}</p>` : "") +
@@ -4297,6 +4396,9 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
         `<button id="dCmp">${esc(state.cmp ? t().cmpClear : t().cmpPin(c.sub ? sn(c) : cn(C[id])))}</button>` +
       `</div>`;
     detail.classList.add("on"); syncSide();
+    const fk = cmpKey(id, sid) + "|" + layer + "|" + knowMode;
+    if (fk !== figKey) anim(detail.querySelector(".d-figs"), "pop");
+    figKey = fk;
     $("#dClose").onclick = () => select(null);
     $("#dSame").onclick = () => setFilter({ t: "l", k: c.l });
     // Sabitle: ikinci bir yer seçilince kart karşılaştırmaya döner
@@ -4356,7 +4458,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       const c = C[i], l = LG[c.l];
       return `<tr><td><span class="t-name" data-go="${i}">${esc(cn(c))}</span>${c.t ? ` <span class="muted">${t().regionTag}</span>` : ""}</td>` +
         `<td style="--c:${col(l.g)}"><span class="tswatch ${l.g === "oth" ? "oth" : ""}"></span>${esc(ln(l))}` +
-        `${c.m ? "" : ` <span class="muted">· ${t().noMaj}</span>`}</td>` +
+        `${c.m ? "" : ` <span class="muted">(${t().noMaj})</span>`}</td>` +
         `<td class="muted">${esc(l.e)}</td><td class="muted">${esc(lf(l))}</td><td class="muted">${esc(ui === "en" ? c.re : c.r)}</td>` +
         `<td class="pct">${c.p}</td>` +
         `<td class="pct" title="${esc(cn(c))} · ${esc(fmtK(c.pop))}">${fmtS(c.pop * c.p / 100)}</td></tr>`;
@@ -4396,9 +4498,7 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
       try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
       ta.remove();
     }
-    btnLink.textContent = ok ? t().linkOk : t().linkFail;
-    live(ok ? t().linkOk : t().linkFail);
-    setTimeout(() => { btnLink.textContent = t().link; }, 1800);
+    flash(btnLink, ok ? t().linkToast : t().linkFail, t().link, ok);
   };
 
   /* ------------------------------------------------------- dışa aktarma */
@@ -4537,13 +4637,33 @@ footer h3 { font-family: inherit; font-size: .6875rem; font-weight: 600; letter-
     }, () => done(false));
   }
 
-  function flash(btn, msg, label) {
-    btn.textContent = msg; live(msg);
-    setTimeout(() => { btn.textContent = label; }, 1800);
+  /* Sonuç iki yerde: ekranın altında kısa bir bildirim (tam ekranda da,
+     yaprak kapalıyken de görünüyor) ve düğmenin kendisinde. Başarıda düğmenin
+     yazısı bir an ✓'e dönüyor, hatada düğme sallanıyor. */
+  let toastT = 0;
+  function toast(msg, ok) {
+    const el = $("#toast");
+    $("#toastT").textContent = msg;
+    el.classList.toggle("bad", !ok);
+    anim(el, "on");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove("on"), 2600);
+  }
+  function flash(btn, msg, label, ok) {
+    live(msg); toast(msg, ok);
+    clearTimeout(btn._t);
+    if (!ok) { btn.textContent = label; anim(btn, "shake"); return; }
+    // Genişlik sabit: "Bağlantı" yerine tek bir ✓ gelince düğme daralıp
+    // yanındakileri kaydırmasın.
+    btn.style.minWidth = btn.offsetWidth + "px";
+    btn.textContent = "✓"; anim(btn, "icon-in");
+    btn._t = setTimeout(() => {
+      btn.textContent = label; anim(btn, "icon-in"); btn.style.minWidth = "";
+    }, 1400);
   }
   const flashSave = (btn, label) => (ok, noShell) =>
-    flash(btn, ok ? (bridge ? t().savedTo : t().saved)
-                  : noShell ? t().saveNoShell : t().saveFail, label);
+    flash(btn, ok ? (bridge ? t().savedToAs(label) : t().savedAs(label))
+                  : noShell ? t().saveNoShell : t().saveFail, label, ok);
 
   $("#btnSvg").onclick = () => {
     try {

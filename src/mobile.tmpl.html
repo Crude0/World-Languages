@@ -254,9 +254,11 @@ body.zoomed .orn { opacity: 0; }
 .shm button { padding: 12px 16px; text-align: left; font-size: .9375rem; color: var(--ink); }
 .shm button + button { border-top: .5px solid var(--rule); }
 .shm button:active { background: var(--rule); }
+/* Menü kendi düğmesinden büyüyor: dönüşüm merkezi açılırken JS'te
+   düğmenin ortasına yazılıyor. Masaüstündeki yapraklarla aynı eğri. */
 @media (prefers-reduced-motion: no-preference) {
-  .shm:not([hidden]) { animation: pop .2s cubic-bezier(.2,1.1,.3,1) both; transform-origin: 90% 0; }
-  @keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(.95); } }
+  .shm.opening { animation: shmIn .28s cubic-bezier(.32,.72,0,1) both; }
+  @keyframes shmIn { from { opacity: 0; transform: translateY(-4px) scale(.94); } }
 }
 
 /* ============================================================ araçlar === */
@@ -275,7 +277,6 @@ body.zoomed .orn { opacity: 0; }
 }
 .tools button:active { background: var(--rule); }
 .tools button[aria-pressed="true"] { background: var(--tint); color: #fff; }
-.tools .lbl { font-size: .625rem; letter-spacing: .04em; text-transform: uppercase; }
 
 /* ====================================================== sekme çubuğu === */
 /* iOS'ta tab bar, Android'de navigation bar. İkisinin de kuralı aynı:
@@ -315,10 +316,9 @@ body.zoomed .orn { opacity: 0; }
 /* ayar kümeleri (eskiden yüzen menünün içindeydi) */
 .grp { margin-top: 20px; }
 .grp:first-child { margin-top: 6px; }
-.grp h3 {
-  margin: 0 0 8px; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--ink-3);
-}
+/* Küme başlıkları cümle düzeninde: aralıklı büyük harf etiketler her
+   köşede tekrar edince hazır şablon gibi duruyordu. */
+.grp h3 { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--ink-3); }
 .pop-n { margin: 2px 0 0; font-size: .75rem; color: var(--ink-3); line-height: 1.35; }
 /* Katmanın renk anahtarı: masaüstündeki yan panelin karşılığı */
 .popkey { display: grid; gap: 3px; margin-top: 2px; }
@@ -431,8 +431,11 @@ body.zoomed .orn { opacity: 0; }
 .d-lang i { width: 13px; height: 13px; border-radius: 3px; background: var(--c); flex: none; }
 .d-lang i.oth { background-image: repeating-linear-gradient(45deg, var(--hatch) 0 1px, transparent 1px 3px); }
 .d-fam { margin: 2px 0 0; font-size: .8125rem; color: var(--ink-3); }
-.stat { display: flex; gap: 10px; margin-top: 14px; }
-.stat div { flex: 1; background: var(--rule); border-radius: 12px; padding: 10px 12px; }
+/* Üç rakam ayrı gri kutularda değil, aralarında ince çizgiyle: masaüstü
+   kartındaki dizilişin aynısı. Yan yana üç kutu hazır şablon gibi duruyordu. */
+.stat { display: flex; margin-top: 14px; }
+.stat div { flex: 1; min-width: 0; padding: 1px 12px; border-left: 1px solid var(--rule); }
+.stat div:first-child { padding-left: 0; border-left: 0; }
 .stat b { display: block; font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; }
 .stat span { font-size: .75rem; color: var(--ink-3); }
 .bars { display: grid; gap: 9px; margin-top: 4px; }
@@ -455,8 +458,12 @@ body.zoomed .orn { opacity: 0; }
   border-radius: 11px; background: var(--rule); font-size: .8125rem;
 }
 .chip b { font-weight: 550; color: var(--ink-3); }
-/* resmî dil rozetleri: aile rengini taşıyan bir çubukla */
-.chip[data-offl] { box-shadow: inset 3px 0 0 var(--c); padding-left: 13px; }
+/* Resmî dil ve "bildiğim" rozetleri: aile rengi soldaki renkli çubukta
+   değil, listelerdeki gibi küçük bir karede. */
+.chip[data-offl]::before, .chip.sw::before {
+  content: ""; flex: none; align-self: center; width: 10px; height: 10px;
+  border-radius: 2px; background: var(--c);
+}
 .acts { display: grid; gap: 8px; margin-top: 16px; }
 .acts button {
   padding: 12px; border-radius: 13px; background: var(--tint); color: #fff;
@@ -511,6 +518,50 @@ body.zoomed .orn { opacity: 0; }
   .seg button { transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
+
+/* Rakam belirişi: kartın rakamları değişince sırayla, hafif aşağıdan ve
+   bulanıktan netleşerek geliyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop b { animation: numIn .5s cubic-bezier(.2,.8,.2,1) both; }
+  .pop > div:nth-child(2) b { animation-delay: .05s; }
+  .pop > div:nth-child(3) b { animation-delay: .1s; }
+  /* Başlık değişimi: yazı yerinde, yumuşak bir bulanıklıktan netleşiyor. */
+  .swap { animation: swapIn .4s cubic-bezier(.32,.72,0,1) both; }
+  /* Sonuçsuz arama: kutu bir kez sallanıyor. */
+  .shake { animation: shake .38s cubic-bezier(.36,.07,.19,.97) both; }
+}
+@keyframes numIn { from { opacity: 0; transform: translateY(.3em); filter: blur(5px); } }
+@keyframes swapIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } }
+@keyframes shake {
+  20% { transform: translateX(-5px); } 40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); } 80% { transform: translateX(2px); }
+}
+/* Bildirim: dışa aktarmanın sonucu. Menü düğmesinin yazısını değiştirmek
+   sonucu kapanan bir menünün içine saklıyordu. Üst çubuğun altında, çünkü
+   alt kenarı panel kaplıyor. Ekran okuyucuya #live söylüyor. */
+.toast {
+  position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 66px); z-index: 30;
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  padding: 10px 16px 10px 13px; border-radius: 14px;
+  background: var(--sheet); color: var(--ink); font-size: .875rem; font-weight: 500;
+  border: .5px solid var(--edge); box-shadow: 0 10px 30px var(--shade);
+  transform: translateX(-50%); pointer-events: none; opacity: 0; visibility: hidden;
+}
+.toast.on { opacity: 1; visibility: visible; }
+.toast svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--tint);
+             stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.toast svg path { stroke-dasharray: 16; }
+.toast.bad svg { display: none; }
+.toast.bad { padding-left: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { transition: opacity .2s ease, transform .3s cubic-bezier(.32,.72,0,1),
+                       filter .2s ease, visibility 0s linear .3s; }
+  .toast:not(.on) { transform: translate(-50%, -10px) scale(.96); filter: blur(3px); }
+  .toast.on { transition: opacity .2s ease, transform .42s cubic-bezier(.2,1.2,.3,1),
+                          filter .2s ease, visibility 0s; }
+  .toast.on svg path { animation: tick .4s cubic-bezier(.65,0,.35,1) .12s both; }
+}
+@keyframes tick { from { stroke-dashoffset: 16; } }
 </style>
 
 <div id="stage"><svg id="map" role="img" aria-label="Dünya dil haritası"></svg></div>
@@ -518,7 +569,7 @@ body.zoomed .orn { opacity: 0; }
 <div class="top glass">
   <div class="grow">
     <h1 id="capT">Dünya dilleri</h1>
-    <p id="capS">234 ülke · çoğunluğun konuştuğu dil</p>
+    <p id="capS">234 ülkede çoğunluğun konuştuğu dil</p>
   </div>
   <button class="x" id="btnClear" hidden aria-label="Süzgeci kaldır">✕</button>
   <!-- Dışa aktarma her sekmede elde: Ayarlar'a gitmek gerekmiyor, çünkü
@@ -583,6 +634,7 @@ body.zoomed .orn { opacity: 0; }
 </nav>
 
 <div class="tip glass" id="tip" aria-hidden="true"></div>
+<div class="toast" id="toast" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.6l3 2.9 6-7"/></svg><span id="toastT"></span></div>
 <div class="vh" id="live" role="status" aria-live="polite"></div>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -668,7 +720,7 @@ body.zoomed .orn { opacity: 0; }
     if (!rows.length) return `<p class="note">${t().kNoneHere}</p>`;
     return `<p class="d-fam" style="margin-top:12px">${t().kWith}</p>` +
       `<div class="chips">` + rows.map(([lg, q, f]) =>
-        `<span class="chip" style="box-shadow:inset 3px 0 0 ${col(lg.g)};padding-left:13px">${
+        `<span class="chip sw" style="--c:${col(lg.g)}">${
           esc(ln(lg))}${f < 1 ? ` <i>≈${Math.round(f * 100)}%</i>` : ""} <b class="num">${pc(q)}</b></span>`).join("") + `</div>` +
       `<p class="note">${t().noteKnow}</p>`;
   }
@@ -772,11 +824,11 @@ body.zoomed .orn { opacity: 0; }
   const TX = D.tx || {};
   const T = {
     tr: {
-      title: "Dünya dilleri", sub: (n) => `${n} ülke · çoğunluğun konuştuğu dil`,
-      subScr: (n) => `${n} ülke · çoğunluğun dilinin yazısı`,
-      subOff: (n) => `${n} ülke · devletin resmî dili`,
-      subKnow: (n) => n ? `${n} dil seçili · anlaşabileceğiniz yerler` : "Bildiğiniz dilleri seçin",
-      subHome: (n, c) => n ? `${n} dil · ${c} ülkede evin dili` : "Bildiğiniz dilleri seçin",
+      title: "Dünya dilleri", sub: (n) => `${n} ülkede çoğunluğun konuştuğu dil`,
+      subScr: (n) => `${n} ülkede çoğunluğun dilinin yazısı`,
+      subOff: (n) => `${n} ülkede devletin resmî dili`,
+      subKnow: (n) => n ? `${n} dil seçili: anlaşabileceğiniz yerler` : "Bildiğiniz dilleri seçin",
+      subHome: (n, c) => n ? `${n} dil, ${c} ülkede evin dili` : "Bildiğiniz dilleri seçin",
       search: "Dil veya ülke ara", countries: "Ülkeler", languages: "Diller",
       nLangs: (n) => `${n} dil`, bySpk: "Konuşan sayısı", byCnt: "Ülke sayısı",
       noHit: (q) => `“${q}” için sonuç yok`, cnt: (n) => `${n} ülke`,
@@ -789,7 +841,7 @@ body.zoomed .orn { opacity: 0; }
       l2Note: "Ana dili olmadığı hâlde sohbet edecek düzeyde konuşabilenler.",
       l2Country: (c) => ` Oranlar <b>${c} geneli</b>; kişi sayıları bölge nüfusuna uygulandı.`,
       elsewhere: (l) => `${l} başka nerede?`, minor: (n) => `${n} ülkede azınlık`,
-      more: (n) => `· ve ${n} dil daha`, region: "bölge", dep: "bağımlı bölge",
+      more: (n) => `ve ${n} dil daha`, region: "bölge", dep: "bağımlı bölge",
       back: (c) => `${c} geneline dön`, showSubs: (c) => `${c} bölgelerini göster`,
       showLang: (l) => `${l} konuşulan yerleri haritada göster`, close: "Kapat",
       noMajority: "Bu ülkede hiçbir dil nüfusun yarısını aşmıyor.",
@@ -798,6 +850,7 @@ body.zoomed .orn { opacity: 0; }
       paint: "Renk ölçütü", pFam: "Aile", pPct: "Yoğunluk", pPpl: "Kişi",
       layerT: "Katman", lHome: "Ana dil", lScr: "Yazı", lOff: "Resmî dil",
       lKnow: "Bildiğim", saved: "İndirildi", saveFail: "Kaydedilemedi",
+      savedAs: (f) => `${f} indirildi`, savedToAs: (f) => `${f} İndirilenler'e kaydedildi`,
       savedTo: "İndirilenler'e kaydedildi", saveNoShell: "Bu sürüm kaydedemiyor",
       kmShare: "Pay", kmHome: "Ana dil",
       noteHome: "Yalnız seçtiğiniz dillerin evde konuşulan çoğunluk dili olduğu ülkeler yanıyor; öbürleri sönük.",
@@ -823,7 +876,7 @@ body.zoomed .orn { opacity: 0; }
       pickLangs: "Bildiğiniz dilleri seçin",
       paintOnlyHome: "Yoğunluk ve kişi ölçütü yalnız ana dil katmanında çalışır.",
       noteHomeKey: "Renk, ülkede evde en çok konuşulan dilin ailesini gösteriyor.",
-      uiLang: "Dil · Language", credit: "© 2026 Crude · Açık veri · Natural Earth sınırları",
+      uiLang: "Dil / Language", credit: "© 2026 Crude. Açık veri, sınırlar Natural Earth'ten.",
       lblMap: "Dünya dil haritası", lblClear: "Süzgeci kaldır", lblIn: "Yakınlaş",
       lblOut: "Uzaklaş", lblFit: "En geniş görünüm", lblClearQ: "Temizle",
       lblTabs: "Bölümler", lblMode: "Okuma biçimi", lblSort: "Sıralama",
@@ -838,11 +891,11 @@ body.zoomed .orn { opacity: 0; }
       sBil: " mlr", sMil: " mn", sTho: " bin",
     },
     en: {
-      title: "World languages", sub: (n) => `${n} countries · majority language`,
-      subScr: (n) => `${n} countries · the script of the majority language`,
-      subOff: (n) => `${n} countries · the state's official language`,
-      subKnow: (n) => n ? `${n} selected · where you could get by` : "Pick the languages you speak",
-      subHome: (n, c) => n ? `${n} languages · the home language in ${c} countries` : "Pick the languages you speak",
+      title: "World languages", sub: (n) => `The majority language in ${n} countries`,
+      subScr: (n) => `The script of the majority language in ${n} countries`,
+      subOff: (n) => `The state's official language in ${n} countries`,
+      subKnow: (n) => n ? `${n} selected: where you could get by` : "Pick the languages you speak",
+      subHome: (n, c) => n ? `${n} languages, the home language in ${c} countries` : "Pick the languages you speak",
       search: "Search a language or country", countries: "Countries", languages: "Languages",
       nLangs: (n) => `${n} languages`, bySpk: "Speakers", byCnt: "Countries",
       noHit: (q) => `No results for “${q}”`, cnt: (n) => `${n} countries`,
@@ -855,7 +908,7 @@ body.zoomed .orn { opacity: 0; }
       l2Note: "People who can hold a conversation in it without it being their first language.",
       l2Country: (c) => ` Shares are for <b>${c} as a whole</b>; counts apply them to this region.`,
       elsewhere: (l) => `Where else is ${l} spoken?`, minor: (n) => `minority in ${n} countries`,
-      more: (n) => `· and ${n} more languages`, region: "region", dep: "dependency",
+      more: (n) => `and ${n} more languages`, region: "region", dep: "dependency",
       back: (c) => `Back to ${c}`, showSubs: (c) => `Show regions of ${c}`,
       showLang: (l) => `Show where ${l} is spoken`, close: "Close",
       noMajority: "No language is spoken by half the population here.",
@@ -864,6 +917,7 @@ body.zoomed .orn { opacity: 0; }
       paint: "Colour by", pFam: "Family", pPct: "Density", pPpl: "People",
       layerT: "Layer", lHome: "Home", lScr: "Script", lOff: "Official",
       lKnow: "I speak", saved: "Saved", saveFail: "Save failed",
+      savedAs: (f) => `${f} saved`, savedToAs: (f) => `${f} saved to Downloads`,
       savedTo: "Saved to Downloads", saveNoShell: "This build cannot save",
       kmShare: "Share", kmHome: "Home language",
       noteHome: "Only countries where one of your languages is the majority language spoken at home are lit; the rest are dimmed.",
@@ -889,7 +943,7 @@ body.zoomed .orn { opacity: 0; }
       pickLangs: "Pick the languages you speak",
       paintOnlyHome: "Density and people apply to the home-language layer only.",
       noteHomeKey: "Colour shows the family of the language most spoken at home.",
-      uiLang: "Dil · Language", credit: "© 2026 Crude · Open data · Natural Earth borders",
+      uiLang: "Dil / Language", credit: "© 2026 Crude. Open data, borders from Natural Earth.",
       lblMap: "World language map", lblClear: "Clear the filter", lblIn: "Zoom in",
       lblOut: "Zoom out", lblFit: "Widest view", lblClearQ: "Clear",
       lblTabs: "Sections", lblMode: "Reading", lblSort: "Sort",
@@ -1757,10 +1811,32 @@ body.zoomed .orn { opacity: 0; }
   let tone = localStorage.getItem("wl-tone") === "on";
   const applyTone = () => document.body.classList.toggle("tone-on", tone);
 
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Yeniden oynatılabilir sınıf: kaldırıp bir yerleşim okumasıyla sıfırlıyoruz.
+  function anim(el, cls) {
+    if (!el || reduce) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  }
+  let toastT = 0;
+  function toast(msg, ok) {
+    const el = $("#toast");
+    $("#toastT").textContent = msg;
+    el.classList.toggle("bad", !ok);
+    el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove("on"), 2600);
+  }
   const shareM = $("#shareM"), btnShare = $("#btnShare");
   const setShare = (on) => {
+    const was = shareM.hidden;
     shareM.hidden = !on;
     btnShare.setAttribute("aria-expanded", String(on));
+    if (on && was && !reduce) {
+      const a = shareM.getBoundingClientRect(), b = btnShare.getBoundingClientRect();
+      shareM.style.transformOrigin = `${Math.round(b.left + b.width / 2 - a.left)}px ${
+        Math.round(b.top + b.height / 2 - a.top)}px`;
+      anim(shareM, "opening");
+    }
   };
   btnShare.onclick = () => setShare(shareM.hidden);
   shareM.addEventListener("click", (e) => {
@@ -1800,7 +1876,17 @@ body.zoomed .orn { opacity: 0; }
       : state.sel ? detailHTML()
       : state.tab === "know" ? knowHTML()
       : mapHTML();
+    // Rakamlar yalnız değerleri değişince beliriyor (yeni bir yer, eklenen
+    // bir dil); aynı kart yeniden çizilince oynamıyor.
+    const nums = [...body.querySelectorAll(".stat b")].map((b) => b.textContent).join("|");
+    if (nums && nums !== lastNums) anim(body.querySelector(".stat"), "pop");
+    lastNums = nums;
+    // Arama kutusu sonuçlar bittiği an bir kez sallanıyor, her tuşta değil.
+    const empty = !!state.q && !!body.querySelector(".empty");
+    if (empty && !wasEmpty) anim($("#hSearch"), "shake");
+    wasEmpty = empty;
   }
+  let lastNums = "", wasEmpty = false;
 
   /* --------------------------------------------------------- harita sekmesi */
   const mapHTML = () => keyHTML() + scaleHTML() + `<p class="note">${t().mapHint}</p>`;
@@ -2054,10 +2140,12 @@ body.zoomed .orn { opacity: 0; }
   }
   function exportMap(kind, btn) {
     const label = btn.textContent;
+    // Sonuç ekranın üstünde kısa bir bildirimle: menü bu arada kapanıyor ve
+    // düğmenin yazısı değişse de görünmüyordu.
     const done = (ok, noShell) => {
-      btn.textContent = ok ? (bridge ? t().savedTo : t().saved)
-                           : noShell ? t().saveNoShell : t().saveFail;
-      setTimeout(() => { btn.textContent = label; }, 1800);
+      const msg = ok ? (bridge ? t().savedToAs(label) : t().savedAs(label))
+                     : noShell ? t().saveNoShell : t().saveFail;
+      setShare(false); toast(msg, ok); live(msg);
     };
     let svgText;
     try { svgText = exportSVG(); } catch (e) { done(false); return; }
@@ -2137,9 +2225,9 @@ body.zoomed .orn { opacity: 0; }
     const sub = state.selSub ? SB[state.selSub] : null;
     const id = state.sel;
     const c = sub
-      ? { n: sn(sub), r: cn(C[sub.p]) + " · " + t().region, l: sub.l, p: sub.mix[0][1],
+      ? { n: sn(sub), r: cn(C[sub.p]) + ", " + t().region, l: sub.l, p: sub.mix[0][1],
           pop: sub.pop, mix: sub.mix, l2: C[sub.p].l2, l2c: !!C[sub.p].l2, sub: true, k: sub.k }
-      : { n: cn(C[id]), r: (ui === "en" ? C[id].re : C[id].r) + (C[id].t ? " · " + t().dep : ""),
+      : { n: cn(C[id]), r: (ui === "en" ? C[id].re : C[id].r) + (C[id].t ? ", " + t().dep : ""),
           l: C[id].l, p: C[id].p, pop: C[id].pop, mix: C[id].mix, l2: C[id].l2,
           note: noteOf(C[id]), m: C[id].m };
     const l = LG[c.l] || LG[C[id].l];
@@ -2153,7 +2241,7 @@ body.zoomed .orn { opacity: 0; }
       `<p class="d-lang" style="--c:${col(l.g)}"><i class="${
         l.g === "oth" ? "oth" : ""}"></i>${esc(ln(l))}</p>` +
       `<p class="d-fam">${esc(lf(l))}</p>` +
-      `<p class="d-fam">${t().script} · ${esc(scName(l.sc))}${
+      `<p class="d-fam">${t().script}: ${esc(scName(l.sc))}${
         l.sc2 ? " + " + esc(scName(l.sc2)) : ""}</p>` +
       (l.sc2 ? `<p class="note">${esc(sc2Note(l))}</p>` : "");
     const homeFigs =
@@ -2170,7 +2258,7 @@ body.zoomed .orn { opacity: 0; }
       const g = SCR[l.sc] && SCR[l.sc].g;
       return `<p class="d-lang" style="--c:${col(g ? SGCOL[g] : "oth")}"><i></i>${
           esc(scName(l.sc))}${l.sc2 ? " + " + esc(scName(l.sc2)) : ""}</p>` +
-        `<p class="d-fam">${esc(ln(l))} · ${esc(lf(l))}</p>` +
+        `<p class="d-fam">${esc(ln(l))}, ${esc(lf(l))}</p>` +
         (l.sc2 ? `<p class="note">${esc(sc2Note(l))}</p>` : "") +
         `<p class="note">${t().noteScr}</p>`;
     };
@@ -2180,7 +2268,7 @@ body.zoomed .orn { opacity: 0; }
       const g = LG[list[0]] ? LG[list[0]].g : "oth";
       return `<p class="d-lang" style="--c:${col(g)}"><i class="${
           g === "oth" ? "oth" : ""}"></i>${list.map((k) =>
-          esc(LG[k] ? ln(LG[k]) : k)).join(" · ")}</p>` +
+          esc(LG[k] ? ln(LG[k]) : k)).join(", ")}</p>` +
         `<p class="d-fam">${o.oj ? t().official : t().officialDe}</p>` +
         (o.od ? `<p class="note">${t().officialDe}: ` +
           o.od.map((k) => esc(LG[k] ? ln(LG[k]) : k)).join(", ") + `</p>` : "") +
@@ -2313,6 +2401,7 @@ body.zoomed .orn { opacity: 0; }
 
   /* ------------------------------------------------------------ süzgeç */
   function setFilter(f) {
+    const capWas = $("#capT").textContent + "|" + $("#capS").textContent;
     state.filter = f;
     queueHash();
     markMap();
@@ -2325,8 +2414,9 @@ body.zoomed .orn { opacity: 0; }
       const l = LG[f.k];
       $("#capT").textContent = ln(l);
       $("#capS").textContent = (l.c + l.t ? t().majIn(l.c + l.t) : t().majNone) +
-        " · " + t().native(fmtK(l.s));
+        ", " + t().native(fmtK(l.s));
     }
+    if (capWas !== $("#capT").textContent + "|" + $("#capS").textContent) anim($(".top .grow"), "swap");
     if (!state.sel) render();
     live(f ? $("#capT").textContent : t().filterOff);
   }
