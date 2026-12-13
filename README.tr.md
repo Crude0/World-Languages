@@ -268,3 +268,10 @@ tools/make_buttons.py` ise üstteki düğmeleri yeniden üretiyor.
 Kod [MIT](LICENSE) lisanslı. Harita sınırları Natural Earth'ten, kamu malı. Dil
 ve nüfus verileri açık kaynaklardan derlendi; listesi [DATA.md](DATA.md)
 dosyasında.
+Yazı tipleri Newsreader ve IBM Plex, SIL Open Font License 1.1 ile.
+
+**Gizlilik.** Atlas hiçbir yere veri göndermez: hesap, çerez, reklam ya da
+ziyaret ölçümü yok, başka sitelere istek yok. Tarayıcıda yalnız arayüz
+tercihleri saklanır (yerel depolamada `wl-*` anahtarları). Masaüstü ve Android
+uygulamaları internete bağlanmaz. Sayfanın altbilgisi (telefonda Ayarlar) bunu
+ziyaretçiye de söylüyor.
