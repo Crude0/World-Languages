@@ -273,3 +273,10 @@ tools/              Playwright checks, README screenshots and buttons
 The code is [MIT](LICENSE). Map borders come from Natural Earth and are public
 domain. Language and population data are compiled from public sources; the list
 is in [DATA.en.md](DATA.en.md).
+Fonts are Newsreader and IBM Plex, under the SIL Open Font License 1.1.
+
+**Privacy.** The atlas sends no data anywhere: no accounts, cookies, ads or
+analytics, and no requests to other sites. The browser keeps only interface
+preferences (`wl-*` keys in local storage). The desktop and Android apps do not
+connect to the internet. The page's footer (and Settings on the phone) says the
+same to visitors.

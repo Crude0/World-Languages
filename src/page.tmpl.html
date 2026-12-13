@@ -12,7 +12,7 @@ __FONTS__
   --land-mute:  #ccd1d7;
   --ink:        #171a20;
   --ink-2:      #4d535d;
-  --ink-3:      #7d848e;
+  --ink-3:      #646b75;   /* WCAG AA: 4,7 kâğıtta, 5,2 panelde (eski #7d848e 3,3) */
   --rule:       #d6dade;
   /* Balon her iki temada da koyu kalıyor: zemini --ink olsaydı koyu temada
      beyaza döner, üstündeki beyaz ışık da görünmez olurdu. */
@@ -57,7 +57,7 @@ __FONTS__
     --land-mute:  #272b33;
     --ink:        #eceef2;
     --ink-2:      #a8aeb9;
-    --ink-3:      #767d89;
+    --ink-3:      #868d99;   /* WCAG AA: 5,6 / 5,1 (eski #767d89 4,1 panelde) */
     --rule:       #2a2f38;
     --tip-bg:     #212633;
     --tip-fg:     #eceef2;
@@ -96,7 +96,7 @@ __FONTS__
   --land-mute:  #272b33;
   --ink:        #eceef2;
   --ink-2:      #a8aeb9;
-  --ink-3:      #767d89;
+  --ink-3:      #868d99;
   --rule:       #2a2f38;
   --tip-bg:     #212633;
   --tip-fg:     #eceef2;
@@ -1701,6 +1701,14 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       <h3 id="fh5">Veri ve sınırlar</h3>
       <p id="fp5">Konuşan sayıları hesaplanmıştır: ülke nüfusu (BM, 2024 tahmini) × o dilin ülkedeki payı. Bu yüzden kesin değil, büyüklük mertebesi olarak okunmalıdır; bir dili birden fazla ülkede konuşanlar toplanır. Oranlar yaklaşıktır; nüfus sayımları, Ethnologue ve resmî dil politikaları derlenerek yuvarlanmıştır. İkinci dil oranları Avrupa'da Eurobarometre 386 (2012) “sohbet edecek düzeyde” ölçütüne, diğer bölgelerde ulusal sayım ve tahminlere dayanır — bu yüzden ülkeler arası karşılaştırmalarda dikkatli olun. Sınırlar Natural Earth 1:50m verisinden gelir ve hiçbir egemenlik iddiasını yansıtmaz.</p>
     </div>
+    <div>
+      <h3 id="fh6">Gizlilik</h3>
+      <p id="fp6">Atlas hiçbir yere veri göndermez: hesap, çerez, reklam ya da ziyaret ölçümü yoktur ve sayfa başka sitelerden dosya yüklemez. Tarayıcınızda yalnız arayüz tercihleriniz saklanır (bildiğiniz diller, arayüz dili, tema, panelin yeri; adları “wl-” ile başlar); tarayıcının site verilerini silmek bunları da siler. Sayfa çevrimdışı açılabilsin diye tarayıcı önbelleğine alınır. Web sürümünü barındıran GitHub, sunucu düzeyinde erişim kayıtları tutabilir. Masaüstü ve Android uygulamaları internete bağlanmaz.</p>
+    </div>
+    <div>
+      <h3 id="fh7">Kaynaklar ve lisanslar</h3>
+      <p id="fp7">Kod MIT lisansıyla açık. Sınırlar, bölgeler ve şehirler Natural Earth'ten (kamu malı); nüfuslar BM Nüfus Bölümü'nün 2024 tahminleri; dil payları ulusal sayımlar, Eurobarometre, Ethnologue ve resmî dil politikalarından derlendi, her ülkenin kaynağı depodaki DATA.md dosyasında. Yazı tipleri Newsreader (Production Type) ve IBM Plex (IBM), ikisi de SIL Open Font License 1.1 ile. Unicode CLDR yalnız denetim için kullanılır, haritadaki veriye girmez.</p>
+    </div>
   </footer>
 </div>
 
@@ -1983,7 +1991,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       saved: "İndirildi", saveFail: "İndirilemedi",
       linkToast: "Bağlantı panoya kopyalandı",
       savedAs: (f) => `${f} indirildi`, savedToAs: (f) => `${f} İndirilenler'e kaydedildi`,
-      view: "Görünüm", share: "Paylaş", close: "Kapat",
+      view: "Görünüm", share: "Paylaş", close: "Kapat", askGroup: "Haritanın cevapladığı soru",
       mLayer: "Katman", mLayerD: "Haritanın yanıtladığı soru.",
       mPaint: "Renk", mPaintD: "Ülkelerin neye göre koyulaşacağı.",
       mDetail: "Ayrıntı", mDetailD: "Ülke mi, il ve eyalet mi görünsün.",
@@ -2146,7 +2154,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       saved: "Saved", saveFail: "Save failed",
       linkToast: "Link copied to the clipboard",
       savedAs: (f) => `${f} saved`, savedToAs: (f) => `${f} saved to Downloads`,
-      view: "View", share: "Share", close: "Close",
+      view: "View", share: "Share", close: "Close", askGroup: "The question the map answers",
       mLayer: "Layer", mLayerD: "The question the map answers.",
       mPaint: "Colour", mPaintD: "What makes a country darker.",
       mDetail: "Detail", mDetailD: "Countries, or states and provinces.",
@@ -2211,6 +2219,8 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
         ["Migrant and minority communities", "When you pick a language, countries where it is spoken as a minority language are marked in a pale shade alongside the countries where it is the majority. This layer goes down to 0.05% for the main destination countries; it lists the communities that can be documented, not every small community everywhere. Shares refer to the language spoken at home — lower than ancestry counts, because transmission weakens in the second and third generation."],
         ["Countries without a majority language", "In some countries no single language is spoken by half the population. These are marked “no majority language” and shown with their most widely spoken language — India, Nigeria, South Africa and the Democratic Republic of the Congo foremost among them."],
         ["Data and borders", "Speaker counts are calculated: country population (UN, 2024 estimate) × the language's share in that country. They are therefore not exact and should be read as orders of magnitude; people who speak a language in more than one country are added together. Shares are approximate, compiled and rounded from censuses, Ethnologue and official language policies. Second-language shares rely on Eurobarometer 386 (2012) “able to hold a conversation” in Europe, and on national censuses and estimates elsewhere — so be careful comparing across countries. Borders come from Natural Earth 1:50m data and reflect no claim of sovereignty."],
+        ["Privacy", "The atlas sends no data anywhere: there are no accounts, cookies, ads or visit tracking, and the page loads no files from other sites. Your browser keeps only your interface preferences (the languages you know, interface language, theme, panel side; their names start with “wl-”); clearing the browser's site data removes them. The page is stored in the browser cache so it opens offline. GitHub, which hosts the web version, may keep server access logs. The desktop and Android apps do not connect to the internet."],
+        ["Credits and licences", "The code is open under the MIT licence. Borders, regions and cities come from Natural Earth (public domain); populations are the UN Population Division's 2024 estimates; language shares are compiled from national censuses, Eurobarometer, Ethnologue and official language policy, with each country's source in DATA.md in the repository. The typefaces are Newsreader (Production Type) and IBM Plex (IBM), both under the SIL Open Font License 1.1. Unicode CLDR is used only for checking and does not feed the map's data."],
       ],
     },
   };
@@ -4811,7 +4821,8 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
     set("#toneOff", t().toneOff); set("#toneOn", t().toneOn);
     tip("#toneOff", t().tipToneOff); tip("#toneOn", t().tipToneOn);
     set("#mShrD", t().mShareD);
-    document.querySelectorAll(".sheet-x").forEach((b) => b.setAttribute("aria-label", t().close));
+    document.querySelectorAll(".sheet-x, #askTipX").forEach((b) => b.setAttribute("aria-label", t().close));
+    $("#ask").setAttribute("aria-label", t().askGroup);
     $("#btnSide").setAttribute("aria-label", t().sideSwap);
     $("#btnSide").title = t().sideSwap;
     $("#btnFull").setAttribute("aria-label", $("#mapArea").classList.contains("fs") ? t().fullExit : t().full);
@@ -4827,7 +4838,7 @@ footer h3 { font-family: inherit; font-size: .8125rem; font-weight: 600; color: 
       const m = { auto: t().themeAuto, light: t().themeLight, dark: t().themeDark };
       b.textContent = m[b.dataset.theme];
     });
-    if (!FOOT_TR) FOOT_TR = [1,2,3,4,5].map((i) => [$("#fh"+i).innerHTML, $("#fp"+i).innerHTML]);
+    if (!FOOT_TR) FOOT_TR = [1,2,3,4,5,6,7].map((i) => [$("#fh"+i).innerHTML, $("#fp"+i).innerHTML]);
     const F = ui === "en" ? t().footer : FOOT_TR;
     F.forEach(([h, b], i) => { $("#fh"+(i+1)).innerHTML = h; $("#fp"+(i+1)).innerHTML = b; });
     syncAsk();

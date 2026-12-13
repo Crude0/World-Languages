@@ -15,7 +15,7 @@
   --land-mute: #ccd1d7;
   --ink:       #171a20;
   --ink-2:     #454c57;
-  --ink-3:     #6b7480;
+  --ink-3:     #5f6773;   /* WCAG AA: 4,9 arka planda (eski #6b7480 4,2) */
   --rule:      rgba(23,26,32,.10);
   --sheet:     #ffffff;
   --glass:     rgba(252,253,254,.62);
@@ -49,7 +49,7 @@
     --land-mute: #272b33;
     --ink:       #eceef2;
     --ink-2:     #b3bac4;
-    --ink-3:     #838d99;
+    --ink-3:     #99a3ae;   /* WCAG AA ayarlar sayfasında da (eski: 4,0) */
     --rule:      rgba(236,238,242,.12);
     --sheet:     #191d24;
     --glass:     rgba(28,32,40,.62);
@@ -80,7 +80,7 @@
   --land-mute: #272b33;
   --ink:       #eceef2;
   --ink-2:     #b3bac4;
-  --ink-3:     #838d99;
+  --ink-3:     #99a3ae;
   --rule:      rgba(236,238,242,.12);
   --sheet:     #191d24;
   --glass:     rgba(28,32,40,.62);
@@ -909,6 +909,8 @@ body.zoomed .orn { opacity: 0; }
       paintOnlyHome: "Yoğunluk ve kişi ölçütü yalnız ana dil katmanında çalışır.",
       noteHomeKey: "Renk, ülkede evde en çok konuşulan dilin ailesini gösteriyor.",
       uiLang: "Dil / Language", credit: "© 2026 Crude. Açık veri, sınırlar Natural Earth'ten.",
+      privT: "Gizlilik", privN: "Atlas hiçbir yere veri göndermez: hesap, çerez, reklam ya da ziyaret ölçümü yoktur ve sayfa başka sitelerden dosya yüklemez. Tarayıcınızda yalnız arayüz tercihleriniz saklanır (bildiğiniz diller, arayüz dili, tema, panelin yeri; adları “wl-” ile başlar); tarayıcının site verilerini silmek bunları da siler. Sayfa çevrimdışı açılabilsin diye tarayıcı önbelleğine alınır. Web sürümünü barındıran GitHub, sunucu düzeyinde erişim kayıtları tutabilir. Masaüstü ve Android uygulamaları internete bağlanmaz.",
+      credT: "Kaynaklar ve lisanslar", credN: "Kod MIT lisansıyla açık. Sınırlar, bölgeler ve şehirler Natural Earth'ten (kamu malı); nüfuslar BM Nüfus Bölümü'nün 2024 tahminleri; dil payları ulusal sayımlar, Eurobarometre, Ethnologue ve resmî dil politikalarından derlendi, her ülkenin kaynağı depodaki DATA.md dosyasında. Yazı tipleri Newsreader (Production Type) ve IBM Plex (IBM), ikisi de SIL Open Font License 1.1 ile. Unicode CLDR yalnız denetim için kullanılır, haritadaki veriye girmez.",
       lblMap: "Dünya dil haritası", lblClear: "Süzgeci kaldır", lblIn: "Yakınlaş",
       lblOut: "Uzaklaş", lblFit: "En geniş görünüm", lblClearQ: "Temizle",
       lblTabs: "Bölümler", lblMode: "Okuma biçimi", lblSort: "Sıralama",
@@ -976,6 +978,8 @@ body.zoomed .orn { opacity: 0; }
       paintOnlyHome: "Density and people apply to the home-language layer only.",
       noteHomeKey: "Colour shows the family of the language most spoken at home.",
       uiLang: "Dil / Language", credit: "© 2026 Crude. Open data, borders from Natural Earth.",
+      privT: "Privacy", privN: "The atlas sends no data anywhere: there are no accounts, cookies, ads or visit tracking, and the page loads no files from other sites. Your browser keeps only your interface preferences (the languages you know, interface language, theme, panel side; their names start with “wl-”); clearing the browser's site data removes them. The page is stored in the browser cache so it opens offline. GitHub, which hosts the web version, may keep server access logs. The desktop and Android apps do not connect to the internet.",
+      credT: "Credits and licences", credN: "The code is open under the MIT licence. Borders, regions and cities come from Natural Earth (public domain); populations are the UN Population Division's 2024 estimates; language shares are compiled from national censuses, Eurobarometer, Ethnologue and official language policy, with each country's source in DATA.md in the repository. The typefaces are Newsreader (Production Type) and IBM Plex (IBM), both under the SIL Open Font License 1.1. Unicode CLDR is used only for checking and does not feed the map's data.",
       lblMap: "World language map", lblClear: "Clear the filter", lblIn: "Zoom in",
       lblOut: "Zoom out", lblFit: "Widest view", lblClearQ: "Clear",
       lblTabs: "Sections", lblMode: "Reading", lblSort: "Sort",
@@ -1981,6 +1985,7 @@ body.zoomed .orn { opacity: 0; }
         segHTML("tone", [["off", t().toneOff], ["on", t().toneOn]], tone ? "on" : "off"),
         t().toneNote) +
       grpHTML(t().uiLang, segHTML("ui", [["tr", "Türkçe"], ["en", "English"]], ui)) +
+      grpHTML(t().privT, "", t().privN) + grpHTML(t().credT, "", t().credN) +
       `<p class="pop-n" style="margin-top:22px">${esc(t().credit)}</p>`;
   }
 
